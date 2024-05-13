@@ -32,7 +32,7 @@ async function startServer() {
         }
       });
   
-      server.listen(PORT, () => {
+      server.listen(PORT, HOST, () => {
         console.log(`Server running on port ${PORT}`);
       });
     } catch (err) {
