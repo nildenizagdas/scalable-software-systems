@@ -4,7 +4,7 @@ const mongoose = require('mongoose')
 const cors = require('cors')
 const bodyParser = require('body-parser')
 const path = require('path')
-const QuizRoutes = require('./routes/api/Quiz')
+const QuizRoutes = require('./routes/QuizRoutes')
 
 app.use(cors()) // to allow cross origin requests
 app.use(bodyParser.json()) // to convert the request into JSON

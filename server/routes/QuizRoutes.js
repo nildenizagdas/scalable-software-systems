@@ -1,5 +1,5 @@
 const { Router } = require('express')
-const Quiz = require('../../models/Quiz')
+const Quiz = require('../models/Quiz')
 
 const router = Router()
 
