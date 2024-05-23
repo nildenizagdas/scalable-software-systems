@@ -12,6 +12,10 @@ const player = mongoose.Schema(
 
     }
 )
+const Player = mongoose.model('Player', userSchema);
+
+module.exports = Player;
+
 const userSchema = new mongoose.Schema({
     nickname: {
         type: String,  
@@ -37,10 +41,6 @@ const userSchema = new mongoose.Schema({
         default: Date.now  
     }
 });
-
-const quizSchema = new mongoose.Schema({
-    
-})
 
 
 
