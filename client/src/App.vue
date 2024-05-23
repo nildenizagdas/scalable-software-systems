@@ -1,13 +1,13 @@
 <template>
 <div class="main">
-    <h3>Quiz</h3>
+    <h1>Kahoot</h1>
 
     <form class="form" >
-    <input class="input" v-model="title" type="text" name="name" placeholder="Enter quiz" />
-    <br />
-    <input class="input" v-model="description" type="text" name="description"  placeholder="Enter Description" />
-    <br />
-    <button class="submit-button" @click="addQuiz">Add Quiz</button>
+      <input class="input" v-model="title" type="text" name="name" placeholder="Enter quiz" />
+      <br />
+      <input class="input" v-model="description" type="text" name="description"  placeholder="Enter Description" />
+      <br />
+      <button class="submit-button" @click="addQuiz">Add Quiz</button>
     </form>
     <div class="todo-container">
     <ul>
@@ -25,7 +25,6 @@
 
 <script>
 import axios from "axios";
-// import HelloWorld from './components/HelloWorld.vue'
 
 export default {
   name: "App",
@@ -37,13 +36,14 @@ export default {
     };
   },
   async mounted() {
-    const response = await axios.get("api/Quiz/");
+    const response = await axios.get("/api/Quiz/");
     this.quizzes = response.data;
   },
   methods: {
     async addQuiz(e) {
       e.preventDefault();
-      const response = await axios.post("api/Quiz/", {
+      var username = "Basic username"
+      const response = await axios.post(username + "/createQuiz", {
         title: this.title,
         description: this.description
       });
@@ -58,13 +58,6 @@ export default {
   }
 };
 </script>
-
-<!-- 
-<template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
-  {{ message }}
-</template> -->
 
 <style>
 .main {

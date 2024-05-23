@@ -3,8 +3,7 @@ const app = express()
 const mongoose = require('mongoose')
 const cors = require('cors')
 const bodyParser = require('body-parser')
-const path = require('path')
-const QuizRoutes = require('./routes/QuizRoutes')
+const Routes = require('./routes/Routes')
 
 app.use(cors()) // to allow cross origin requests
 app.use(bodyParser.json()) // to convert the request into JSON
@@ -13,9 +12,9 @@ let mongoUrl = "mongodb+srv://3sprojectpp:Kah00t1stTeuer%21@test-cluster.vujnbgr
 let PORT = 3000
 
 mongoose.connect(mongoUrl)
-    .then(() => console.log('MongoDB database Connected...'))
+    .then(() => console.log('MongoDB connected...'))
     .catch((err) => console.log(err))
 
-app.use('/api/Quiz', QuizRoutes)
+app.use('/api/', Routes)
 
 app.listen(PORT, () => console.log(`App listening at http://localhost:${PORT}`))
