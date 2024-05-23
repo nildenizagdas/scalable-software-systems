@@ -5,18 +5,16 @@
   "main": "server.js",
   "scripts": {
     "Kommentar:": "Mit --prefix '../client/' wird der Befehl im client Ordner ausgeführt",
-
     "dev_client_build": "npm run build --prefix '../client/'",
     "dev_client": "npm run serve --prefix '../client/'",
-
     "dev_server": "nodemon server.js --ignore '../client/'",
-    
     "dev": "concurrently \"npm run dev_server\" \"npm run dev_client\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "bcryptjs": "^2.4.3",
     "body-parser": "^1.20.2",
     "cors": "^2.8.5",
     "express": "^4.19.2",
