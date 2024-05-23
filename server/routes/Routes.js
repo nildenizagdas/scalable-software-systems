@@ -16,7 +16,9 @@ router.post('/createUser', async (req, res) => {
 router.get('/:user_name', async (req, res) => {
   const { user_name } = req.params
   try {
-    const user = user_name // await Quiz.findById(user_name)
+    // const user = await User.findById(user_name)
+    const user = await Quiz.find() //FIXME - this is just a placeholder
+
     if (!user) throw new Error('No Quiz found')
     res.status(200).json(user)
   } catch {error => res.status(500).json({ message: error.message})}
