@@ -1,14 +1,9 @@
 <template>
 <div class="main">
-    <h3>Quiz</h3>
+    <h3>Quiz creation page</h3>
 
-    <form class="form" >
-    <input class="input" v-model="title" type="text" name="name" placeholder="Enter quiz" />
-    <br />
-    <input class="input" v-model="description" type="text" name="description"  placeholder="Enter Description" />
-    <br />
-    <button class="submit-button" @click="addQuiz">Add Quiz</button>
-    </form>
+    <quizCreation></quizCreation>
+
     <div class="todo-container">
     <ul>
         <li v-for="(quiz, i) in quizzes" :key="quiz._id">
@@ -25,32 +20,23 @@
 
 <script>
 import axios from "axios";
-// import HelloWorld from './components/HelloWorld.vue'
+import quizCreation from './components/quizCreation.vue'
 
 export default {
   name: "App",
   data() {
     return {
       quizzes: [],
-      description: "",
-      title: "",
     };
+  },
+  components: {
+    quizCreation
   },
   async mounted() {
     const response = await axios.get("api/Quiz/");
     this.quizzes = response.data;
   },
   methods: {
-    async addQuiz(e) {
-      e.preventDefault();
-      const response = await axios.post("api/Quiz/", {
-        title: this.title,
-        description: this.description
-      });
-      this.quizzes.push(response.data);
-      this.title = "";
-      this.description = "";
-    },
     async removeTodo(item, i) {
       await axios.delete("api/Quiz/" + item._id);
       this.quizzes.splice(i, 1);
