@@ -47,14 +47,4 @@ const QuizSchema = new Schema({
 
 const Quiz = model('quiz', QuizSchema);
 
-<<<<<<< HEAD
-
-
-// })
-
-// const Quiz = model('quiz', QuizSchema)
-
-// module.exports = Quiz
-=======
 module.exports = Quiz;
->>>>>>> 81460cf (fixed bugs)

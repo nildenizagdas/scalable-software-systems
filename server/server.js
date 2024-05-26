@@ -66,5 +66,5 @@ async function login(userName, plainTextPassword) {
     }
 }
 
-// login('ellie', 'fjkdsaljflkdsafjlkfsj')
+login('dave', 'fjkdsaljflkdsafjlkfsj')
 // createUser("dave", "davefkdsjfsad@gmail.com", "fjkdsaljflkdsafjlkfsj");
