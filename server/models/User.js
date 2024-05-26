@@ -1,30 +1,43 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 var SALT_WORK_FACTOR = 10;
+const player = new mongoose.Schema(
+    {
+    
+       User:{
+        type: String,
+        required: true
+       }
+
+    }
+)
+const Player = mongoose.model('Player', player);
+
+module.exports = Player;
 
 const userSchema = new mongoose.Schema({
     username: {
-        type: String,
-        required: true
+        type: String,  
+        required: true  
     },
     email: {
         type: String,
         required: true,
-        unique: true,
+        unique: true,  
         match: [/.+\@.+\..+/, "Please fill a valid email address"]  // Regex validation for email
     },
-    password: {
+    password: {  
         type: String,
         required: true
     },
     createdAt: {
         type: Date,
-        default: Date.now,
+        default: Date.now, 
         immutable: true
     },
     addedAt: {
         type: Date,
-        default: Date.now
+        default: Date.now  
     },
     quizzes: [{
         type: mongoose.Schema.Types.ObjectId,
@@ -53,17 +66,6 @@ userSchema.methods.comparePassword = function (candidatePassword) {
 };
 
 const User = mongoose.model('User', userSchema);
+
 module.exports = User;
 
-// const player = new mongoose.Schema(
-//     {
-
-//         nickname: {
-//             type: String,
-//             required: true
-//         }
-
-//     }
-// )
-// const Player = mongoose.model('Player', userSchema);
-// module.exports = Player;
