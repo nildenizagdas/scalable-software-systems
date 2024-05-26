@@ -58,8 +58,13 @@ router.post('/loginUser', async (req, res) => {
       });
     }
 
-    const newLogin = await userController.loginUser(username, password);
-    res.status(200).json({ message: "Login successful"}); // TODO: authentication token
+    const login = await userController.loginUser(username, password);
+    if (login) {
+      res.status(200).json({ message: "Login successful!"}); // TODO: authentication token
+    }
+    else {
+      res.status(401).json({ message: "Password incorrect!"});
+    }
   } catch (error) {
     res.status(401).json({ message: error.message }); // unauthorized
   }
