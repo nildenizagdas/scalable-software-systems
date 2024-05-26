@@ -52,14 +52,13 @@ async function login(userName, plainTextPassword) {
     const foundUser = await User.findOne({ username: userName });
 
     if (!foundUser) {
-        throw new Error('User not found');
-    } else {
-        console.log(foundUser);
+        console.log("User not found");
+        return;
     }
 
     // Test a correct password
     const isMatch = await foundUser.comparePassword(plainTextPassword);
-    // console.log(plainTextPassword, isMatch); // -> true
+    
     if (isMatch) {
         console.log("Login succeeded");
     } else {
@@ -67,6 +66,5 @@ async function login(userName, plainTextPassword) {
     }
 }
 
-login('dave', 'fjkdsaljflkdsafjlkfsj')
-
+// login('ellie', 'fjkdsaljflkdsafjlkfsj')
 // createUser("dave", "davefkdsjfsad@gmail.com", "fjkdsaljflkdsafjlkfsj");
