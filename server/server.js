@@ -25,6 +25,13 @@ const bcrypt = require("bcryptjs");
 
 async function createUser(userName, eMail, plainTextPassword) {
     try {
+        if (plainTextPassword.length < 35 || plainTextPassword.length > 100) {
+            console.error('Password validation failed: Password must be between 35 and 100 characters.');
+            return;  // Stop execution if validation fails
+        }
+        
+
+
         // SALT of 10
         var hashedPassword = await bcrypt.hash(plainTextPassword, 10);
 
@@ -67,4 +74,4 @@ async function login(userName, plainTextPassword) {
 }
 
 login('dave', 'fjkdsaljflkdsafjlkfsj')
-// createUser("dave", "davefkdsjfsad@gmail.com", "fjkdsaljflkdsafjlkfsj");
+createUser("henry", "henryfkdsjfsad@gmail.com", "fjkdsaljflkdsafjlkfsj");
