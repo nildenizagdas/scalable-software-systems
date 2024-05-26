@@ -22,10 +22,5 @@ const ResultSchema = new Schema({
                 required: true
             }
         }]
-
-        
-
-
     }]
-
 })
