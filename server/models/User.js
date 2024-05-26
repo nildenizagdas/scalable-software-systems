@@ -1,6 +1,13 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 var SALT_WORK_FACTOR = 10;
+
+// https://stackoverflow.com/questions/46155/how-can-i-validate-an-email-address-in-javascript
+const EmailRegx = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+
+// https://stackoverflow.com/questions/19605150/regex-for-password-must-contain-at-least-eight-characters-at-least-one-number-a
+const PasswordRegx = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
+
 const player = new mongoose.Schema(
     {
     
@@ -24,15 +31,13 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true,
         unique: true,  
-        match: [/.+\@.+\..+/, "Please fill a valid email address"]  // Regex validation for email
+        match: [EmailRegx, "Please fill a valid email address"]  // Regex validation for email
     },
     password: {  
         type: String,
         required: true,
         
-    },
-   
-
+    }, 
     createdAt: {
         type: Date,
         default: Date.now, 
@@ -53,6 +58,12 @@ userSchema.pre("save", async function (next) {
     if (!this.isModified("password")) {
         next();
     }
+
+    if (!(PasswordRegx.test(this.password))) {
+      console.log("Password must contain 1 special character, 1 uppercase letter, 1 number and at least 8 characters!")
+      return;
+    }
+
     bcrypt.hash(this.password, SALT_WORK_FACTOR, (err, hash) => {
         if (err) {
             throw new Error('Hashing failed');
@@ -71,4 +82,3 @@ userSchema.methods.comparePassword = function (candidatePassword) {
 const User = mongoose.model('User', userSchema);
 
 module.exports = User;
-
