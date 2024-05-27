@@ -1,41 +1,88 @@
 <template>
-    <div class="main">
-      <input type="text" v-model="title" placeholder="Enter quiz title here">
-      <questionCreation v-model:propValue="descriptionValue"></questionCreation>
-      <p>{{ descriptionValue }}</p>
-      <button class="submit-button" @click="addQuiz">Add Quiz</button>
-    </div>
+  <div class="quiz-creation">
+      <form @submit.prevent="addQuiz">
+        <div>
+          <label for="title">Title:</label>
+          <input type="text" v-model="quiz.title" required>
+        </div>
+        <div>
+          <label for="description">Description:</label>
+          <textarea v-model="quiz.description" required></textarea>
+        </div>
+
+        <div v-for="(q, i) in quiz.Questionlist" :key="i">
+          <questionCreation :questionItem="q" @update:questionItem="updateQuestion(i, $event)" />
+        </div>
+
+        <button @click.prevent="addQuestion">Add Question</button>
+        <button type="submit">Submit Quiz</button>
+      </form>
+  </div>
 </template>
   
 <script>
 import questionCreation from './questionCreation.vue';
 import axios from "axios";
 
-  export default {
-
+export default {
     data() {
       return {
-        title: '',
-        descriptionValue: ''
+        quiz: this.getEmptyQuiz(),
       };
     },
     components: {
         questionCreation
     },
     methods: {
+      getEmptyQuiz() {
+        return {
+          title: '',
+          description: '',
+          Questionlist: [
+            {
+              read_time: 0,
+              answer_time: 0,
+              question: '',
+              answers: [
+                { text: '', isCorrect: false },
+                { text: '', isCorrect: false }
+              ]
+            }
+          ]
+        };
+      },
+      updateQuestion(index, questionItem) {
+        console.log("index:", index);
+        console.log("frage:", questionItem);
+        console.log("quiz gerade:", this.quiz);
+        this.quiz.Questionlist[index] = questionItem;
+      },
+      addQuestion() {
+        this.quiz.Questionlist.push({
+          read_time: 0,
+          answer_time: 0,
+          question: '',
+          answers: [
+            { text: '', isCorrect: false },
+            { text: '', isCorrect: false }
+          ]
+        });
+      },
       async addQuiz(e) {
         e.preventDefault();
-        await axios.post("api/Quiz/", {
-          title: this.title,
-          description: this.descriptionValue
-        });
-        this.title = "";
-        this.descriptionValue = "";
+        console.log('Sending this quiz:', this.quiz);
+        const response = await axios.post("api/createQuiz", this.quiz);
+        console.log('Received this response:', response);
+        alert('quiz added');
+        this.quiz = this.getEmptyQuiz();
       }
     }
-  };
+};
 </script>
   
 <style scoped>
+.quiz-creation {
+  border: 2px solid black;
+}
 </style>
   
