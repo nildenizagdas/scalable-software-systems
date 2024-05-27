@@ -4,6 +4,8 @@
   "description": "This template should help get you started developing with Vue 3 in Vite.",
   "main": "server.js",
   "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
     "Kommentar:": "Mit --prefix ../client/ wird der Befehl im client Ordner ausgeführt",
     "dev_client_build": "npm run build --prefix ../client/",
     "dev_client": "npm run serve --prefix ../client/",
@@ -15,6 +17,7 @@
   "license": "ISC",
   "dependencies": {
     "axios": "^1.7.2",
+    "bcryptjs": "^2.4.3",
     "body-parser": "^1.20.2",
     "cors": "^2.8.5",
     "express": "^4.19.2",
@@ -23,6 +26,8 @@
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
-    "nodemon": "^3.1.0"
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.0",
+    "supertest": "^7.0.0"
   }
 }
