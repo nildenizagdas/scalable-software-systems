@@ -1,4 +1,11 @@
 <template>
+
+<header>
+
+<NavBar></NavBar>
+
+</header>
+
 <div class="main">
     <h3>Quiz creation page</h3>
 
@@ -21,6 +28,7 @@
 <script>
 import axios from "axios";
 import quizCreation from './components/quizCreation.vue'
+import NavBar from "./components/NavBar.vue";
 
 export default {
   name: "App",
@@ -30,7 +38,8 @@ export default {
     };
   },
   components: {
-    quizCreation
+    quizCreation,
+    NavBar
   },
   async mounted() {
     const response = await axios.get("api/Quiz/");
