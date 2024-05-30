@@ -56,7 +56,7 @@ router.post('/register', async (req, res) => {
 });
 
 // NOTE: Login is usually a POST request 
-router.post('/loginUser', async (req, res) => {
+router.post('/login', async (req, res) => {
   try {
     const { username, password } = req.body
     const foundUser = await User.findOne({ username: username });
@@ -73,12 +73,14 @@ router.post('/loginUser', async (req, res) => {
 
       // Generate JWT Token
       const accessToken = jwt.sign({username: username}, ACCESS_TOKEN_SECRET, { expiresIn: '1h' });
-      res.cookie('jwt', accessToken, { httpOnly: true });
+      // res.cookie('jwt', accessToken, { httpOnly: true });
+
       // const refreshToken = jwt.sign({ username: username }, REFRESH_TOKEN_SECRET);
       // refreshTokens.push(refreshToken);
 
       res.status(200).json({ 
         message: "User Login Successful!",
+        jwt: accessToken,
         // accessToken,
         // refreshToken
         // user: foundUser,
@@ -95,8 +97,8 @@ router.post('/loginUser', async (req, res) => {
 })
 
 // NOTE: TEST
-router.get("/deleteUser", authMiddleware.authenticateToken, (req, res) => {
-  res.send("User authorized");
+router.get("/logout", authMiddleware.authenticateToken, (req, res) => {
+  res.send("User logged out successfully! (was authorized!)");
 });
 
 // https://mattermost.com/blog/json-web-token-jwt-authentication-in-nodejs-applications/

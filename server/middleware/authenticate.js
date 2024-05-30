@@ -7,7 +7,7 @@ const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET || '4d15a204af4531
 const authenticateToken = (req, res, next) => {
   // Extract token from the query string
   // const token = parsedUrl.query.token;
-  const token = req.cookies.jwt;
+  const token = req.headers['authorization']?.split(' ')[1];
 
   if (!token) {
     res.writeHead(401, { 'Content-Type': 'text/plain' });

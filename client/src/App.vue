@@ -1,15 +1,16 @@
 <template>
-<div class="main">
-    <h1>Kahoot</h1>
-    <div> Logged in as <b>{{ this.username }}</b></div>
 
-    <form class="form" >
-      <input class="input" v-model="title" type="text" name="name" placeholder="Enter quiz" />
-      <br />
-      <input class="input" v-model="description" type="text" name="description"  placeholder="Enter Description" />
-      <br />
-      <button class="submit-button" @click="addQuiz">Add Quiz</button>
-    </form>
+<header>
+
+<NavBar></NavBar>
+
+</header>
+
+<div class="main">
+    <h3>Quiz creation page</h3>
+
+    <quizCreation></quizCreation>
+
     <div class="todo-container">
     <ul>
         <li v-for="(quiz, i) in quizzes" :key="quiz._id">
@@ -26,6 +27,8 @@
 
 <script>
 import axios from "axios";
+import quizCreation from './components/quizCreation.vue'
+import NavBar from "./components/NavBar.vue";
 
 export default {
   name: "App",
@@ -33,27 +36,19 @@ export default {
     return {
       username: "Basic username",
       quizzes: [],
-      newDescription: "",
-      newTitle: "",
     };
+  },
+  components: {
+    quizCreation,
+    NavBar
   },
   async mounted() {
     const response = await axios.get(this.username);
     this.quizzes = response.data;
   },
   methods: {
-    async addQuiz(e) {
-      e.preventDefault();
-      const response = await axios.post(this.username + "/createQuiz", {
-        title: this.newTitle,
-        description: this.newDescription
-      });
-      this.quizzes.push(response.data);
-      this.newTitle = "";
-      this.newDescription = "";
-    },
-    async removeQuiz(item, i) {
-      await axios.delete(this.username + "/" + item._id);
+    async removeTodo(item, i) {
+      await axios.delete("api/Quiz/" + item._id);
       this.quizzes.splice(i, 1);
     },
   }

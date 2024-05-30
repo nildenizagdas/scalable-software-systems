@@ -44,7 +44,6 @@ const QuizSchema = new Schema({
         }
     ]
 });
-
 const Quiz = model('quiz', QuizSchema);
 
 module.exports = Quiz;
