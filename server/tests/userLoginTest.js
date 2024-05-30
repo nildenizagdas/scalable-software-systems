@@ -14,5 +14,5 @@ axios.post('http://localhost:3000/api/loginUser', userData)
     console.log('Respose received:', response.data);
   })
   .catch(error => {
-    console.error('No Response received:', error.response.data);
+    console.error(error.response.data);
   });

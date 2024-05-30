@@ -1,11 +1,20 @@
 const { Router } = require('express')
 const Quiz = require('../models/Quiz')
 const User = require('../models/User')
+const jwt = require('jsonwebtoken');
+// const bodyParser = require('body-parser');
+// const dotenv = require('dotenv');
 
 // import userController
 const userController = require('../controllers/userController');
 const { isValidPassword, passwordErrors } = require('./Utils.js')
 const router = Router()
+
+// TODO: create .env and store token there
+const authMiddleware = require('../middleware/authenticate.js')
+const refreshTokens = [];
+const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET || 'c168b09983a883846d879d51628f117feb3935286d72391053a21cf4e90dd8ab';
+const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET || '4d15a204af45310f44e21e7717a342514c712cd2adfe456ae9797322191a85a6';
 
 // USER ROUTES
 router.post('/register', async (req, res) => {
@@ -39,7 +48,7 @@ router.post('/register', async (req, res) => {
     const newUser = await userController.registerUser(username, email, password);
     res.status(201).json({
       message: "Registration was successful",
-      user: newUser // Optionally include the new user object
+      user: newUser 
     });
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -59,18 +68,56 @@ router.post('/loginUser', async (req, res) => {
     }
 
     const login = await userController.loginUser(username, password);
+    
     if (login) {
-      res.status(200).json({ message: "Login successful!"}); // TODO: authentication token
+
+      // Generate JWT Token
+      const accessToken = jwt.sign({username: username}, ACCESS_TOKEN_SECRET, { expiresIn: '1h' });
+      res.cookie('jwt', accessToken, { httpOnly: true });
+      // const refreshToken = jwt.sign({ username: username }, REFRESH_TOKEN_SECRET);
+      // refreshTokens.push(refreshToken);
+
+      res.status(200).json({ 
+        message: "User Login Successful!",
+        // accessToken,
+        // refreshToken
+        // user: foundUser,
+      }); 
+
     }
     else {
       res.status(401).json({ message: "Password incorrect!"});
     }
+    
   } catch (error) {
     res.status(401).json({ message: error.message }); // unauthorized
   }
 })
 
-// FIXME: what is the purpose of this 
+// NOTE: TEST
+router.get("/deleteUser", authMiddleware.authenticateToken, (req, res) => {
+  res.send("User authorized");
+});
+
+// https://mattermost.com/blog/json-web-token-jwt-authentication-in-nodejs-applications/
+router.post('/token', (req, res) => {
+  const { token: refreshToken } = req.body;
+  if (!refreshToken) {
+    return res.status(401).send('No refresh token provided!');
+  }
+  if (!refreshTokens.includes(refreshToken)) {
+    return res.status(403).send('Invalid Refresh Token');
+  }
+
+  jwt.verify(refreshToken, REFRESH_TOKEN_SECRET, (err, user) => {
+    if (err) return res.status(403).send('Could not Verify Refresh Token');
+
+    const newToken = jwt.sign({ username: username }, ACCESS_TOKEN_SECRET, { expiresIn: '1h' });
+    res.json({ accessToken: newToken });
+  });
+});
+
+
 router.get('/:user_name', async (req, res) => {
   const { user_name } = req.params
   try {
@@ -81,6 +128,7 @@ router.get('/:user_name', async (req, res) => {
     res.status(200).json(user)
   } catch { error => res.status(500).json({ message: error.message }) }
 })
+
 
 // QUIZ ROUTES
 router.post('/:user_name/createQuiz', async (req, res) => {
