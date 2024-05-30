@@ -5,24 +5,29 @@ const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET || '4d15a204af4531
 
 // https://mattermost.com/blog/json-web-token-jwt-authentication-in-nodejs-applications/
 const authenticateToken = (req, res, next) => {
-  const authHeader = req.headers["authorization"];
+  const parsedUrl = url.parse(req.url, true);
 
-  //Extracting token from authorization header
-  const token = authHeader && authHeader.split(" ")[1];
+  // Extract token from the query string
+  // const token = parsedUrl.query.token;
+  const token = req.cookies.jwt;
 
   if (!token) {
-    return res.status(401).send("Not authorized. No access token!");
+    res.writeHead(401, { 'Content-Type': 'text/plain' });
+    res.end("Not authorized. No access token!");
+    return;
   }
 
-  //Verifying if the token is valid.
+  // Verify if the token is valid
   jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
     if (err) {
       console.log(err);
-      return res.status(403).send("Could not verify token");
+      res.writeHead(403, { 'Content-Type': 'text/plain' });
+      res.end("Could not verify token");
+      return;
     }
     req.user = user;
+    next();
   });
-  next();
 };
 
 module.exports = {authenticateToken};

@@ -4,9 +4,11 @@ const mongoose = require('mongoose')
 const cors = require('cors')
 const bodyParser = require('body-parser')
 const Routes = require('./routes/Routes')
+const cookieParser = require('cookie-parser');
 
 app.use(cors()) // to allow cross origin requests
 app.use(bodyParser.json()) // to convert the request into JSON
+app.use(cookieParser())
 
 let mongoUrl = "mongodb+srv://3sprojectpp:Kah00t1stTeuer%21@test-cluster.vujnbgr.mongodb.net/?retryWrites=true&w=majority&appName=test-cluster"
 let PORT = 3000
