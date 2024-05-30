@@ -77,13 +77,23 @@ router.get('/:user_name', async (req, res) => {
   } catch { error => res.status(500).json({ message: error.message }) }
 })
 
-// QUIZ ROUTES
-router.post('/createQuiz', async (req, res) => { //:user_name was removed temporarily
+router.post('/:user_name/createQuiz', async (req, res) => {
+  console.log(req.body)
   const { user_name } = req.params
-  const newQuiz = new Quiz(req.body)
   try {
+    const user = await User.findOne({username :user_name})
+    // TODO validate user
+    if (!user) {
+      res.status(500)
+      return 
+    }
+
+    const newQuiz = new Quiz(req.body)
     const quiz = await newQuiz.save()
-    if (!quiz) throw new Error('Something went wrong saving the Quiz')
+    // write to db
+    user.quizzes.push(quiz._id)
+    user.save()
+
     res.status(200).json(quiz)
   } catch { error => res.status(500).json({ message: error.message }) }
 })

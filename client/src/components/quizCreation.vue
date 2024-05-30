@@ -71,7 +71,7 @@ export default {
       async addQuiz(e) {
         e.preventDefault();
         console.log('Sending this quiz:', this.quiz);
-        const response = await axios.post("api/createQuiz", this.quiz);
+        const response = await axios.post("/api/example_user/createQuiz", this.quiz);
         console.log('Received this response:', response);
         alert('quiz added');
         this.quiz = this.getEmptyQuiz();
