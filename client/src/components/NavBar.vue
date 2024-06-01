@@ -11,69 +11,52 @@
         <a href="#link3">Link 3</a>
       </div>
     </div> 
-    <input v-model="username" type="text" placeholder="username">
-    <input v-model="password" type="password" placeholder="password">
-    <a @click="register">Register</a>
-    <a @click="login">Login</a>
+    <a @click="showRegister">Register</a>
+    <Register :rvisible="register_visible" @close="closeRegister"></Register>
+    <a @click="showLogin">Login</a>
+    <Login :lvisible="login_visible" @close="closeLogin"></Login>
     <a @click="logout">Logout</a>
   </div>
 </template>
 
 <script>
 const axios = require('axios');
+import Register from './RegisterField.vue'
+import Login from './LoginField.vue'
 
 export default {
+  components:{
+    Register,
+    Login
+  },
   data() {
     return {
       dropdownVisible: false,
+      register_visible: false,
+      login_visible: false,
+      
       username: "",
       password: "",
     };
   },
   methods: {
+    showRegister() {
+      this.register_visible = true;
+    },
+    closeRegister() {
+      this.register_visible = false;
+    },
+    showLogin() {
+      this.login_visible = true;
+    },
+    closeLogin() {
+      this.login_visible = false;
+    },
     showDropdown() {
       this.dropdownVisible = true;
     },
     hideDropdown() {
       this.dropdownVisible = false;
-    },
-    async login() {
-      // Define the data for the new user
-      const userData = {
-        username: this.username,
-        password: this.password
-      };
-      this.username = ""
-      this.password = ""
-
-      // Send a POST request to the /createUser endpoint
-      await axios.post('/api/login', userData)
-        .then(response => {
-          console.log('Respose received:', response);
-          document.cookie = `token=${response.data.jwt}`;
-        })
-        .catch(error => {
-          console.error(error.response.data);
-        });
-    },
-    async register() {
-      // Define the data for the new user
-      const userData = {
-        username: this.username,
-        email: this.username + '@example.com',
-        password: this.password
-      };
-      this.username = ""
-      this.password = ""
-
-      // Send a POST request to the /createUser endpoint
-      await axios.post('/api/register', userData)
-        .then(response => {
-          console.log('server reponse was received:\n', response.data);
-        })
-        .catch(error => {
-          console.error('No server response received:\n', error.response.data);
-        });
     },
     async logout() {
       const headers = {
