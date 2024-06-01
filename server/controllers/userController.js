@@ -60,7 +60,7 @@ const loginUser = async (req, res) => {
       });
     }
     const isMatch = await foundUser.comparePassword(password);
-    
+
     if (isMatch) {
       // Generate JWT Token
       const accessToken = jwt.sign({username: username}, ACCESS_TOKEN_SECRET, { expiresIn: '1h' });
@@ -74,14 +74,44 @@ const loginUser = async (req, res) => {
     else {
       res.status(401).json({ message: "Password incorrect!"});
     }
-    
   } catch (error) {
     res.status(401).json({ message: error.message }); // unauthorized
   }
 }
 
-const logoutUser = (req, res) => {
+const logoutUser = async (req, res) => {
   res.send("User logged out successfully! (was authorized!)");
 }
 
-module.exports = { registerUser, loginUser, logoutUser };
+const deleteUser = async (req, res) => {
+  try {
+    const { username } = req.body
+
+    if (!username) {
+      return res.status(400).json({ message: "No Username specified" });
+    }
+
+    const findUser = await User.findOne({ username });
+
+    if (!findUser) {
+      return res.status(404).json({ message: "User does not exist" });
+    }
+
+    const isDeleted = await User.findOneAndDelete({ username });
+
+    if (isDeleted) {
+      res.status(200).json({ 
+        message: "User " + username + " was deleted!"
+      });
+    } else {
+      res.status(500).json({
+        message: "User Deletion failed"
+      })
+    }
+
+  } catch (error) {
+    res.status(500).json({ message: error.message })
+  }
+}
+
+module.exports = { registerUser, loginUser, logoutUser, deleteUser };
