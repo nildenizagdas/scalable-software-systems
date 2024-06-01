@@ -1,7 +1,7 @@
 const axios = require('axios');
 
 const userName = 'example_user';
-const quizId = '665b12a9d82993165efdc5ed';
+const quizId = '665b238888f78ee6a3832e69';
 
 axios.delete(`http://localhost:3000/api/${userName}/${quizId}`, {
   headers: {

@@ -14,11 +14,11 @@ const QuizSchema = new Schema({
         {
             read_time: {
                 type: Number,
-                required: true
+                default: 30
             },
             answer_time: {
                 type: Number,
-                required: true
+                default: 30
             },
             question: {
                 type: String,

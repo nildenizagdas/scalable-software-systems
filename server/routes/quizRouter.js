@@ -6,14 +6,14 @@ const {
   createQuiz,
   getQuiz,
   quizzesFromUser,
-  getAllQuizes,
+  getAllQuizzes,
   deleteQuiz
 } = require('../controllers/quizController')
 
 router
   .get("/:user_name/quizzes", quizzesFromUser)
   .get("/:user_name/:quiz_id", getQuiz)
-  .get("/allQuizzes", getAllQuizes)
+  .get("/allQuizzes", getAllQuizzes)
   .delete("/:user_name/:quiz_id", deleteQuiz)
   .post("/:user_name/createQuiz", createQuiz)
 

@@ -2,7 +2,7 @@ const axios = require('axios');
 
 // Define the data for the new user
 const userData = {
-  refreshToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImV4YW1wbGVfdXNlciIsImlhdCI6MTcxNzI1NzEzMiwiZXhwIjoxNzI1MDMzMTMyfQ.hCJv4q9YBXVSd_xyXDfe-1YTC6_qsGEut0YvnUvTa_w'
+  refreshToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImV4YW1wbGVfdXNlciIsImlhdCI6MTcxNzI1OTM5NywiZXhwIjoxNzI1MDM1Mzk3fQ.K57tu7Os4uqFpyaG1_ulg76kgTmRiFSb5vYw3LDxbwo'
 };
 
 const headers = {

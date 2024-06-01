@@ -9,11 +9,10 @@ const {
   deleteUser 
 } = require('../controllers/userController.js')
 
-
 router
   .post('/register', registerUser)
-  .get("/login", loginUser)
-  .get("/logout", logoutUser)
-  .delete("/deleteUser", authenticateToken ,deleteUser)
+  .post('/login', loginUser)
+  .get('/logout', logoutUser)
+  .delete('/deleteUser', authenticateToken ,deleteUser)
 
 module.exports = router

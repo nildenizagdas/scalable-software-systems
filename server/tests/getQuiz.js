@@ -1,7 +1,7 @@
 const axios = require('axios');
 
 const userName = 'example_user';
-const quizId = '665b12a9d82993165efdc5ed';
+const quizId = '665b14d9d82993165efdc607';
 
 axios.get(`http://localhost:3000/api/${userName}/${quizId}`, {
   headers: {
