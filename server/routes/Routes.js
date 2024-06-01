@@ -81,7 +81,7 @@ router.post('/login', async (req, res) => {
       res.status(200).json({ 
         message: "User Login Successful!",
         jwt: accessToken,
-        // accessToken,
+        username: username,
         // refreshToken
         // user: foundUser,
       }); 
@@ -96,7 +96,6 @@ router.post('/login', async (req, res) => {
   }
 })
 
-// NOTE: TEST
 router.get("/logout", authMiddleware.authenticateToken, (req, res) => {
   res.send("User logged out successfully! (was authorized!)");
 });
@@ -119,7 +118,6 @@ router.post('/token', (req, res) => {
   });
 });
 
-
 router.get('/:user_name', async (req, res) => {
   const { user_name } = req.params
   try {
@@ -131,18 +129,35 @@ router.get('/:user_name', async (req, res) => {
   } catch { error => res.status(500).json({ message: error.message }) }
 })
 
-
 // QUIZ ROUTES
-router.post('/:user_name/createQuiz', async (req, res) => {
-  const { user_name } = req.params
-  const newQuiz = new Quiz(req.body)
+router.post('/:username/createQuiz', async (req, res) => {
+  console.log(req.body)
+  const { username } = req.params
   try {
+    const user = await User.findOne({username: username})
+    // TODO validate user
+    if (!user) {
+      console.log("User not found")
+      res.status(500).json({ message: 'User not found' })
+      return
+    }
+    
+    console.log("Saving Quiz of " + username)
+    const newQuiz = new Quiz(req.body)
+    if (!newQuiz) {
+      res.status(500).json({ message: 'Quiz not created' })
+      return
+    }
+
     const quiz = await newQuiz.save()
-    if (!quiz) throw new Error('Something went wrong saving the Quiz')
+    // write to db
+    user.quizzes.push(quiz._id)
+    user.save()
+
     res.status(200).json(quiz)
   } catch { error => res.status(500).json({ message: error.message }) }
 })
-
+  
 router.get('/:user_name/:quiz_id', async (req, res) => {
   const { user_name, quiz_id } = req.params
   try {

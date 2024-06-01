@@ -71,10 +71,18 @@ export default {
       async addQuiz(e) {
         e.preventDefault();
         console.log('Sending this quiz:', this.quiz);
-        const response = await axios.post("api/createQuiz", this.quiz);
+
+        var username = this.getCookie('username');
+        console.log("/api/" + username + "/createQuiz")
+        const response = await axios.post("/api/" + username + "/createQuiz", this.quiz);
         console.log('Received this response:', response);
         alert('quiz added');
         this.quiz = this.getEmptyQuiz();
+      },
+      getCookie(name) {
+        const value = `; ${document.cookie}`;
+        const parts = value.split(`; ${name}=`);
+        if (parts.length === 2) return parts.pop().split(';').shift();
       }
     }
 };

@@ -73,6 +73,7 @@ export default {
         const response = await axios.post('/api/login', userData);
         this.responseMessage = response.data.message;
         document.cookie = `token=${response.data.jwt}`;
+        document.cookie = `username=${response.data.username}`; // Does not overwrite the cookie, but adds to it
         this.responseType = "success";
         this.username = "";
       } catch (error) {

@@ -60,8 +60,9 @@ export default {
     },
     async logout() {
       const headers = {
-        'Authorization': `Bearer ${document.cookie.split('=')[1]}`
+        'authorization': `Bearer ${this.getCookie('token')}`
       }
+      console.log(headers)
 
       axios.get('/api/logout', {
         headers: headers
@@ -69,10 +70,16 @@ export default {
         .then(response => {
           console.log('Respose received:', response.data);
           document.cookie = `token=`;
+          document.cookie = `username=`;
         })
         .catch(error => {
           console.error(error.response.data);
         });
+    },
+    getCookie(name) {
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop().split(';').shift();
     }
   }
 };
