@@ -36,10 +36,11 @@ export default {
     let cookieUsername = getCookie('username')
     console.log('Cookie username:', cookieUsername)
     if (cookieUsername) {
-      user.login(cookieUsername)
+      user.setLoggedIn(cookieUsername)
     } else {
-      user.logout()
+      user.setLoggedOut()
     }
+    console.log('User:', user)
   }/* ,
   methods: {
     updateLoginStatus(status) {

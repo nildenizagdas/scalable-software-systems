@@ -1,6 +1,14 @@
 <template>
   <div class="quiz-list">
-    <h2>List of Created Quizzes</h2>
+    <div v-if="!user_name || user_name == user.name">
+      <h2>Your created quizzes</h2>
+    </div>
+    <div v-else>
+      <h2><u>{{ user_name }}</u>'s created quizzes</h2>
+    </div>
+
+    {{ quizzes }}
+
     <!-- <ul>
       <li v-for="quiz in quizzes" :key="quiz._id">
         <span>{{ quiz.title }}</span>
@@ -24,23 +32,32 @@
 
 <script>
 import axios from "axios";
-/* import user from '../globalStorage.js'
- */
+import user from '../globalStorage.js'
+
 export default {
-  name: 'QuizList',
+  name: 'UserQuizzes',
+  props: {
+    user_name: String
+  },
   data() { 
     return {
       quizzes: []
     }
   },
-/*   setup() {
+  setup() {
     return { user }
-  }, */
+  },
   async mounted() {
     try {
-      const response = await axios.get("/api/allquizzes");
+      const response = await axios.get("/api/" + this.user_name + "/quizzes");
+      console.log(response)
       this.quizzes = response.data;
     } catch (error) {
+      console.log(error.response)
+      if (error.response.data.message == "User not found") {
+        console.log("User not found. Redirecting...")
+        this.$router.push({name: '404NotFound'})
+      }
       console.error(error);
     }
   },

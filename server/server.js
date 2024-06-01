@@ -26,10 +26,6 @@ app.use('/api/', quizRouter)
 app.listen(PORT, () => {
     console.log(`App listening at http://localhost:${PORT}`);
     
-    // Log the contents of refreshTokens periodically (every 5 seconds in this example)
-    setInterval(() => {
-        console.log("Refresh Tokens:", getRefreshTokens());
-    }, 5000); // Adjust the interval as needed
 });
 
 module.exports = app;

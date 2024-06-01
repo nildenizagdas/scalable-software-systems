@@ -4,7 +4,7 @@
 
     <div v-if="user.loggedIn">
 
-      <RouterLink to="/">My Quizzes</RouterLink>
+      <RouterLink to="/mine">My Quizzes</RouterLink>
       
       <RouterLink to="/create">Create Quiz</RouterLink>
   
@@ -74,7 +74,7 @@ export default {
         if (res.status == 200) {
           document.cookie = `token=`;
           document.cookie = `username=`;
-          user.logout()
+          user.setLoggedOut()
         }
       }
       catch (error) {

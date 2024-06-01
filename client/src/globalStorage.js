@@ -4,11 +4,11 @@ const userStorage = reactive({
   name: "",
   loggedIn: false,
 
-  login(username) {
+  setLoggedIn(username) {
     this.loggedIn = true
     this.name = username
   },
-  logout() {
+  setLoggedOut() {
     this.name = ""
     this.loggedIn = false
   }

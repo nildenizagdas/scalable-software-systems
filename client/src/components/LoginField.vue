@@ -77,7 +77,7 @@ export default {
         document.cookie = `token=${response.data.jwt}`;
         document.cookie = `username=${response.data.username}`; // Does not overwrite the cookie, but adds to it
         this.responseType = "success";
-        user.login(response.data.username)
+        user.setLoggedIn(response.data.username)
         this.close()
 
       } catch (error) {
