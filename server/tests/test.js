@@ -6,11 +6,11 @@ const userData = {
 };
 
 const headers = {
-  'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImV4YW1wbGVfdXNlciIsImlhdCI6MTcxNzA4NDQ5NiwiZXhwIjoxNzE3MDg4MDk2fQ.dHQ9HhLLaMee0u2S0ahiUXYYOP7PZQpoUPrqSQ0JnOk'
+  'authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImV4YW1wbGVfdXNlciIsImlhdCI6MTcxNzA4NDQ5NiwiZXhwIjoxNzE3MDg4MDk2fQ.dHQ9HhLLaMee0u2S0ahiUXYYOP7PZQpoUPrqSQ0JnOk'
 }
 
 // Send a get request to the /createUser endpoint
-axios.get('http://localhost:3000/api/deleteUser', {
+axios.get('http://localhost:3000/api/logout', {
   params: userData, 
   headers: headers
 })
@@ -18,5 +18,5 @@ axios.get('http://localhost:3000/api/deleteUser', {
     console.log('Respose received:', response.data);
   })
   .catch(error => {
-    console.error(error.response.data);
+    console.error("hi", error.response.data);
   });

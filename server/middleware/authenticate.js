@@ -5,8 +5,6 @@ const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET || '4d15a204af4531
 
 // https://mattermost.com/blog/json-web-token-jwt-authentication-in-nodejs-applications/
 const authenticateToken = (req, res, next) => {
-  // Extract token from the query string
-  // const token = parsedUrl.query.token;
   const token = req.headers['authorization']?.split(' ')[1];
   console.log(token)
 

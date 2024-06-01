@@ -3,7 +3,8 @@ const app = express()
 const mongoose = require('mongoose')
 const cors = require('cors')
 const bodyParser = require('body-parser')
-const Routes = require('./routes/Routes')
+const userRouter = require('./routes/userRouter.js')
+const quizRouter = require('./routes/quizRouter.js')
 const cookieParser = require('cookie-parser');
 
 app.use(cors()) // to allow cross origin requests
@@ -17,7 +18,8 @@ mongoose.connect(mongoUrl)
     .then(() => console.log('MongoDB connected...'))
     .catch((err) => console.log(err))
 
-app.use('/api/', Routes)
+app.use('/api/', userRouter)
+app.use('/api/', quizRouter)
 
 app.listen(PORT, () => console.log(`App listening at http://localhost:${PORT}`))
 

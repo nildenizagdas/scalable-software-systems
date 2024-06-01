@@ -9,7 +9,7 @@ const userData = {
 };
 
 // Send a POST request to the /createUser endpoint
-axios.post('http://localhost:3000/api/loginUser', userData)
+axios.post('http://localhost:3000/api/login', userData)
   .then(response => {
     console.log('Respose received:', response.data);
   })
