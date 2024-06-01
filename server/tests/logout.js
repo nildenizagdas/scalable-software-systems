@@ -2,7 +2,7 @@ const axios = require('axios');
 
 // Define the data for the new user
 const userData = {
-  username: 'test'
+  refreshToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImV4YW1wbGVfdXNlciIsImlhdCI6MTcxNzI1NzEzMiwiZXhwIjoxNzI1MDMzMTMyfQ.hCJv4q9YBXVSd_xyXDfe-1YTC6_qsGEut0YvnUvTa_w'
 };
 
 const headers = {
@@ -18,5 +18,5 @@ axios.get('http://localhost:3000/api/logout', {
     console.log('Respose received:', response.data);
   })
   .catch(error => {
-    console.error("hi", error.response.data);
+    console.error(error.response.data);
   });

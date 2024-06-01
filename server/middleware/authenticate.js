@@ -1,7 +1,34 @@
 // require ("dotenv").config() // TODO: create .env
-const jwt = require('jsonwebtoken')
+const jwt = require('jsonwebtoken');
+let refreshTokens = [];
 const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET || 'c168b09983a883846d879d51628f117feb3935286d72391053a21cf4e90dd8ab';
 const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET || '4d15a204af45310f44e21e7717a342514c712cd2adfe456ae9797322191a85a6';
+
+const genAccessToken = (username) => {
+  const payload = { username }; 
+  return jwt.sign(payload, ACCESS_TOKEN_SECRET, {
+    expiresIn: "1h",
+  });
+};
+
+const genRefreshToken = (username) => {
+  const payload = { username };
+  const refreshToken =  jwt.sign(payload, REFRESH_TOKEN_SECRET, {
+    expiresIn: "90d",
+  })
+  refreshTokens.push(refreshToken);
+  return refreshToken;
+}
+
+const removeRefreshToken = (token) => {
+  refreshTokens = refreshTokens.filter(refreshToken => refreshToken !== token);
+}
+
+
+// FIXME: for debugging purposes 
+function getRefreshTokens() {
+  return refreshTokens;
+}
 
 // https://mattermost.com/blog/json-web-token-jwt-authentication-in-nodejs-applications/
 const authenticateToken = (req, res, next) => {
@@ -28,4 +55,4 @@ const authenticateToken = (req, res, next) => {
   });
 };
 
-module.exports = {authenticateToken};
+module.exports = {authenticateToken, genAccessToken, genRefreshToken, removeRefreshToken, getRefreshTokens};

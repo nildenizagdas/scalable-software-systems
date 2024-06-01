@@ -5,7 +5,7 @@ const { registerUser, loginUser, logoutUser, deleteUser } = require('../controll
 
 router.post("/register", registerUser)
 router.post("/login", loginUser)
-router.get("/logout", authenticateToken ,logoutUser)
-router.delete("/deleteUser", deleteUser)
+router.get("/logout", logoutUser)
+router.delete("/deleteUser", authenticateToken ,deleteUser)
 
 module.exports = router
