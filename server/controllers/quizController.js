@@ -27,12 +27,12 @@ const getQuiz = async (req, res) => {
 
 const quizzesFromUser = async (req, res) => {
   try {
-    const { user_name } = req.params; 
-    const user = await User.findOne({ username: user_name }); 
-    if (!user) {
+    // Assuming you're fetching by username; adjust according to your User model
+    const user = await User.findOne({username: req.params.user_name});
+    if (user == null) {
       return res.status(404).json({ message: "User not found" }); 
     }
-    res.status(200).json(user.questionList); 
+    res.status(200).json(user.quizzes); 
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
