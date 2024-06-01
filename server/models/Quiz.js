@@ -1,29 +1,14 @@
-const mongoose = require("mongoose");
-const { Schema, model } = mongoose;
+const mongoose = require('mongoose');
+const { Schema } = mongoose;
 
-const QuizSchema = new Schema({
-    title: {
-        type: String,
-        required: true,
-    },
-    description: {
-        type: String,
-        required: true,
-    },
+const quizSchema = new Schema({
+    title: { type: String, required: true },
+    description: { type: String, required: true },
     Questionlist: [
         {
-            read_time: {
-                type: Number,
-                required: true
-            },
-            answer_time: {
-                type: Number,
-                required: true
-            },
-            question: {
-                type: String,
-                required: true
-            },
+            read_time: { type: Number, default: 30 },
+            answer_time: { type: Number, default: 30 },
+            question: { type: String, required: true },
             answers: {
                 type: [{
                     text: { type: String, required: true },
@@ -39,6 +24,8 @@ const QuizSchema = new Schema({
         }
     ]
 });
-const Quiz = model('quiz', QuizSchema);
 
+const Quiz = mongoose.model('Quiz', quizSchema);
 module.exports = Quiz;
+
+
