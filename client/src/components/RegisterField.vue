@@ -36,6 +36,7 @@
 
 <script>
 import axios from 'axios';
+import user from '../globalStorage.js'
 
 export default {
   props: {
@@ -79,11 +80,20 @@ export default {
 
       // Send a POST request to the /register endpoint
       try {
-        const response = await axios.post('/api/register', userData);
-        this.responseMessage = response.data.message;
-        this.responseType = "success";
+        const res_register = await axios.post('/api/register', userData);
+        this.responseMessage = res_register.data.message;
         this.username = "";
         this.email = "";
+
+        // Also directly login the user after sucessfull registration
+        // userData can be reused
+        const res_login = await axios.post('/api/login', userData);
+        document.cookie = `token=${res_login.data.jwt}`;
+        document.cookie = `username=${res_login.data.username}`; // Does not overwrite the cookie, but adds to it
+        user.login(res_login.data.username)
+        this.responseType = "success";
+        this.close()
+
       } catch (error) {
         this.responseMessage = error.response ? error.response.data.message : error.message;
         this.responseType = "error";
@@ -91,6 +101,7 @@ export default {
           this.errors = error.response.data.errors;
         }
       }
+
     }
   }
 };

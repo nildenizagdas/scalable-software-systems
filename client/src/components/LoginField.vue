@@ -2,7 +2,7 @@
   <div class="modal-overlay" v-if="lvisible">
     <div class="modal">
       <button class="close-button" @click="close">X</button>
-      <h3>Bahoot Login</h3>
+      <h3>Login</h3>
       <div class="form">
         <input
           type="text"
@@ -30,6 +30,7 @@
 
 <script>
 import axios from 'axios';
+import user from '../globalStorage.js'
 
 export default {
   props: {
@@ -64,6 +65,7 @@ export default {
 
       // Clear form fields and previous messages
       this.password = "";
+      this.username = "";
       this.responseMessage = "";
       this.responseType = "";
       this.errors = [];
@@ -75,7 +77,9 @@ export default {
         document.cookie = `token=${response.data.jwt}`;
         document.cookie = `username=${response.data.username}`; // Does not overwrite the cookie, but adds to it
         this.responseType = "success";
-        this.username = "";
+        user.login(response.data.username)
+        this.close()
+
       } catch (error) {
         this.responseMessage = error.response ? error.response.data.message : error.message;
         this.responseType = "error";

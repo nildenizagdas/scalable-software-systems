@@ -1,57 +1,52 @@
 <template>
 
 <header>
-
-<NavBar></NavBar>
-
+  <NavBar></NavBar>
 </header>
 
-<div class="main">
-    <h3>Quiz creation page</h3>
+  <div class="main">
 
-    <quizCreation></quizCreation>
-
-    <div class="todo-container">
-    <ul>
-        <li v-for="(quiz, i) in quizzes" :key="quiz._id">
-        <div class="todo">
-        <span class="todo-name">{{ quiz.title }}</span>
-        <span class="todo-description">{{ quiz.description }}</span>
-        </div>
-        <button class="delete-btn" @click="removeQuiz(quiz, i)">DELETE QUIZ</button>
-        </li>
-    </ul>
-    </div>
+    <!-- HERE THE SUBPAGES ARE EMBEDDED -->
+    <RouterView />
+  
     </div>
 </template>
 
 <script>
-import axios from "axios";
-import quizCreation from './components/quizCreation.vue'
 import NavBar from "./components/NavBar.vue";
+import { getCookie } from './helpers.js'
+import user from './globalStorage.js'
 
 export default {
   name: "App",
   data() {
     return {
-      username: "Basic username",
+      loggedIn: false,
+      loggedInUsername: "",
       quizzes: [],
     };
   },
   components: {
-    quizCreation,
     NavBar
   },
-  async mounted() {
-    const response = await axios.get('/api/' + this.username);
-    this.quizzes = response.data;
+  setup() {
+    return { user }
   },
+  async mounted() {
+    let cookieUsername = getCookie('username')
+    console.log('Cookie username:', cookieUsername)
+    if (cookieUsername) {
+      user.login(cookieUsername)
+    } else {
+      user.logout()
+    }
+  }/* ,
   methods: {
-    async removeTodo(item, i) {
-      await axios.delete("/api/Quiz/" + item._id);
-      this.quizzes.splice(i, 1);
-    },
-  }
+    updateLoginStatus(status) {
+      this.loggedIn = status.loggedIn
+      this.loggedInUsername = status.loggedInUsername
+    }
+  }, */
 };
 </script>
 

@@ -1,6 +1,28 @@
 <template>
   <div class="navbar">
-    <a href="#home">Home</a>
+    <RouterLink to="/" class="pagetitle">Quiz Qualle</RouterLink>
+
+    <div v-if="user.loggedIn">
+
+      <RouterLink to="/">My Quizzes</RouterLink>
+      
+      <RouterLink to="/create">Create Quiz</RouterLink>
+  
+      <a class="user_management" @click="logout">Logout</a>
+
+      <RouterLink to="/" class="user_management">
+        <u>{{ user.name }}</u>
+      </RouterLink>
+    </div>
+    <div v-else>
+      <a class="user_management" @click="showRegister">Register</a>
+      <Register :rvisible="register_visible" @close="closeRegister"></Register>
+
+      <a class="user_management" @click="showLogin">Login</a>
+      <Login :lvisible="login_visible" @close="closeLogin"></Login>
+    </div>
+
+    <!-- 
     <div class="dropdown" @mouseover="showDropdown" @mouseleave="hideDropdown">
       <button class="dropbtn">Menu 
         <i class="fa fa-caret-down"></i>
@@ -10,19 +32,18 @@
         <a href="#link2">Link 2</a>
         <a href="#link3">Link 3</a>
       </div>
-    </div> 
-    <a @click="showRegister">Register</a>
-    <Register :rvisible="register_visible" @close="closeRegister"></Register>
-    <a @click="showLogin">Login</a>
-    <Login :lvisible="login_visible" @close="closeLogin"></Login>
-    <a @click="logout">Logout</a>
+    </div>  
+    -->
   </div>
 </template>
 
 <script>
 const axios = require('axios');
+
 import Register from './RegisterField.vue'
 import Login from './LoginField.vue'
+import { getCookie } from '../helpers.js'
+import user from '../globalStorage.js'
 
 export default {
   components:{
@@ -34,12 +55,32 @@ export default {
       dropdownVisible: false,
       register_visible: false,
       login_visible: false,
-      
-      username: "",
-      password: "",
     };
   },
+  setup() {
+    return { user }
+  },
   methods: {
+    async logout() {
+      try {
+        const headers = { 'authorization': `Bearer ${getCookie('token')}` }
+        console.log(headers)
+
+        var res = await axios.get('/api/logout', {
+          headers: headers
+        })
+        console.log('Respose received:', res.data);
+
+        if (res.status == 200) {
+          document.cookie = `token=`;
+          document.cookie = `username=`;
+          user.logout()
+        }
+      }
+      catch (error) {
+        console.error(error.response.data);
+      }
+    },
     showRegister() {
       this.register_visible = true;
     },
@@ -57,29 +98,6 @@ export default {
     },
     hideDropdown() {
       this.dropdownVisible = false;
-    },
-    async logout() {
-      const headers = {
-        'authorization': `Bearer ${this.getCookie('token')}`
-      }
-      console.log(headers)
-
-      axios.get('/api/logout', {
-        headers: headers
-      })
-        .then(response => {
-          console.log('Respose received:', response.data);
-          document.cookie = `token=`;
-          document.cookie = `username=`;
-        })
-        .catch(error => {
-          console.error(error.response.data);
-        });
-    },
-    getCookie(name) {
-      const value = `; ${document.cookie}`;
-      const parts = value.split(`; ${name}=`);
-      if (parts.length === 2) return parts.pop().split(';').shift();
     }
   }
 };
@@ -95,6 +113,11 @@ body {
 .navbar {
   background-color: #6200ea;
   overflow: hidden;
+  user-select: none;
+}
+
+.navbar .pagetitle {
+  font-weight: bold;
 }
 
 .navbar a {
@@ -104,9 +127,14 @@ body {
   text-align: center;
   padding: 14px 20px;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.navbar a:hover {
+.navbar .user_management {
+  float: right !important;
+}
+
+.navbar a:hover:not(.pagetitle) {
   background-color: #3700b3;
 }
 

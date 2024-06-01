@@ -21,8 +21,9 @@
 </template>
   
 <script>
-import questionCreation from './questionCreation.vue';
+import questionCreation from '../components/questionCreation.vue';
 import axios from "axios";
+import { getCookie } from '../helpers.js'
 
 export default {
     data() {
@@ -72,17 +73,12 @@ export default {
         e.preventDefault();
         console.log('Sending this quiz:', this.quiz);
 
-        var username = this.getCookie('username');
+        var username = getCookie('username');
         console.log("/api/" + username + "/createQuiz")
         const response = await axios.post("/api/" + username + "/createQuiz", this.quiz);
         console.log('Received this response:', response);
         alert('quiz added');
         this.quiz = this.getEmptyQuiz();
-      },
-      getCookie(name) {
-        const value = `; ${document.cookie}`;
-        const parts = value.split(`; ${name}=`);
-        if (parts.length === 2) return parts.pop().split(';').shift();
       }
     }
 };
