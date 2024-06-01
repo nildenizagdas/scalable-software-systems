@@ -79,7 +79,7 @@ export default {
 
       // Send a POST request to the /register endpoint
       try {
-        const response = await axios.post('/register', userData);
+        const response = await axios.post('/api/register', userData);
         this.responseMessage = response.data.message;
         this.responseType = "success";
         this.username = "";

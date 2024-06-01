@@ -15,15 +15,10 @@ let PORT = 3000
 
 mongoose.connect(mongoUrl)
     .then(() => console.log('MongoDB connected...'))
-    .then(() => console.log('MongoDB connected...'))
     .catch((err) => console.log(err))
 
 app.use('/api/', Routes)
-app.use('/api/', Routes)
 
 app.listen(PORT, () => console.log(`App listening at http://localhost:${PORT}`))
-
-module.exports = app;
-
 
 module.exports = app;

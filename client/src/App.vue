@@ -43,12 +43,12 @@ export default {
     NavBar
   },
   async mounted() {
-    const response = await axios.get(this.username);
+    const response = await axios.get('/api/' + this.username);
     this.quizzes = response.data;
   },
   methods: {
     async removeTodo(item, i) {
-      await axios.delete("api/Quiz/" + item._id);
+      await axios.delete("/api/Quiz/" + item._id);
       this.quizzes.splice(i, 1);
     },
   }

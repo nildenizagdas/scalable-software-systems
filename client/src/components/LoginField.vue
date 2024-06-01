@@ -70,7 +70,7 @@ export default {
 
       // Send a POST request to the /login endpoint
       try {
-        const response = await axios.post('/login', userData);
+        const response = await axios.post('/api/login', userData);
         this.responseMessage = response.data.message;
         document.cookie = `token=${response.data.jwt}`;
         this.responseType = "success";
