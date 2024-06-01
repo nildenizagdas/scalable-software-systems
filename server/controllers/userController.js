@@ -1,7 +1,9 @@
 const User = require('../models/User.js');
 const bcrypt = require("bcryptjs");
 const SALT_FACTOR = 10;
+const cookieparser = require('cookie-parser');
 const { isValidPassword, passwordErrors } = require('./Utils.js')
+const { genAccessToken, genRefreshToken, removeRefreshToken } = require('../middleware/authenticate.js')
 
 const registerUser = async (req, res) => {
   try {
@@ -31,7 +33,6 @@ const registerUser = async (req, res) => {
       });
     }
 
-    // const newUser = await userController.registerUser(username, email, password);
     const hashedPassword = await bcrypt.hash(password, SALT_FACTOR)
     const newUser = new User({
       username: username,
@@ -62,11 +63,13 @@ const loginUser = async (req, res) => {
     const isMatch = await foundUser.comparePassword(password);
 
     if (isMatch) {
-      // Generate JWT Token
-      const accessToken = jwt.sign({username: username}, ACCESS_TOKEN_SECRET, { expiresIn: '1h' });
+      const accessToken = genAccessToken(username);
+      const refreshToken = genRefreshToken(username);
+
       res.status(200).json({ 
         message: "User Login Successful!",
         jwt: accessToken,
+        refreshToken: refreshToken,
         username: username,
       }); 
 
@@ -80,6 +83,8 @@ const loginUser = async (req, res) => {
 }
 
 const logoutUser = async (req, res) => {
+  const { refreshToken } = req.body;
+  removeRefreshToken(refreshToken)
   res.send("User logged out successfully! (was authorized!)");
 }
 
