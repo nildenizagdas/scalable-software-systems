@@ -25,11 +25,11 @@ const getQuiz = async (req, res) => {
   }
 }
 
-
 const quizzesFromUser = async (req, res) => {
   try {
-    const user = await User.findById(req.params.id);
-    if (user == null) {
+    const { user_name } = req.params; 
+    const user = await User.findOne({ username: user_name }); 
+    if (!user) {
       return res.status(404).json({ message: "User not found" }); 
     }
     res.status(200).json(user.questionList); 

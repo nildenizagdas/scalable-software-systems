@@ -1,8 +1,8 @@
 const axios = require('axios');
 
-const userName = 'example_user';
+const username = 'example_user';
 
-axios.get(`http://localhost:3000/api/${userName}/quizzes`, {
+axios.get(`http://localhost:3000/api/${username}/quizzes`, {
   headers: {
     'Authorization': 'Bearer YOUR_TOKEN_HERE' // Include your token for authentication
   }
@@ -11,5 +11,5 @@ axios.get(`http://localhost:3000/api/${userName}/quizzes`, {
     console.log('User quizzes:\n', response.data);
   })
   .catch(error => {
-    console.error('Error fetching user quizzes:\n', error.response ? error.response.data : error.message);
+    console.log("No response received")
   });
