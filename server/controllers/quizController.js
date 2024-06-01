@@ -4,10 +4,19 @@ const User = require("../models/User")
 
 const createQuiz = async (req, res) =>{
   const{title,description,Questionlist} =req.body
-  const quiz=new Quiz({title,description,Questionlist})
+
+  
+  
   try{
-    const newQuiz = await quiz.save()
+    
+    quiz.save()
+    // const newQuiz = await quiz.save()
     res.status(201).json(newQuiz)
+    const user = await User.findOne({username: req.params.user_name})
+    user.quizzes.push(quiz._id)
+    user.save()
+    
+    
   } catch (error) {
     res.status(400).json({ message: error.message })
   }
@@ -15,8 +24,8 @@ const createQuiz = async (req, res) =>{
 const getQuiz = async (req, res) => {
   const { quiz_id } = req.params;
   try {
-    const quiz = await Quiz.findById(quiz_id);
-    if (quiz === null) {  // Use '===' for equality check
+    const quiz = await Quiz.findById({username: req.params.user_name});
+    if (quiz == null) {  // Use '===' for equality check
       return res.status(404).json({ message: "Quiz not found" });
     }
     res.status(200).json(quiz);
@@ -48,13 +57,13 @@ const getAllQuizes = async (req, res) => {
 }
 
 const deleteQuiz = async (req,res)=>{
-  const { id,userID} = req.params
+  const { quiz_id,user_name} = req.params
   try{
-    const user= await User.findById(userID)
-    if(user=null){
+    const user= await User.findOne(user_name)
+    if(user==null){
       return res.status(404).json({ message: "User not found" });
     }
-    const quiz = await User.findByIdAndRemove(id);
+    const quiz = await User.findByIdAndRemove(quiz_id);
     res.json({message: "quiz was deleted"})
     if (!quiz) {
       return res.status(404).json({ message: "Quiz not found" });
