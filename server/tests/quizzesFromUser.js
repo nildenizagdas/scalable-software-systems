@@ -1,5 +1,6 @@
 const axios = require('axios');
 const userName='example_user'
+
 axios.get(`http://localhost:3000/api/${userName}/quizzes`, {
   headers: {
     'Authorization': 'Bearer YOUR_ACTUAL_TOKEN'

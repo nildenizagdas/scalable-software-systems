@@ -3,7 +3,12 @@ const bcrypt = require("bcryptjs");
 const SALT_FACTOR = 10;
 const cookieparser = require('cookie-parser');
 const { isValidPassword, passwordErrors } = require('./Utils.js')
-const { genAccessToken, genRefreshToken, removeRefreshToken } = require('../middleware/authenticate.js')
+
+const { 
+  genAccessToken, 
+  genRefreshToken, 
+  removeRefreshToken, 
+} = require('../middleware/authenticate.js')
 
 const registerUser = async (req, res) => {
   try {
@@ -119,4 +124,8 @@ const deleteUser = async (req, res) => {
   }
 }
 
-module.exports = { registerUser, loginUser, logoutUser, deleteUser };
+module.exports = { registerUser,
+  loginUser,
+  logoutUser,
+  deleteUser
+};

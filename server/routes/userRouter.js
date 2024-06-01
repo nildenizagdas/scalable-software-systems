@@ -6,7 +6,7 @@ const {
   registerUser,
   loginUser,
   logoutUser,
-  deleteUser 
+  deleteUser,
 } = require('../controllers/userController.js')
 
 router

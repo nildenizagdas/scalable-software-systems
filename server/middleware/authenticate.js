@@ -24,12 +24,6 @@ const removeRefreshToken = (token) => {
   refreshTokens = refreshTokens.filter(refreshToken => refreshToken !== token);
 }
 
-
-// FIXME: for debugging purposes 
-function getRefreshTokens() {
-  return refreshTokens;
-}
-
 // https://mattermost.com/blog/json-web-token-jwt-authentication-in-nodejs-applications/
 const authenticateToken = (req, res, next) => {
   const token = req.headers['authorization']?.split(' ')[1];
@@ -55,4 +49,9 @@ const authenticateToken = (req, res, next) => {
   });
 };
 
-module.exports = {authenticateToken, genAccessToken, genRefreshToken, removeRefreshToken, getRefreshTokens};
+module.exports = {
+  authenticateToken, 
+  genAccessToken, 
+  genRefreshToken, 
+  removeRefreshToken, 
+};
