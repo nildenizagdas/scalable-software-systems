@@ -1,70 +1,110 @@
 <template>
   <div class="question-creation">
-    <!-- Question creation form -->
-    <div>
-      <label for="question">Question:</label>
-      <input type="text" v-model="question" @input="updateQuestion" required>
+    <div v-if="isEditing" class="question-form">
+      <!-- Question creation form -->
+      <div class="form-group">
+        <label for="question">Question:</label>
+        <input type="text" v-model="quizstore.quiz.Questionlist[questionIndex].question" required>
+      </div>
+      <!-- Answer creation form -->
+      <div v-for="(answer, index) in quizstore.quiz.Questionlist[questionIndex].answers" :key="index" class="form-group">
+
+        <label for="text">Answer:</label>
+        <input type="text" v-model="answer.text" required>
+
+        <label for="isCorrect">Is Correct:</label>
+        <input type="checkbox" v-model="answer.isCorrect">
+
+        <button @click="quizstore.removeAnswer(questionIndex, index)"
+          :disabled="quizstore.quiz.Questionlist[questionIndex].answers.length <= 2" type="button" class="delete-button">-
+        </button>
+      </div>
+      <!-- Add answer button -->
+      <button @click="quizstore.addAnswer(questionIndex)" 
+        :disabled="quizstore.quiz.Questionlist[questionIndex].answers.length >= 4"  type="button" class="add-button">
+        Add Answer
+      </button>
+      <!-- Hide button -->
+      <button @click="hide" type="button" class="hide-button">hide</button>
     </div>
-    <div>
-      <label for="read_time">Read Time:</label>
-      <input type="number" v-model="read_time" required/>
-    </div>
-    <div>
-      <label for="answer_time">Answer Time:</label>
-      <input type="number" v-model="answer_time" required/>
-    </div>
-    <!-- Add answer button -->
-    <button @click="addAnswer">Add Answer</button>
-    <!-- Answer creation form -->
-    <div v-for="(answer, index) in answers" :key="index">
-      <label for="text">Answer Text:</label>
-      <input type="text" v-model="answer.text" @input="updateQuestion" required>
-      <label for="isCorrect">Is Correct:</label>
-      <input type="checkbox" v-model="answer.isCorrect" @change="updateQuestion">
+    <div v-else class="question-display">
+      <p>{{ quizstore.quiz.Questionlist[questionIndex].question }}</p>
+      <button @click="edit"  type="button" class="edit-button">Edit</button>
     </div>
   </div>
 </template>
- 
+
 <script>
-  export default {
-    props: ['questionItem'], //FIXME: this needs type verification
-    data() {
-      return {
-        read_time: '',
-        answer_time: '',
-        question: '',
-        answers: [{ text: '', isCorrect: false }]
-      };
+import quizstore from '../globalStorage.js';
+
+export default {
+  props: {
+    questionIndex: Number,
+  },
+  data() {
+    return {
+      question: '',
+      isEditing: true // State to control editing mode
+    };
+  },
+  setup() {
+    return { quizstore };
+  },
+  methods: {
+    hide() {
+      this.isEditing = false;
     },
-    methods: {
-      addAnswer() {
-        this.answers.push({ text: '', isCorrect: false });
-      },
-      updateQuestion() {
-        this.$emit('update:questionItem',
-          {
-          read_time: this.read_time,
-          answer_time: this.answer_time,
-          question: this.question,
-          answers: this.answers
-          }
-        );
-      }
-    },
-    mounted() {
-      if (this.questionItem) {
-        this.read_time = this.questionItem.read_time;
-        this.answer_time = this.questionItem.answer_time;
-        this.question = this.questionItem.question;
-        this.answers = this.questionItem.answers;
-      }
+    edit() {
+      this.isEditing = true;
     }
-  };
+  },
+};
 </script>
-  
+
 <style scoped>
 .question-creation {
-  border: 2px solid green;
+  border: 2px solid black;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 10px;
+}
+
+.question-display {
+  display: flex;
+  align-items: center;
+}
+
+.question-display p {
+  margin-right: 10px;
+}
+
+.delete-button,
+.add-button,
+.hide-button,
+.edit-button {
+  padding: 5px 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+.delete-button:hover,
+.add-button:hover,
+.hide-button:hover,
+.edit-button:hover {
+  background-color: #45a049;
+}
+
+.delete-button:disabled,
+.add-button:disabled {
+  background-color: #dddddd;
+  color: #777777;
+  cursor: not-allowed;
 }
 </style>
-  

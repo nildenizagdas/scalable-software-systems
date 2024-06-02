@@ -4,22 +4,10 @@
 
     <quizCreation></quizCreation>
 
-    <div class="todo-container">
-    <ul>
-        <li v-for="(quiz, i) in quizzes" :key="quiz._id">
-        <div class="todo">
-        <span class="todo-name">{{ quiz.title }}</span>
-        <span class="todo-description">{{ quiz.description }}</span>
-        </div>
-        <button class="delete-btn" @click="removeTodo(quiz, i)">DELETE QUIZ</button>
-        </li>
-    </ul>
-    </div>
     </div>
 </template>
 
 <script>
-import axios from "axios";
 import quizCreation from './components/quizCreation.vue'
 
 export default {
@@ -31,16 +19,6 @@ export default {
   },
   components: {
     quizCreation
-  },
-  async mounted() {
-    const response = await axios.get("api/Quiz/");
-    this.quizzes = response.data;
-  },
-  methods: {
-    async removeTodo(item, i) {
-      await axios.delete("api/Quiz/" + item._id);
-      this.quizzes.splice(i, 1);
-    },
   }
 };
 </script>
