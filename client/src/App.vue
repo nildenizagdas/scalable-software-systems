@@ -15,7 +15,7 @@
 <script>
 import NavBar from "./components/NavBar.vue";
 import { getCookie } from './helpers.js'
-import user from './globalStorage.js'
+import {userStorage as user} from './globalStorage.js'
 
 export default {
   name: "App",

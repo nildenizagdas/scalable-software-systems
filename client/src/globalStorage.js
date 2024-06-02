@@ -14,4 +14,107 @@ const userStorage = reactive({
   }
 })
 
-export default userStorage
+//TODO: add more redundancy for stability
+const quizstore = reactive({
+    quiz: {
+        title: '',
+        description: '',
+        Questionlist: [
+          {
+            read_time: 0,
+            answer_time: 0,
+            question: '',
+            answers: [
+              { text: '', isCorrect: false },
+              { text: '', isCorrect: false }
+            ]
+          }
+        ]  
+    },
+    read_time_global: 0,
+    answer_time_global: 0,
+
+    updateReadTime() {
+        for (const question of this.quiz.Questionlist) {
+            question.read_time = this.read_time_global;
+        } 
+    },
+
+    updateAnswerTime() {
+        for (const question of this.quiz.Questionlist) {
+            question.answer_time = this.answer_time_global;
+        } 
+    },
+
+    addQuestion() {
+        this.quiz.Questionlist.push({
+          read_time: this.read_time_global,
+          answer_time: this.answer_time_global,
+          question: '',
+          answers: [
+            { text: '', isCorrect: false },
+            { text: '', isCorrect: false }
+          ]
+        });
+      },
+
+      removeQuestion(index) {
+        this.quiz.Questionlist.splice(index, 1);
+      },
+
+      //TODO: for more stable code, please add more validation...thx :*
+      validateQuiz() {
+        if (this.quiz.title == '') {
+          return {error: true, message: 'Cannot submit a quiz without a title'}
+        }
+        if (this.quiz.description == '') {
+          return {error: true, message: 'Cannot submit a quiz without a description'}
+        }
+        for (const question of this.quiz.Questionlist) {
+          if (question.question == '') {
+            return {error: true, message: 'Cannot submit an empty question'};
+          }
+          if (question.answers.some(answer => answer.text == '')) {
+            return {error: true, message: 'Cannot submit a question with an empty answer'};
+          }
+          if (question.answers.some(answer => answer.isCorrect) == false) {
+            return {error: true, message: 'Every question needs atleast one correct answer'};
+          }
+        }
+        return {error: false, message: ''};
+      },
+
+      addAnswer(questionindex) {
+        if (this.quiz.Questionlist[questionindex].answers.length < 4) {
+            this.quiz.Questionlist[questionindex].answers.push({ text: '', isCorrect: false });
+        }
+      },
+
+      removeAnswer(questionindex, answerindex) {
+        if (this.quiz.Questionlist[questionindex].answers.length > 2) {
+            this.quiz.Questionlist[questionindex].answers.splice(answerindex, 1);
+        }
+      },
+
+      resetQuiz() {
+        this.read_time_global = 0;
+        this.answer_time_global = 0;
+        this.quiz = {
+            title: '',
+            description: '',
+            Questionlist: [
+              {
+                read_time: 0,
+                answer_time: 0,
+                question: '',
+                answers: [
+                  { text: '', isCorrect: false },
+                  { text: '', isCorrect: false }
+                ]
+              }
+            ]
+        };
+    }
+});
+
+export default {quizstore, userStorage};

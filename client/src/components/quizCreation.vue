@@ -1,0 +1,189 @@
+<template>
+  <div class="quiz-creation">
+      <form @submit.prevent="addQuiz">
+        <div class="form-group">
+          <label for="title">Title:</label>
+          <input type="text" v-model="quizstore.quiz.title" required>
+        </div>
+        <div class="form-group">
+          <label for="description">Description:</label>
+          <textarea v-model="quizstore.quiz.description" maxlength="500" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="read_time">Read Time:</label>
+          <input type="number" v-model="quizstore.read_time_global" @input="quizstore.updateReadTime()" required min="1"/>
+        </div>
+        <div class="form-group">
+          <label for="answer_time">Answer Time:</label>
+          <input type="number" v-model="quizstore.answer_time_global" @input="quizstore.updateAnswerTime()" required min="1"/>
+        </div>
+        <div v-for="(question, index) in quizstore.quiz.Questionlist" :key="index" class="question-group">
+          <questionCreation :questionIndex="index"/>
+          <button @click.prevent="quizstore.removeQuestion(index)"
+            :disabled="quizstore.quiz.Questionlist.length <= 1" 
+            :class="{ 'disabled-button': quizstore.quiz.Questionlist.length <= 1 }">
+            Delete Question
+          </button>
+        </div>
+
+        <button @click.prevent="quizstore.addQuestion()">Add Question</button>
+        <button type="submit">Submit Quiz</button>
+        <!-- Error message box -->
+        <div v-if="error_message" :key="error_message_key" class="error-message">{{ error_message }}</div>
+        <!-- Success message box -->
+      <div v-if="success_message" class="success-message">{{ success_message }}</div>
+      </form>
+  </div>
+</template>
+  
+<script>
+import questionCreation from './questionCreation.vue';
+import axios from "axios";
+import quizstore from '../globalStorage.js';
+
+export default {
+    data() {
+      return {
+        error_message: '',
+        error_message_key: 0,
+        success_message: ''
+      };
+    },
+    setup() {
+      return { quizstore };
+    },
+    components: {
+        questionCreation
+    },
+    methods: {
+      async addQuiz() {
+
+        //perform validation (Maybe cap the amount of questions to 100 or sum)
+        const validationResult = quizstore.validateQuiz();
+        if (validationResult.error == true) {
+          this.error_message = validationResult.message;
+          this.error_message_key++; //rerender error_message
+          return;
+        }
+
+        // Submit quiz if validation passed
+        try {
+          console.log('Sending this quiz:', quizstore.quiz);
+          const response = await axios.post("/api/example_user/createQuiz", quizstore.quiz);
+          console.log('Received this response:', response);
+          this.success_message = 'Quiz submitted successfully!';
+          quizstore.resetQuiz();
+          this.error_message = ''; //resetting error message
+        } catch (error) {
+          console.error('Error submitting quiz:', error);
+          this.error_message = 'Failed to submit quiz.';
+          this.errorMessageKey++; // Increment key to trigger re-render
+        }
+      }
+    }
+};
+</script>
+  
+<style scoped>
+.quiz-creation {
+  border: 2px solid black;
+  padding: 20px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.question-group {
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+.disabled-button {
+  background-color: #dddddd; /* Grey background color */
+  color: #777777; /* Dark grey text color */
+  cursor: not-allowed; /* Cursor style */
+}
+
+.disabled-button:hover {
+  background-color: #dddddd; /* Grey background color on hover */
+  color: #777777; /* Dark grey text color on hover */
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.error-message {
+  color: white;
+  background-color: #e53935; /* Red background color */
+  padding: 20px; /* Increased padding */
+  border-radius: 10px; /* Increased border radius */
+  position: fixed;
+  bottom: 20px; /* Adjust as needed */
+  right: 20px; /* Adjust as needed */
+  z-index: 999; /* Ensure it's above other elements */
+  animation: slideInDown 0.5s ease forwards, fadeOut 5s ease forwards; /* Animation */
+}
+
+.success-message {
+  color: white;
+  background-color: #43a047; /* Green background color */
+  padding: 20px; /* Increased padding */
+  border-radius: 10px; /* Increased border radius */
+  position: fixed;
+  bottom: 20px; /* Adjust as needed */
+  right: 20px; /* Adjust as needed */
+  z-index: 999; /* Ensure it's above other elements */
+  animation: slideInDown 0.5s ease forwards, fadeOut 5s ease forwards; /* Animation */
+}
+
+@keyframes slideInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+</style>
+  
