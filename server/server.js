@@ -5,8 +5,8 @@ const cors = require('cors')
 const bodyParser = require('body-parser')
 const userRouter = require('./routes/userRouter.js')
 const quizRouter = require('./routes/quizRouter.js')
+const authRouter = require('./routes/authRouter.js')
 const cookieParser = require('cookie-parser');
-const { getRefreshTokens } = require('./middleware/authenticate.js') // FIXME: Remove
 
 app.use(cors()) // to allow cross origin requests
 app.use(bodyParser.json()) // to convert the request into JSON
@@ -21,11 +21,11 @@ mongoose.connect(mongoUrl)
 
 app.use('/api/', userRouter)
 app.use('/api/', quizRouter)
+app.use('/api/', authRouter)
 
 // app.listen(PORT, () => console.log(`App listening at http://localhost:${PORT}`))
 app.listen(PORT, () => {
     console.log(`App listening at http://localhost:${PORT}`);
-    
 });
 
 module.exports = app;
