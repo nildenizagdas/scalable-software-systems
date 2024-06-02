@@ -31,6 +31,7 @@
 <script>
 import axios from 'axios';
 import user from '../globalStorage.js'
+import { setCookie } from '../helpers.js'
 
 export default {
   props: {
@@ -74,11 +75,12 @@ export default {
       try {
         const response = await axios.post('/api/login', userData);
         this.responseMessage = response.data.message;
-        document.cookie = `token=${response.data.jwt}`;
-        document.cookie = `username=${response.data.username}`; // Does not overwrite the cookie, but adds to it
         this.responseType = "success";
-        user.setLoggedIn(response.data.username)
         this.close()
+
+        setCookie('token', response.data.jwt)
+        setCookie('username', response.data.username)
+        user.setLoggedIn(response.data.username)
 
       } catch (error) {
         this.responseMessage = error.response ? error.response.data.message : error.message;

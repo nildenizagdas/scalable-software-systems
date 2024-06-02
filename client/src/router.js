@@ -10,13 +10,13 @@ import user from './globalStorage.js'
 
 const routes = [
   // Default: Homepage
-  { path: '/', component: HomePage },
+  { path: '/', name: "HomePage", component: HomePage },
   
   // Create a quiz
-  { path: '/create', component: QuizCreation },
+  { path: '/create', name: 'QuizCreation', component: QuizCreation },
 
   // Own quizzes
-  { path: '/mine', props: {user_name: user.name}, component: UserQuizzes },
+  { path: '/mine', name: 'UserQuizzes', props: {user_name: user.name}, component: UserQuizzes },
 
   // Quizzes of specific user
   // props = true -> route.params are set as component props

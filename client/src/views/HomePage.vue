@@ -2,9 +2,11 @@
   <h2>Welcome to Quiz with us!</h2>
   <p>Try out these links:</p>
   <ul>
-    <li><a href="/mine">Your quizzes</a></li>
-    <li><a href="/user/damian2">Quizze von Damian 2</a></li>
-    <li><a href="/user/damian2/quiz_id_bla">Quiz Nr ... von Damian 2</a></li>
+    <li><RouterLink to="/mine">Your quizzes</RouterLink></li>
+    <li><RouterLink to="/create">Create a quiz</RouterLink></li>
+    <li><RouterLink to="/user/damian">Damian's Quizzes</RouterLink></li>
+    <li><RouterLink to="/user/damian/665c8a4c0071131d61ae89a0">Damian's Quiz with ID '665c8a4c0071131d61ae89a0'</RouterLink></li>
+    <li><RouterLink to="/blablabla">Not existing site</RouterLink></li>
   </ul>
 </template>
 

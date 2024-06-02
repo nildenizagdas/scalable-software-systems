@@ -10,7 +10,7 @@
   
       <a class="user_management" @click="logout">Logout</a>
 
-      <RouterLink to="/" class="user_management">
+      <RouterLink to="/mine" class="user_management">
         <u>{{ user.name }}</u>
       </RouterLink>
     </div>
@@ -42,7 +42,7 @@ const axios = require('axios');
 
 import Register from './RegisterField.vue'
 import Login from './LoginField.vue'
-import { getCookie } from '../helpers.js'
+import { getCookie, deleteCookie } from '../helpers.js'
 import user from '../globalStorage.js'
 
 export default {
@@ -63,18 +63,17 @@ export default {
   methods: {
     async logout() {
       try {
-        const headers = { 'authorization': `Bearer ${getCookie('token')}` }
-        console.log(headers)
-
         var res = await axios.get('/api/logout', {
-          headers: headers
+          headers: { 'authorization': `Bearer ${getCookie('token')}` }
         })
         console.log('Respose received:', res.data);
 
         if (res.status == 200) {
-          document.cookie = `token=`;
-          document.cookie = `username=`;
+          deleteCookie('token')
+          deleteCookie('username')
           user.setLoggedOut()
+          /* // Redirect to home page
+          this.$router.push({name: 'HomePage'}) */
         }
       }
       catch (error) {

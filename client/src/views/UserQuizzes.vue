@@ -7,7 +7,27 @@
       <h2><u>{{ user_name }}</u>'s created quizzes</h2>
     </div>
 
-    {{ quizzes }}
+    <!-- shown on /mine if not logged in -->
+    <div v-if="!user_name && !user.name">
+      <h3>You have to log in first!</h3>
+    </div>
+
+    <div v-if="quizzes.length == 0">
+      <!-- shown on /mine if no quiz was created yet -->
+      <div v-if="!user_name || user_name == user.name">
+        <b>... None. <RouterLink to="/create">Create</RouterLink> a quiz first!</b>
+      </div>
+      <div v-else>
+        <b>... None created yet</b>
+      </div>
+    </div>
+
+    <div v-for="quiz in quizzes" :key="quiz._id">
+      <hr>
+      <h3>{{ quiz.title }}</h3>
+      <p>{{ quiz.description }}</p>
+      <RouterLink :to="'/user/' + userToDisplay + '/' + quiz._id">View quiz</RouterLink>
+    </div>
 
     <!-- <ul>
       <li v-for="quiz in quizzes" :key="quiz._id">
@@ -41,7 +61,8 @@ export default {
   },
   data() { 
     return {
-      quizzes: []
+      quizzes: [],
+      userToDisplay: this.user_name || user.name // user.name is currently logged in user
     }
   },
   setup() {
@@ -49,7 +70,7 @@ export default {
   },
   async mounted() {
     try {
-      const response = await axios.get("/api/" + this.user_name + "/quizzes");
+      const response = await axios.get("/api/" + this.userToDisplay + "/quizzes");
       console.log(response)
       this.quizzes = response.data;
     } catch (error) {

@@ -123,11 +123,23 @@ export default {
   font-size: 14px;
 }
 
-.delete-btn {
-  background-color: #f44336;
+.btn {
   color: white;
   padding: 10px;
+  margin: 2px;
   cursor: pointer;
   border: none;
+}
+
+.delete-btn {
+  background-color: #f44336;
+}
+
+.edit-btn {
+  background-color: #dbdbdb;
+}
+
+.play-btn {
+  background-color: #dbdbdb;
 }
 </style>

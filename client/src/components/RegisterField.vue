@@ -37,6 +37,7 @@
 <script>
 import axios from 'axios';
 import user from '../globalStorage.js'
+import { setCookie } from '../helpers.js'
 
 export default {
   props: {
@@ -88,11 +89,12 @@ export default {
         // Also directly login the user after sucessfull registration
         // userData can be reused
         const res_login = await axios.post('/api/login', userData);
-        document.cookie = `token=${res_login.data.jwt}`;
-        document.cookie = `username=${res_login.data.username}`; // Does not overwrite the cookie, but adds to it
-        user.setLoggedIn(res_login.data.username)
         this.responseType = "success";
         this.close()
+        
+        setCookie('token', res_login.data.jwt)
+        setCookie('username', res_login.data.username)
+        user.setLoggedIn(res_login.data.username)
 
       } catch (error) {
         this.responseMessage = error.response ? error.response.data.message : error.message;
