@@ -43,7 +43,7 @@ const axios = require('axios');
 import Register from './RegisterField.vue'
 import Login from './LoginField.vue'
 import { getCookie, deleteCookie } from '../helpers.js'
-import user from '../globalStorage.js'
+import {userStorage as user} from '../globalStorage.js'
 
 export default {
   components:{

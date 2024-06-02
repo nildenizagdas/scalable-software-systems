@@ -117,4 +117,4 @@ const quizstore = reactive({
     }
 });
 
-export default {quizstore, userStorage};
+export { userStorage, quizstore }

@@ -30,7 +30,7 @@
 
 <script>
 import axios from 'axios';
-import user from '../globalStorage.js'
+import {userStorage as user} from '../globalStorage.js'
 import { setCookie } from '../helpers.js'
 
 export default {

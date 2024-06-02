@@ -52,7 +52,7 @@
 
 <script>
 import axios from "axios";
-import user from '../globalStorage.js'
+import {userStorage as user} from '../globalStorage.js'
 
 export default {
   name: 'UserQuizzes',

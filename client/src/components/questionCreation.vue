@@ -35,7 +35,7 @@
 </template>
 
 <script>
-import quizstore from '../globalStorage.js';
+import {quizstore} from '../globalStorage.js'
 
 export default {
   props: {

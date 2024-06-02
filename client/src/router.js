@@ -6,7 +6,7 @@ import UserQuizzes from './views/UserQuizzes.vue'
 import SingleQuiz from './views/SingleQuiz.vue'
 import NotFound from './views/404NotFound.vue'
 
-import user from './globalStorage.js'
+import {userStorage as user} from './globalStorage.js'
 
 const routes = [
   // Default: Homepage
