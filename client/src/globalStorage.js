@@ -32,8 +32,8 @@ const quizstore = reactive({
           }
         ]  
     },
-    read_time_global: 0,
-    answer_time_global: 0,
+    read_time_global: 15,
+    answer_time_global: 30,
 
     updateReadTime() {
         for (const question of this.quiz.Questionlist) {
@@ -102,8 +102,8 @@ const quizstore = reactive({
       },
 
       resetQuiz() {
-        this.read_time_global = 0;
-        this.answer_time_global = 0;
+        this.read_time_global = 15;
+        this.answer_time_global = 30;
         this.quiz = {
             title: '',
             description: '',

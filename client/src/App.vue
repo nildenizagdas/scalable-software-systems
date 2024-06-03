@@ -1,15 +1,12 @@
 <template>
-
-<header>
-  <NavBar></NavBar>
-</header>
+  <header>
+    <NavBar></NavBar>
+  </header>
 
   <div class="main">
-
     <!-- HERE THE SUBPAGES ARE EMBEDDED -->
     <RouterView />
-  
-    </div>
+  </div>
 </template>
 
 <script>
@@ -21,8 +18,6 @@ export default {
   name: "App",
   data() {
     return {
-      loggedIn: false,
-      loggedInUsername: "",
       quizzes: [],
     };
   },
@@ -41,21 +36,19 @@ export default {
       user.setLoggedOut()
     }
     console.log('User:', user)
-  }/* ,
-  methods: {
-    updateLoginStatus(status) {
-      this.loggedIn = status.loggedIn
-      this.loggedInUsername = status.loggedInUsername
-    }
-  }, */
+  }
 };
 </script>
 
 <style>
 .main {
-  margin: auto;
-  margin-top: 3rem;
-  max-width: 400px;
+  margin: 0 auto;
+  margin-top: 1rem;
+  max-width: 800px;
+  padding: 20px;
+
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }
 
 .form {
@@ -64,63 +57,10 @@ export default {
   align-items: center;
 }
 
- h3{
+h3 {
   font-size: 22px;
   font-weight: bold;
   text-align: center;
-}
-
-.input {
-  width: 100%;
-  padding: 10px;
-}
-
-.submit-button {
-  width: 400px;
-  padding: 10px;
-  background-color: #1976d2;
-  color: white;
-  cursor: pointer;
-}
-
-.todo-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.todo-container ul {
-  width: 100%;
-  list-style: none;
-  padding: 0;
-}
-
-.todo-container ul li {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px;
-  border-bottom: 1px solid #e0e0e0;
-}
-
-.todo {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  padding: 10px;
-  max-width: 250px;
-}
-
-.todo-name {
-  font-size: 18px;
-  font-weight: bold;
-}
-
-.todo-description {
-  max-width: 70%;
-  font-size: 14px;
 }
 
 .btn {
@@ -131,6 +71,7 @@ export default {
   border: none;
 }
 
+/* ============================ Quiz detail ============================ */
 .delete-btn {
   background-color: #f44336;
 }
@@ -142,4 +83,5 @@ export default {
 .play-btn {
   background-color: #dbdbdb;
 }
+
 </style>

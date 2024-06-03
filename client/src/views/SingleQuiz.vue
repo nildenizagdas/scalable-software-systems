@@ -1,33 +1,36 @@
 <template>
-  <div class="quiz-list">
-    <div v-if="isOwner">
-      <h4>Your quiz</h4>
-    </div>
-    <div v-else>
-      <h4><u>{{ user_name }}</u>'s quiz</h4>
-    </div>
-    
-    <h2>{{ quiz.title }}</h2>
-    <b>Description:</b> <p>{{ quiz.description }}</p>
-    <b>Questions:</b>
+  <h1 class="quiz-title">{{ quiz.title }}</h1>
+
+  <div v-if="isOwner">
+    <h3><RouterLink :to="'/user/' + user_name">Your</RouterLink> quiz</h3>
+  </div>
+  <div v-else>
+    <h3><u><RouterLink :to="'/user/' + user_name">{{ user_name }}</RouterLink></u>'s quiz</h3>
+  </div>
+  
+  <b>Description:</b> <p>{{ quiz.description }}</p>
+  <b>Questions:</b>
+  <div class="answer-list">
     <ul>
       <li v-for="question in quiz.Questionlist" :key="question._id">
         <b>{{ question.question }}</b>
         <ul>
           <li v-for="answer in question.answers" :key="answer._id">
-            <span>{{ answer.text }}</span>
-            <span v-if="answer.isCorrect"> - Correct</span>
+            <span v-if="answer.isCorrect" class="answer-correct">✅</span>
+            <span v-else>❌</span>
+            &nbsp; 
+            <span>{{ answer.text }}</span> 
           </li>
         </ul>
       </li>
     </ul>
+  </div>
 
-    <p></p>
-    <div v-if="isOwner">
-      <button class="btn play-btn" @click="alert('WIP')">Play Quiz</button>
-      <button class="btn edit-btn" @click="alert('WIP')">Edit Quiz</button>
-      <button class="btn delete-btn" @click="deleteQuiz()">DELETE QUIZ</button>
-    </div>
+  <p></p>
+  <div v-if="isOwner">
+    <button class="btn play-btn" @click="alert('WIP')">Play Quiz</button>
+    <button class="btn edit-btn" @click="alert('WIP')">Edit Quiz</button>
+    <button class="btn delete-btn" @click="deleteQuiz()">DELETE QUIZ</button>
   </div>
 </template>
 
@@ -95,29 +98,28 @@ export default {
 
 
 <style scoped>
-.quiz-list {
-  padding: 20px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  max-width: 400px;
-  margin: 0 auto;
+h3 {
+  text-align: left;
 }
-
-.quiz-list h2 {
+.answer-list h2, .quiz-title {
   text-align: center;
 }
 
-.quiz-list ul {
+.answer-list ul {
   list-style-type: none;
   padding: 0;
 }
 
-.quiz-list li {
+.answer-list li {
   padding: 10px;
   border-bottom: 1px solid #ddd;
 }
 
-.quiz-list li:last-child {
+.answer-list li:last-child {
   border-bottom: none;
+}
+
+.answer-correct {
+  color: green;
 }
 </style>

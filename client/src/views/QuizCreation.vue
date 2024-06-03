@@ -14,11 +14,11 @@
           <textarea v-model="quizstore.quiz.description" maxlength="500" required></textarea>
         </div>
         <div class="form-group">
-          <label for="read_time">Read Time:</label>
+          <label for="read_time">Question Read Time:</label>
           <input type="number" v-model="quizstore.read_time_global" @input="quizstore.updateReadTime()" required min="1"/>
         </div>
         <div class="form-group">
-          <label for="answer_time">Answer Time:</label>
+          <label for="answer_time">Question Answer Time:</label>
           <input type="number" v-model="quizstore.answer_time_global" @input="quizstore.updateAnswerTime()" required min="1"/>
         </div>
         <div v-for="(question, index) in quizstore.quiz.Questionlist" :key="index" class="question-group">
@@ -31,6 +31,7 @@
         </div>
 
         <button @click.prevent="quizstore.addQuestion()">Add Question</button>
+        &nbsp;
         <button type="submit">Submit Quiz</button>
         <!-- Error message box -->
         <div v-if="error_message" :key="error_message_key" class="error-message">{{ error_message }}</div>
@@ -41,7 +42,7 @@
 </template>
   
 <script>
-import questionCreation from '../components/questionCreation.vue';
+import questionCreation from '../components/QuestionCreation.vue';
 import axios from "axios";
 import {quizstore} from '../globalStorage.js';
 import {userStorage as user} from '../globalStorage.js'
@@ -94,9 +95,7 @@ export default {
   
 <style scoped>
 .quiz-creation {
-  border: 2px solid lightgray;
   padding: 20px;
-  max-width: 600px;
   margin: auto;
 }
 
