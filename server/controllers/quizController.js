@@ -3,13 +3,19 @@ const User = require("../models/User");
 
 const createQuiz = async (req, res) => {
   try {
-    const { title, description, Questionlist } = req.body;
+    const { title, description, creator, Questionlist } = req.body;
 
     const quiz = new Quiz({
       title,
       description,
+      creator,
       Questionlist
     });
+
+    // checking if creator and req.params.user_name are the same -> if not then someone is trying to mess with us
+    if (creator != req.params.user_name) {
+      res.status(400).json({ message: 'The creator of the quiz and the submitting user are not the same' });
+    }
 
     // Save the new quiz to the database
     const newQuiz = await quiz.save();

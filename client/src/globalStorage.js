@@ -19,6 +19,7 @@ const quizstore = reactive({
     quiz: {
         title: '',
         description: '',
+        creator: '',
         Questionlist: [
           {
             read_time: 0,
@@ -106,6 +107,7 @@ const quizstore = reactive({
         this.quiz = {
             title: '',
             description: '',
+            creator: '',
             Questionlist: [
               {
                 read_time: 0,
