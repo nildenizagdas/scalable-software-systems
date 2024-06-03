@@ -63,7 +63,7 @@ export default {
 
 <style scoped>
 .question-creation {
-  border: 2px solid black;
+  border: 2px solid lightgray;
   padding: 20px;
   margin-bottom: 20px;
 }
@@ -81,12 +81,21 @@ export default {
   margin-right: 10px;
 }
 
-.delete-button,
 .add-button,
 .hide-button,
 .edit-button {
   padding: 5px 10px;
-  background-color: #4CAF50;
+  background-color: #6200ea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+.delete-button {
+  padding: 5px 10px;
+  background-color: #e53935;
   color: white;
   border: none;
   border-radius: 5px;
@@ -98,7 +107,11 @@ export default {
 .add-button:hover,
 .hide-button:hover,
 .edit-button:hover {
-  background-color: #45a049;
+  background-color: #3700b3;
+}
+
+.delete-button:hover {
+  background-color: #E10600;
 }
 
 .delete-button:disabled,

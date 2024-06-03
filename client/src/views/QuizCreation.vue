@@ -1,5 +1,9 @@
 <template>
-  <div class="quiz-creation">
+  <div v-if="!user.name" class="quiz-creation">
+    <p>You need to be logged in in order to create a quiz!</p>
+  </div>
+
+  <div v-else class="quiz-creation">
       <form @submit.prevent="addQuiz">
         <div class="form-group">
           <label for="title">Title:</label>
@@ -21,7 +25,7 @@
           <questionCreation :questionIndex="index"/>
           <button @click.prevent="quizstore.removeQuestion(index)"
             :disabled="quizstore.quiz.Questionlist.length <= 1" 
-            :class="{ 'disabled-button': quizstore.quiz.Questionlist.length <= 1 }">
+            :class="{ 'disabled-button': quizstore.quiz.Questionlist.length <= 1, 'enabled-delete-button': quizstore.quiz.Questionlist.length > 1 }">
             Delete Question
           </button>
         </div>
@@ -40,6 +44,7 @@
 import questionCreation from '../components/questionCreation.vue';
 import axios from "axios";
 import {quizstore} from '../globalStorage.js';
+import {userStorage as user} from '../globalStorage.js'
 
 export default {
     data() {
@@ -50,7 +55,7 @@ export default {
       };
     },
     setup() {
-      return { quizstore };
+      return { quizstore, user };
     },
     components: {
         questionCreation
@@ -69,7 +74,7 @@ export default {
         // Submit quiz if validation passed
         try {
           console.log('Sending this quiz:', quizstore.quiz);
-          const response = await axios.post("/api/example_user/createQuiz", quizstore.quiz);
+          const response = await axios.post("/api/" + user.name + "/createQuiz", quizstore.quiz);
           console.log('Received this response:', response);
           this.success_message = 'Quiz submitted successfully!';
           quizstore.resetQuiz();
@@ -86,7 +91,7 @@ export default {
   
 <style scoped>
 .quiz-creation {
-  border: 2px solid black;
+  border: 2px solid lightgray;
   padding: 20px;
   max-width: 600px;
   margin: auto;
@@ -102,7 +107,7 @@ export default {
 
 button {
   padding: 10px 20px;
-  background-color: #4CAF50;
+  background-color: #6200ea;
   color: white;
   border: none;
   border-radius: 5px;
@@ -110,7 +115,15 @@ button {
 }
 
 button:hover {
-  background-color: #45a049;
+  background-color: #3700b3;
+}
+
+.enabled-delete-button {
+  background-color: #e53935;
+}
+
+.enabled-delete-button:hover {
+  background-color: #E10600;
 }
 
 .disabled-button {
