@@ -64,6 +64,7 @@ const loginUser = async (req, res) => {
       res.status(404).json({
         message: "User does not exist",
       });
+      return; // 05.06.24: added return, otherwise backend crashes if user does not exist
     }
     const isMatch = await foundUser.comparePassword(password);
 
