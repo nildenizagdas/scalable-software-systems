@@ -24,7 +24,7 @@ app.use('/api/', quizRouter)
 app.use('/api/', authRouter)
 
 // app.listen(PORT, () => console.log(`App listening at http://localhost:${PORT}`))
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
     console.log(`App listening at http://localhost:${PORT}`);
 });
 
