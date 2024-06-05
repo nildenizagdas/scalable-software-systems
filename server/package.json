@@ -22,7 +22,8 @@
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.3.5",
-    "vite": "^5.2.11"
+    "vite": "^5.2.11",
+    "vue-router": "^4.3.2"
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
