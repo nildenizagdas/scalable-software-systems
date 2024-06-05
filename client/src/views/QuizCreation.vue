@@ -47,6 +47,7 @@ import questionCreation from '../components/questionCreation.vue';
 import axios from "axios";
 import { quizstore } from '../globalStorage.js';
 import { userStorage as user } from '../globalStorage.js'
+import { getCookie } from '../helpers.js'
 
 export default {
   data() {
@@ -78,12 +79,13 @@ export default {
 
       // Submit quiz if validation passed
       try {
+        const res = await axios.post('/api/' + user.name + '/createQuiz',
+          quizstore.quiz,
+          {
+            headers: { 'authorization': `Bearer ${getCookie('token')}` }
+          });
 
-        const res = await axios.post('/api/' + user.name + '/createQuiz', {
-          data: quizstore.quiz,
-          headers: { 'authorization': `Bearer ${getCookie('token')}` }
-        })
-
+        // const res = await axios.post("/api/" + user.name + "/createQuiz", quizstore.quiz);
         console.log('Sending this quiz:', quizstore.quiz);
         console.log('Received this response:', res);
         this.success_message = 'Quiz submitted successfully!';
