@@ -1,6 +1,6 @@
 const axios = require('axios');
 
-axios.get('http://localhost:3000/api/allQuizzes')
+axios.get('http://35.240.34.54:3000/api/allQuizzes')
   .then(response => {
     console.log('All quizzes:\n', response.data);
   })
