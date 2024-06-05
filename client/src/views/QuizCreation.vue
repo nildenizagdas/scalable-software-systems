@@ -14,11 +14,11 @@
           <textarea v-model="quizstore.quiz.description" maxlength="500" required></textarea>
         </div>
         <div class="form-group">
-          <label for="read_time">Question Read Time:</label>
+          <label for="read_time">Question Read Time in seconds:</label>
           <input type="number" v-model="quizstore.read_time_global" @input="quizstore.updateReadTime()" required min="1"/>
         </div>
         <div class="form-group">
-          <label for="answer_time">Question Answer Time:</label>
+          <label for="answer_time">Question Answer Time in seconds:</label>
           <input type="number" v-model="quizstore.answer_time_global" @input="quizstore.updateAnswerTime()" required min="1"/>
         </div>
         <div v-for="(question, index) in quizstore.quiz.Questionlist" :key="index" class="question-group">
@@ -42,7 +42,7 @@
 </template>
   
 <script>
-import questionCreation from '../components/QuestionCreation.vue';
+import questionCreation from '../components/questionCreation.vue';
 import axios from "axios";
 import {quizstore} from '../globalStorage.js';
 import {userStorage as user} from '../globalStorage.js'
