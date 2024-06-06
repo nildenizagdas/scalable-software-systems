@@ -43,7 +43,7 @@
 </template>
 
 <script>
-import questionCreation from '../components/questionCreation.vue';
+import questionCreation from '../components/QuestionCreation.vue';
 import axios from "axios";
 import { quizstore } from '../globalStorage.js';
 import { userStorage as user } from '../globalStorage.js'

@@ -33,7 +33,7 @@
     </div>
   </div>
 </template>
-
+ 
 <script>
 import {quizstore} from '../globalStorage.js'
 
