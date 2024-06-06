@@ -94,22 +94,9 @@ const deleteQuiz = async (req, res) => {
 }
 
 const editQuiz = async (req, res) => {
-  const { quiz_id, user_name, title, description, questionlist } = req.params;
 
   try {
-    const user = await User.findOne({ username: user_name });
-
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
-
-    const update = {
-      title: title,
-      description: description,
-      Questionlist: questionlist,
-    };
-
-    const quiz = await Quiz.findByIdAndUpdate(quiz_id, update, {
+    const quiz = await Quiz.findByIdAndUpdate(quiz_id, req.body, {
       new: true
     });
 
