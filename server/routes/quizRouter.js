@@ -2,12 +2,13 @@ const { Router } = require('express')
 const router = Router()
 const { authenticateToken } = require('../middleware/authenticate.js')
 
-const { 
+const {
   createQuiz,
   getQuiz,
   quizzesFromUser,
   getAllQuizzes,
-  deleteQuiz
+  deleteQuiz,
+  editQuiz
 } = require('../controllers/quizController')
 
 router
@@ -15,6 +16,7 @@ router
   .get("/:user_name/:quiz_id", getQuiz)
   .get("/allQuizzes", getAllQuizzes)
   .delete("/:user_name/:quiz_id", authenticateToken, deleteQuiz)
-  .post("/:user_name/createQuiz", createQuiz)
+  .post("/:user_name/createQuiz", authenticateToken, createQuiz)
+  // .post("/:user_name/editQuiz", authenticateToken, editQuiz)
 
 module.exports = router

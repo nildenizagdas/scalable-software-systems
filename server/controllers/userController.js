@@ -4,10 +4,10 @@ const SALT_FACTOR = 10;
 const cookieparser = require('cookie-parser');
 const { isValidPassword, passwordErrors } = require('./Utils.js')
 
-const { 
-  genAccessToken, 
-  genRefreshToken, 
-  removeRefreshToken, 
+const {
+  genAccessToken,
+  genRefreshToken,
+  removeRefreshToken,
 } = require('../middleware/authenticate.js')
 
 const registerUser = async (req, res) => {
@@ -46,9 +46,9 @@ const registerUser = async (req, res) => {
     })
     const savedUser = await newUser.save();
 
-    res.status(201).json({
+    return res.status(201).json({
       message: "Registration was successful",
-      user: savedUser 
+      user: savedUser
     });
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -61,10 +61,9 @@ const loginUser = async (req, res) => {
     const foundUser = await User.findOne({ username: username });
 
     if (!foundUser) {
-      res.status(404).json({
+      return res.status(404).json({
         message: "User does not exist",
       });
-      return; // 05.06.24: added return, otherwise backend crashes if user does not exist
     }
     const isMatch = await foundUser.comparePassword(password);
 
@@ -72,16 +71,16 @@ const loginUser = async (req, res) => {
       const accessToken = genAccessToken(username);
       const refreshToken = genRefreshToken(username);
 
-      res.status(200).json({ 
+      return res.status(200).json({
         message: "User Login Successful!",
         jwt: accessToken,
         refreshToken: refreshToken,
         username: username,
-      }); 
+      });
 
     }
     else {
-      res.status(401).json({ message: "Password incorrect!"});
+      return res.status(401).json({ message: "Password incorrect!" });
     }
   } catch (error) {
     res.status(401).json({ message: error.message }); // unauthorized
@@ -111,11 +110,11 @@ const deleteUser = async (req, res) => {
     const isDeleted = await User.findOneAndDelete({ username });
 
     if (isDeleted) {
-      res.status(200).json({ 
+      return res.status(200).json({
         message: "User " + username + " was deleted!"
       });
     } else {
-      res.status(500).json({
+      return res.status(500).json({
         message: "User Deletion failed"
       })
     }
@@ -125,7 +124,8 @@ const deleteUser = async (req, res) => {
   }
 }
 
-module.exports = { registerUser,
+module.exports = {
+  registerUser,
   loginUser,
   logoutUser,
   deleteUser

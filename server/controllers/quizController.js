@@ -14,7 +14,7 @@ const createQuiz = async (req, res) => {
 
     // checking if creator and req.params.user_name are the same -> if not then someone is trying to mess with us
     if (creator != req.params.user_name) {
-      res.status(400).json({ message: 'The creator of the quiz and the submitting user are not the same' });
+      return res.status(400).json({ message: 'The creator of the quiz and the submitting user are not the same' });
     }
 
     // Save the new quiz to the database
@@ -29,7 +29,7 @@ const createQuiz = async (req, res) => {
     await user.save();
 
     // Send response
-    res.status(201).json(newQuiz);
+    return res.status(201).json(newQuiz);
   } catch (error) {
     res.status(400).json({ message: error.message });
   }
@@ -42,7 +42,7 @@ const getQuiz = async (req, res) => {
     if (!quiz) {
       return res.status(404).json({ message: "Quiz not found" });
     }
-    res.status(200).json(quiz);
+    return res.status(200).json(quiz);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -54,7 +54,7 @@ const quizzesFromUser = async (req, res) => {
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     }
-    res.status(200).json(user.quizzes);
+    return res.status(200).json(user.quizzes);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -63,7 +63,7 @@ const quizzesFromUser = async (req, res) => {
 const getAllQuizzes = async (req, res) => {
   try {
     const quizes = await Quiz.find()
-    res.status(200).send(quizes)
+    return res.status(200).send(quizes)
   } catch (error) {
     res.status(500).json({ message: error.message })
   }
@@ -87,10 +87,47 @@ const deleteQuiz = async (req, res) => {
     user.quizzes.pull(quiz._id); // Use pull to remove the ID from the array
     await user.save(); // Save the updated user document
 
-    res.json({ message: "Quiz was deleted" });
+    return res.json({ message: "Quiz was deleted" });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 }
 
-module.exports = { createQuiz, getQuiz, quizzesFromUser, getAllQuizzes, deleteQuiz };
+const editQuiz = async (req, res) => {
+  const { quiz_id, user_name, title, description, questionlist } = req.params;
+
+  try {
+    const user = await User.findOne({ username: user_name });
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const update = {
+      title: title,
+      description: description,
+      Questionlist: questionlist,
+    };
+
+    const quiz = await Quiz.findByIdAndUpdate(quiz_id, update, {
+      new: true
+    });
+
+    if (!quiz) {
+      return res.status(404).json({ message: "Quiz not found" });
+    }
+
+    return res.json({ message: "Quiz was edited" });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+}
+
+module.exports = {
+  createQuiz,
+  getQuiz,
+  quizzesFromUser,
+  getAllQuizzes,
+  deleteQuiz,
+  editQuiz
+};
