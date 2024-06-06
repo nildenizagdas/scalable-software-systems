@@ -94,6 +94,7 @@ const deleteQuiz = async (req, res) => {
 }
 
 const editQuiz = async (req, res) => {
+  const { quiz_id } = req.params;
 
   try {
     const quiz = await Quiz.findByIdAndUpdate(quiz_id, req.body, {

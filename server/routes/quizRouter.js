@@ -17,6 +17,6 @@ router
   .get("/allQuizzes", getAllQuizzes)
   .delete("/:user_name/:quiz_id", authenticateToken, deleteQuiz)
   .post("/:user_name/createQuiz", authenticateToken, createQuiz)
-  // .post("/:user_name/editQuiz", authenticateToken, editQuiz)
+  .post("/:user_name/:quiz_id/edit", authenticateToken, editQuiz)
 
 module.exports = router
