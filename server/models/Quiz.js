@@ -3,8 +3,13 @@ const { Schema } = mongoose;
 
 const quizSchema = new Schema({
     title: { type: String, required: true },
+    creator_name: {type: String, required: true},
+    creator:
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref:"User"
+        },
     description: { type: String, required: true },
-    creator: {type: String, required: true},
     Questionlist: [
         {
             read_time: { type: Number, default: 30 },
@@ -28,5 +33,3 @@ const quizSchema = new Schema({
 
 const Quiz = mongoose.model('Quiz', quizSchema);
 module.exports = Quiz;
-
-
