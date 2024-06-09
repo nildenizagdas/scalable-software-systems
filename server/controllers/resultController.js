@@ -3,7 +3,7 @@ const Session = require("../models/Session");
 const { Schema } = mongoose;
 
 const createResult = async (req, res) => {
-  const { sessionID, playerName, selected_options } = req.body;
+  const { sessionID, playerName, selected_options, startTime } = req.body;
 
   try {
     const session = await Session.findByID(sessionID);
@@ -11,7 +11,7 @@ const createResult = async (req, res) => {
       return res.status(404).json({ message: "not found Session" });
     }
 
-    if (!session.Players.includes(name)) {
+    if (!session.Players.includes(playerName)) {
       return res
         .status(404)
         .json({ message: "the player u looking not in the session is" });
