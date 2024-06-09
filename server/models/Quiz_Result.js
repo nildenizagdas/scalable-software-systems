@@ -1,26 +1,30 @@
 const mongoose = require("mongoose");
-const User = require("./User");
 
 const ResultSchema = new Schema({
-    Quiz: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Quiz'
-    },
-    UserAnswers: [{
-        User: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref:'User'
+  Session: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Session",
+  },
+  UserAnswers: [
+    {
+      name: {
+        type: String,
+        required: true,
+      },
+      Answers: [
+        {
+          selectedOptions: [{ type: Number }],
+          time: {
+            type: Number,
+            required: true,
+          },
         },
-        Answers:[{
-            selectedOptions:[{type: Number}],
-            score:{
-                type: Number,
-                base: 0
-            },
-            time:{
-                type: Number,
-                required: true
-            }
-        }]
-    }]
-})
+      ],
+    },
+  ],
+});
+
+ResultSchema.index({ quiz: 1, "userAnswers.playerName": 1 }, { unique: true });
+
+const Result = mongoose.model("Result", ResultSchema);
+module.exports = Result;

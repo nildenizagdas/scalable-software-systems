@@ -5,20 +5,6 @@ var SALT_WORK_FACTOR = 10;
 // https://stackoverflow.com/questions/46155/how-can-i-validate-an-email-address-in-javascript
 const EmailRegx = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
 
-const player = new mongoose.Schema(
-    {
-    
-       User:{
-        type: String,
-        required: true
-       }
-
-    }
-)
-const Player = mongoose.model('Player', player);
-
-module.exports = Player;
-
 const userSchema = new mongoose.Schema({
     username: {
         type: String,  

@@ -3,7 +3,7 @@ const User = require("../models/User");
 
 const createQuiz = async (req, res) => {
   try {
-    const { title, description, Questionlist,user_id, } = req.body;
+    const { title, description, Questionlist, user_id } = req.body;
     const { user_name } = req.params;
 
     const quiz = new Quiz({
@@ -11,8 +11,7 @@ const createQuiz = async (req, res) => {
       description,
       Questionlist,
       user_id,
-      user_name
-
+      user_name,
     });
 
     // Save the new quiz to the database
@@ -43,7 +42,7 @@ const getQuiz = async (req, res) => {
 const quizzesFromUser = async (req, res) => {
   const { userId } = req.params;
   try {
-    const user = await User.findById(userId)
+    const user = await User.findById(userId);
 
     if (!user) {
       return res.status(404).json({ message: "User not found" });
@@ -58,12 +57,12 @@ const quizzesFromUser = async (req, res) => {
 
 const getAllQuizzes = async (req, res) => {
   try {
-    const quizes = await Quiz.find()
-    res.status(200).send(quizes)
+    const quizes = await Quiz.find();
+    res.status(200).send(quizes);
   } catch (error) {
-    res.status(500).json({ message: error.message })
+    res.status(500).json({ message: error.message });
   }
-}
+};
 const deleteQuiz = async (req, res) => {
   const { quiz_id, user_name } = req.params;
 
@@ -86,13 +85,13 @@ const deleteQuiz = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
-}
+};
 
 const editQuiz = async (req, res) => {
-
+  const { quiz_id } = req.params;
   try {
     const quiz = await Quiz.findByIdAndUpdate(quiz_id, req.body, {
-      new: true
+      new: true,
     });
 
     if (!quiz) {
@@ -103,14 +102,13 @@ const editQuiz = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
-}
+};
 
-
-module.exports = { 
-  createQuiz, 
-  getQuiz, 
-  quizzesFromUser, 
-  getAllQuizzes, 
+module.exports = {
+  createQuiz,
+  getQuiz,
+  quizzesFromUser,
+  getAllQuizzes,
   deleteQuiz,
-  editQuiz
+  editQuiz,
 };
