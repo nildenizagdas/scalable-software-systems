@@ -2,20 +2,19 @@ const mongoose = require("mongoose");
 const { Schema } = mongoose;
 
 const questionSchema = new Schema({
-  title:{ type: String, required: true},
+  title: { type: String, required: true },
   read_time: { type: Number, default: 30 },
   answer_time: { type: Number, default: 30 },
-      question: { type: String, required: true },
-      answers: {
-        answers: [
-          {
-            text: { type: String, required: true },
-          },
-        ],
-        correct: [{ type: Boolean, required: true }],
-
-}
-  )
+  question: { type: String, required: true },
+  answers: [
+    {
+      text: { type: String, required: true },
+      isCorrect: { type: Boolean, required: true },
+    },
+  ],
+});
+const Question = mongoose.model("Question", questionSchema);
+module.exports = Question;
 
 const quizSchema = new Schema({
   title: { type: String, required: true },
@@ -30,10 +29,10 @@ const quizSchema = new Schema({
     ref: "Result",
   },
   description: { type: String, required: true },
-  Questionlist: [
+  questions: [
     {
-      
-      },
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Question",
     },
   ],
 });
