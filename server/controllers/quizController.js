@@ -3,15 +3,15 @@ const User = require("../models/User");
 
 const createQuiz = async (req, res) => {
   try {
-    const { title, description, Questionlist, user_id } = req.body;
+    const { title, description, user_id } = req.body;
     const { user_name } = req.params;
 
     const quiz = new Quiz({
       title,
       description,
-      Questionlist,
-      user_id,
-      user_name,
+      creator: user_id,
+      creatorName: user_name,
+      questions: [],
     });
 
     // Save the new quiz to the database
@@ -20,9 +20,51 @@ const createQuiz = async (req, res) => {
     // Find the user and update their quizzes array
 
     // Send response
-    res.status(201).json(newQuiz);
+    return res.status(201).json(newQuiz);
   } catch (error) {
     res.status(400).json({ message: error.message });
+  }
+};
+const editQuestion = async (req, res) => {
+  const { question_id } = req.params;
+
+  try {
+    const question = await Question.findByIdAndUpdate(question_id, req.body, {
+      new: true,
+    });
+
+    if (!question) {
+      return res.status(404).json({ message: "Question not found" });
+    }
+
+    return res.json({ message: "Question was edited" });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+const addQuestion = async (req, res) => {
+  const { question_text, read_time, answer_time, answers } = req.body;
+  const { quiz_id } = req.params;
+  try {
+    const quiz = await Quiz.findById(quiz_id);
+
+    if (!quiz) {
+      return res.status(404).json({ message: "stupid idiot" });
+    }
+    const question = new Question({
+      question_text,
+      read_time,
+      answer_time,
+      answers,
+    });
+    const newQuestion = await question.save();
+
+    quiz.answers.push(question);
+    const newQuiz = await quiz.save();
+    return res.status(201).json(newQuiz, newQuestion);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
   }
 };
 
@@ -87,28 +129,11 @@ const deleteQuiz = async (req, res) => {
   }
 };
 
-const editQuiz = async (req, res) => {
-  const { quiz_id } = req.params;
-  try {
-    const quiz = await Quiz.findByIdAndUpdate(quiz_id, req.body, {
-      new: true,
-    });
-
-    if (!quiz) {
-      return res.status(404).json({ message: "Quiz not found" });
-    }
-
-    return res.json({ message: "Quiz was edited" });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
-
 module.exports = {
   createQuiz,
   getQuiz,
   quizzesFromUser,
   getAllQuizzes,
   deleteQuiz,
-  editQuiz,
+  editQuestion,
 };
