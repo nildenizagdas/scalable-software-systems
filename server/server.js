@@ -33,7 +33,7 @@ const server = http.createServer(app);
 // Attach Socket.IO to the server
 const io = socketIo(server, {
   cors: {
-    origin: "*", // Configure CORS as needed for your setup
+    origin: "*",
     methods: ["GET", "POST"],
   },
 });
