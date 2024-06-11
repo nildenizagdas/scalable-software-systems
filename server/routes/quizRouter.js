@@ -12,11 +12,13 @@ const {
 } = require("../controllers/quizController");
 
 router
-  .get("/:user_name/quizzes", quizzesFromUser)
-  .get("/:user_name/:quiz_id", getQuiz)
+  .get("/users/:userId/quizzes", quizzesFromUser)
+  .get("/users/:userId/:quiz_id", getQuiz)
   .get("/allQuizzes", getAllQuizzes)
-  .delete("/:user_name/:quiz_id", authenticateToken, deleteQuiz)
-  .post("/:user_name/createQuiz", authenticateToken, createQuiz)
-  .post("/:user_name/editQuestion", authenticateToken, editQuestion);
+  .delete("/:userId/:quiz_id", authenticateToken, deleteQuiz)
+  //.post("/users/:userId/createQuiz", authenticateToken, createQuiz)
+  .post("/users/:userId/createQuiz", createQuiz)
+  //.post("/:userId/:quiz_id/editQuestion", authenticateToken, editQuestion)
+  .post("/users/:userId/quizzes/:quizId/questions/:questionId", editQuestion);
 
 module.exports = router;

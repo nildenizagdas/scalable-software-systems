@@ -3,14 +3,14 @@ const User = require("../models/User");
 
 const createQuiz = async (req, res) => {
   try {
-    const { title, description, user_id } = req.body;
-    const { user_name } = req.params;
+    const { title, description } = req.body;
+    const { user_id, username } = req.params;
 
     const quiz = new Quiz({
       title,
       description,
       creator: user_id,
-      creatorName: user_name,
+      creator_name: username,
       questions: [],
     });
 
@@ -52,7 +52,7 @@ const addQuestion = async (req, res) => {
     if (!quiz) {
       return res.status(404).json({ message: "stupid idiot" });
     }
-    const question = new Question({
+    const question = new question({
       question_text,
       read_time,
       answer_time,
@@ -89,6 +89,7 @@ const quizzesFromUser = async (req, res) => {
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     }
+
     const quizzes = await Quiz.find({ creator: user });
 
     res.status(200).json(quizzes);
@@ -136,4 +137,5 @@ module.exports = {
   getAllQuizzes,
   deleteQuiz,
   editQuestion,
+  addQuestion,
 };
