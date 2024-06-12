@@ -4,7 +4,9 @@
   </div>
 
   <div v-else class="quiz-creation">
-    <form @submit.prevent="addQuiz">
+    <h1>{{ edit_mode ? 'Editing Quiz' : 'Create Quiz' }}</h1>
+
+    <form @submit.prevent="submitQuiz">
       <div class="form-group">
         <label for="title">Title:</label>
         <input type="text" v-model="quizstore.quiz.title" required>
@@ -33,7 +35,9 @@
 
       <button @click.prevent="quizstore.addQuestion()">Add Question</button>
       &nbsp;
-      <button type="submit">Submit Quiz</button>
+      
+      <button type="submit">{{this.edit_mode ? 'Save Changes' : 'Submit Quiz'}}</button>
+
       <!-- Error message box -->
       <div v-if="error_message" :key="error_message_key" class="error-message">{{ error_message }}</div>
       <!-- Success message box -->
@@ -54,7 +58,8 @@ export default {
     return {
       error_message: '',
       error_message_key: 0,
-      success_message: ''
+      success_message: '',
+      edit_mode: false
     };
   },
   setup() {
@@ -63,7 +68,26 @@ export default {
   components: {
     questionCreation
   },
+  props: {
+    user_name: String,
+    quiz_id: String
+  },
+  mounted() {
+    if (this.quiz_id && this.user_name) {
+      this.edit_mode = true;
+      this.loadQuiz();
+    } else {
+      quizstore.resetQuiz();
+    }
+  },
   methods: {
+    async submitQuiz() {
+      if (this.edit_mode) {
+        this.editQuiz()
+      } else {
+        this.addQuiz();
+      }
+    },
     async addQuiz() {
 
       //perform validation (Maybe cap the amount of questions to 100 or sum)
@@ -85,7 +109,6 @@ export default {
             headers: { 'authorization': `Bearer ${getCookie('token')}` }
           });
 
-        // const res = await axios.post("/api/" + user.name + "/createQuiz", quizstore.quiz);
         console.log('Sending this quiz:', quizstore.quiz);
         console.log('Received this response:', res);
         this.success_message = 'Quiz submitted successfully!';
@@ -94,6 +117,37 @@ export default {
       } catch (error) {
         console.error('Error submitting quiz:', error);
         this.error_message = 'Failed to submit quiz.';
+        this.errorMessageKey++; // Increment key to trigger re-render
+      }
+    },
+    async loadQuiz() {
+      try {
+        const response = await axios.get("/api/" + this.user_name + "/" + this.quiz_id);
+        console.log(response)
+        quizstore.quiz = response.data;
+      } catch (error) {
+        if (error.response.data.message == "Quiz not found") {
+          console.log("Quiz not found. Redirecting...")
+          this.$router.push({ name: '404NotFound' })
+        }
+      }
+    },
+    async editQuiz() {
+      try {
+        const res = await axios.post(
+          '/api/' + user.name + '/' + this.quiz_id + '/edit',
+          quizstore.quiz, 
+          { headers: { 'authorization': `Bearer ${getCookie('token')}` }}
+        );
+
+        console.log('Sending this edited quiz:', quizstore.quiz);
+        console.log('Received this response:', res);
+        this.success_message = 'Changes submitted successfully!';
+        quizstore.resetQuiz();
+        this.error_message = ''; //resetting error message
+      } catch (error) {
+        console.error('Error submitting changes:', error);
+        this.error_message = 'Failed to submit changes.';
         this.errorMessageKey++; // Increment key to trigger re-render
       }
     }
