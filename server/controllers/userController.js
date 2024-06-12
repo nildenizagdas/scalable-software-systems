@@ -95,19 +95,9 @@ const logoutUser = async (req, res) => {
 
 const deleteUser = async (req, res) => {
   try {
-    const { username } = req.body
+    const { user_id } = req.body
 
-    if (!username) {
-      return res.status(400).json({ message: "No Username specified" });
-    }
-
-    const findUser = await User.findOne({ username });
-
-    if (!findUser) {
-      return res.status(404).json({ message: "User does not exist" });
-    }
-
-    const isDeleted = await User.findOneAndDelete({ username });
+    const isDeleted = await User.findByIdAndDelete(user_id);
 
     if (isDeleted) {
       return res.status(200).json({
