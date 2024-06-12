@@ -17,6 +17,10 @@ const SessionSchema = new mongoose.Schema({
   endTime: {
     type: Date,
   },
+  pin: {
+    type: Number,
+    default: generateRandomPin,
+  },
   Players: [
     {
       //players can be added later just give a empty array as default
@@ -25,5 +29,12 @@ const SessionSchema = new mongoose.Schema({
     },
   ],
 });
+SessionSchema.pre("save", function (next) {
+  if (!this.pin) {
+    this.pin = generateRandomPin();
+  }
+  next();
+});
+
 const Session = mongoose.model("Session", SessionSchema);
 module.exports = Session;

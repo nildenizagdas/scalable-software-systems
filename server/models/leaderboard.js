@@ -9,9 +9,9 @@ const leaderboardSchema = new Schema({
   },
   scores: [
     {
-      userId: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
+      player: {
+        type: String,
+        unique: true,
         required: true,
       },
       score: {
