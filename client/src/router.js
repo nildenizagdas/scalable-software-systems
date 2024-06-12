@@ -25,6 +25,9 @@ const routes = [
   // Single quiz of specific user
   { path: '/user/:user_name/:quiz_id', name: 'SingleQuiz', props: true, component: SingleQuiz },
 
+  // Edit quiz in QuizCreation
+  { path: '/user/:user_name/:quiz_id/edit', props: true, component: QuizCreation },
+
   { path: '/:pathMatch(.*)*', name: '404NotFound', component: NotFound },
 ]
 

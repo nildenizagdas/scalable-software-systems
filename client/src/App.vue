@@ -66,7 +66,7 @@ h3 {
 .btn {
   color: white;
   padding: 10px;
-  margin: 2px;
+  margin: 5px;
   cursor: pointer;
   border: none;
 }
@@ -77,7 +77,7 @@ h3 {
 }
 
 .edit-btn {
-  background-color: #dbdbdb;
+  background-color: #3074af;
 }
 
 .play-btn {
