@@ -1,3 +1,4 @@
+const mongoose = require("mongoose")
 const Quiz = require("../models/Quiz");
 const Question = require("../models/Question");
 const User = require("../models/User");
@@ -6,6 +7,10 @@ const createQuiz = async (req, res) => {
   try {
     const { title, description } = req.body;
     const { user_id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(user_id)) {
+      return res.status(404).send("No such User exists");
+    }
 
     const foundUser = await User.findById(user_id);
 
@@ -33,6 +38,10 @@ const editQuestion = async (req, res) => {
   const { question_id } = req.params;
 
   try {
+    if (!mongoose.Types.ObjectId.isValid(question_id)) {
+      return res.status(404).send("No such Quiz exists");
+    }
+
     const question = await Question.findByIdAndUpdate(question_id, req.body, {
       new: true,
     });
@@ -59,10 +68,14 @@ const addQuestion = async (req, res) => {
 
   try {
 
+    if (!mongoose.Types.ObjectId.isValid(quiz_id)) {
+      return res.status(404).send("No such Quiz exists");
+    }
+
     const quiz = await Quiz.findById(quiz_id);
 
     if (!quiz) {
-      return res.status(404).json({ message: "stupid idiot" });
+      return res.status(404).json({ message: "No Quiz found" });
     }
 
     const question = new Question({
@@ -86,6 +99,10 @@ const addQuestion = async (req, res) => {
 const getQuiz = async (req, res) => {
   const { quiz_id } = req.params;
   try {
+    if (!mongoose.Types.ObjectId.isValid(quiz_id)) {
+      return res.status(404).send("No such Quiz exists");
+    }
+
     const quiz = await Quiz.findById(quiz_id);
     if (!quiz) {
       return res.status(404).json({ message: "Quiz not found" });
@@ -99,6 +116,10 @@ const getQuiz = async (req, res) => {
 const quizzesFromUser = async (req, res) => {
   const { user_id } = req.params;
   try {
+    if (!mongoose.Types.ObjectId.isValid(user_id)) {
+      return res.status(404).send("No such User exists");
+    }
+
     const user = await User.findById(user_id);
 
     if (!user) {
