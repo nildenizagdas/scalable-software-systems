@@ -67,7 +67,6 @@ const addQuestion = async (req, res) => {
   const { quiz_id } = req.params;
 
   try {
-
     if (!mongoose.Types.ObjectId.isValid(quiz_id)) {
       return res.status(404).send("No such Quiz exists");
     }
@@ -147,6 +146,11 @@ const deleteQuiz = async (req, res) => {
   const { quiz_id } = req.params;
 
   try {
+
+    if (!mongoose.Types.ObjectId.isValid(quiz_id)) {
+      return res.status(404).send("No such Quiz exists");
+    }
+
     const quiz = await Quiz.findByIdAndDelete(quiz_id);
 
     if (!quiz) {
