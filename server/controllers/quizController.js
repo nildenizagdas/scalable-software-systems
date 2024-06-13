@@ -53,12 +53,11 @@ const addQuestion = async (req, res) => {
     read_time,
     answer_time,
     answer_text,
-    correct_answers
+    correct_answers,
   } = req.body;
   const { quiz_id } = req.params;
 
   try {
-
     const quiz = await Quiz.findById(quiz_id);
 
     if (!quiz) {
@@ -70,7 +69,7 @@ const addQuestion = async (req, res) => {
       read_time,
       answer_time,
       answer_text,
-      correct_answers
+      correct_answers,
     });
 
     const newQuestion = await question.save();

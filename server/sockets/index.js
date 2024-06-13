@@ -1,37 +1,125 @@
-const Result = require('../models/Result');
-const Question = require('../models/Question');
-const Session = require('../models/Session');
-const Quiz = require('../models/Quiz')
-const Result = require('../models/Quiz_Result')
-const Leaderboard = require('../models/Leaderboard');
-const Session = require('../models/Session');
+const Result = require("../models/Result");
+const Question = require("../models/Question");
+const Session = require("../models/Session");
+const Quiz = require("../models/Quiz");
+const Leaderboard = require("../models/Leaderboard");
+
+const questionTimestamps = {};
 
 module.exports = (io) => {
-    io.on('connection', (socket) => { // Listen for new client connections
-      console.log('New client connected');
-      socket.on('startGame', async (data) => {
-        console.log(`Game started for session: ${sessionId}`);
-        const {user_id,quiz_id} = data;
+  io.on("connection", (socket) => {
+    console.log("New client connected");
 
-        try {
-            // const quiz= await Quiz.findById(quiz_id);
-            // const user = await User.findById(user_id)
-            const session = new Session({Host: user_id,Quiz: quiz_id, Players: []})
-            await session.save();
-            const leaderboard = new Leaderboard({ sessionId: session._id, scores: [] });
-            await leaderboard.save();
-            io.emit('gameStarted', { message: 'Game has started!',sessionId });
-        } catch (error) {
-          console.error('Error initializing leaderboard:', error);
-        }
-      });
-      socket.on('submitAnswer', async (data) => {
-        const { sessionId,player, questionId, selectedOptions, time } = data;
-        console.log(`Answer received for session: ${sessionId}, user: ${userId}`);
-        try{
+    // Start Game Event
+    socket.on("startGame", async (data) => {
+      const { user_id, quiz_id } = data;
 
-        }
+      try {
+        const session = new Session({
+          Host: user_id,
+          Quiz: quiz_id,
+          Players: [],
+        });
+        await session.save();
+
+        const leaderboard = new Leaderboard({
+          sessionId: session._id,
+          scores: [],
+        });
+        await leaderboard.save();
+
+        const sessionId = session._id;
+        io.emit("gameStarted", { message: "Game has started!", sessionId });
+      } catch (error) {
+        console.error("Error starting game:", error);
+        socket.emit("error", {
+          message: "An error occurred while starting the game",
+        });
       }
-    }
+    });
 
-}
+    // Send Question Event
+    socket.on("sendQuestion", async (data) => {
+      const { sessionId, index } = data;
+      try {
+        const session = await Session.findById(sessionId);
+        if (!session) {
+          socket.emit("error", { message: "Session not found" });
+          return;
+        }
+
+        const quizId = session.Quiz;
+        const quiz = await Quiz.findById(quizId);
+        if (!quiz) {
+          socket.emit("error", { message: "Quiz not found" });
+          return;
+        }
+
+        if (index < 0 || index >= quiz.questions.length) {
+          socket.emit("error", { message: "Invalid question index" });
+          return;
+        }
+
+        const question = quiz.questions[index];
+        const question_text = question.question;
+        const read_time = question.read_time;
+
+        io.to(sessionId).emit("newQuestion", {
+          message: "Next Question",
+          question_text,
+          read_time,
+        });
+      } catch (error) {
+        console.error("Error sending question:", error);
+        socket.emit("error", {
+          message: "An error occurred while sending the question",
+        });
+      }
+    });
+
+    // Show Answers Event
+    socket.on("showAnswers", async (data) => {
+      const { sessionId, question_index } = data;
+      try {
+        const session = await Session.findById(sessionId);
+        const timestamp = Date.now();
+        if (!questionTimestamps[sessionId]) {
+          questionTimestamps[sessionId] = {};
+        }
+        questionTimestamps[sessionId] = timestamp;
+
+        if (!session) {
+          socket.emit("error", { message: "Session not found" });
+          return;
+        }
+
+        const quizId = session.Quiz;
+        const quiz = await Quiz.findById(quizId);
+        if (!quiz) {
+          socket.emit("error", { message: "Quiz not found" });
+          return;
+        }
+
+        if (question_index < 0 || question_index >= quiz.questions.length) {
+          socket.emit("error", { message: "Invalid question index" });
+          return;
+        }
+
+        const question = quiz.questions[question_index];
+        const answer_text = question.answer_text;
+        const answer_time = question.answer_time;
+
+        io.to(sessionId).emit("newAnswers", {
+          message: "Answers",
+          answer_text,
+          answer_time,
+        });
+      } catch (error) {
+        console.error("Error sending answers:", error);
+        socket.emit("error", {
+          message: "An error occurred while sending the answers",
+        });
+      }
+    });
+  });
+};
