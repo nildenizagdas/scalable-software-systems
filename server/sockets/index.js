@@ -1,4 +1,4 @@
-const Result = require("../models/Result");
+const Result = require("../models/Quiz_Result");
 const Question = require("../models/Question");
 const Session = require("../models/Session");
 const Quiz = require("../models/Quiz");
@@ -20,7 +20,13 @@ module.exports = (io) => {
           socket.emit("error", { message: "Session not found" });
           return;
         }
-        session.Player.push(player);
+
+        if (session.pin !== pin) {
+          socket.emit("error", { message: "incorrect PIN" })
+          return;
+        }
+
+        session.Players.push(player);
         const result = new Result({
           name: player,
           Answers: [],
