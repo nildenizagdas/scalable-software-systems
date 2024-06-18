@@ -110,7 +110,7 @@ body {
 }
 
 .navbar {
-  background-color: #6200ea;
+  background-color: #074173;
   overflow: hidden;
   user-select: none;
 }

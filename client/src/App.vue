@@ -3,10 +3,12 @@
     <NavBar></NavBar>
   </header>
 
+  <body class="bg-custom min-h-screen flex items-center justify-center">
   <div class="main">
     <!-- HERE THE SUBPAGES ARE EMBEDDED -->
     <RouterView />
   </div>
+  </body>
 </template>
 
 <script>
@@ -41,12 +43,21 @@ export default {
 </script>
 
 <style>
+
+.bg-custom {
+  background-image: url('assets/sponge4k.jpg'), linear-gradient(to bottom, transparent, #050c9c);
+  background-size: cover;
+  background-repeat: no-repeat; 
+  background-attachment: fixed;
+  background-position: center;
+}
+
 .main {
   margin: 0 auto;
   margin-top: 1rem;
   max-width: 800px;
   padding: 20px;
-
+  background-color: #F1F0E8;
   border: 1px solid #ccc;
   border-radius: 4px;
 }
@@ -63,6 +74,8 @@ h3 {
   text-align: center;
 }
 
+/* Buttons */
+
 .btn {
   color: white;
   padding: 10px;
@@ -71,7 +84,6 @@ h3 {
   border: none;
 }
 
-/* ============================ Quiz detail ============================ */
 .delete-btn {
   background-color: #f44336;
 }
