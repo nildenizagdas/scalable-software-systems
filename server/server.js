@@ -6,6 +6,8 @@ const bodyParser = require("body-parser");
 const userRouter = require("./routes/userRouter.js");
 const quizRouter = require("./routes/quizRouter.js");
 const authRouter = require("./routes/authRouter.js");
+const resultRouter = require("./routes/resultRouter.js");
+
 const cookieParser = require("cookie-parser");
 const http = require("http");
 const socketIo = require("socket.io"); // Require Socket.IO
@@ -26,6 +28,7 @@ mongoose
 app.use("/api/", userRouter);
 app.use("/api/", quizRouter);
 app.use("/api/", authRouter);
+app.use("/api/", resultRouter);
 
 // Create an HTTP server and wrap the Express app
 const server = http.createServer(app);
