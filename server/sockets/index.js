@@ -4,8 +4,7 @@ const Session = require("../models/Session");
 const Quiz = require("../models/Quiz");
 const Leaderboard = require("../models/Leaderboard");
 
-const questionTimestamps = {};
-const clientRoles = {};
+let questionTimestamps = {};
 
 module.exports = (io) => {
   io.on("connection", (socket) => {
@@ -22,18 +21,16 @@ module.exports = (io) => {
         }
 
         if (session.pin !== pin) {
-          socket.emit("error", { message: "incorrect PIN" })
+          socket.emit("error", { message: "incorrect PIN" });
           return;
         }
 
         session.Players.push(player);
-        const result = new Result({
-          name: player,
-          Answers: [],
-        });
-        await result.save();
+        session.playerSockets.push(socket.id);
+        session.save();
 
-        socket.join(sessionId);
+        socket.join(`${sessionId}-host`);
+
         socket.emit("joinedSession", {
           message: `Joined session as ${role}`,
           sessionId,
@@ -55,7 +52,9 @@ module.exports = (io) => {
         const session = new Session({
           Host: user_id,
           Quiz: quiz_id,
+          hostSocket: socket.id,
           Players: [],
+          playerSocket: [],
         });
         await session.save();
 
@@ -66,6 +65,7 @@ module.exports = (io) => {
         await leaderboard.save();
 
         const sessionId = session._id;
+        socket.join(`${sessionId}-host`);
         io.emit("gameStarted", { message: "Game has started!", sessionId });
       } catch (error) {
         console.error("Error starting game:", error);
