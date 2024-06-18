@@ -1,39 +1,27 @@
-// const Result = require("../models/Quiz_Result");
-// const Session = require("../models/Session");
-// const { Schema } = mongoose;
+const Result = require("../models/Quiz_Result");
 
-// const createResult = async (req, res) => {
-//   const { sessionID, playerName, selected_options, startTime } = req.body;
+const getResult = async (req, res) => {
+    const { session_id, question_id } = req.body
+    try {
 
-//   try {
-//     const session = await Session.findByID(sessionID);
-//     if (!session) {
-//       return res.status(404).json({ message: "not found Session" });
-//     }
+        if (!mongoose.Types.ObjectId.isValid(question_id)) {
+            return res.status(404).send("No such Question exists");
+        } else if (!mongoose.Types.ObjectId.isValid(session_id)) {
+            return res.status(404).send("No such Session exists");
+        }
 
-//     if (!session.Players.includes(playerName)) {
-//       return res
-//         .status(404)
-//         .json({ message: "the player u looking not in the session is" });
-//     }
-//     const existingResult = await Result.findOne({
-//       session: session._id,
-//       "userAnswers.playerName": playerName,
-//     });
-//     if (!existingResult) {
-//       const newResult = new Result({
-//         session: session._id,
-//         userAnswers: [{ playerName, answers: userAnswers }],
-//       });
-//       await newResult.save();
-//       res.status(201).json(newResult);
-//     } else {
-//       existingResult.userAnswers.push({ playerName, answers: userAnswers });
-//       await existingResult.save();
-//       res.status(200).json(existingResult);
-//     }
-//   } catch (error) {
-//     res.status(500).json({ message: error.message });
-//   }
-// };
-// module.exports = { createResult };
+        const result = await Result.find(question_id, session_id);
+        if (!result) {
+            return res.status(404).json({ message: "No such Session found" });
+        }
+
+        return res.status(200).json(result);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
+module.exports = {
+    getResult
+};
+

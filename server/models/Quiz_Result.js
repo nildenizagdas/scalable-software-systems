@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const { Schema } = mongoose;
 
 const ResultSchema = new Schema({
   Session: {
@@ -8,6 +9,11 @@ const ResultSchema = new Schema({
   },
   Player: {
     type: String,
+    required: true,
+  },
+  quizId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Quiz",
     required: true,
   },
   questionId: {

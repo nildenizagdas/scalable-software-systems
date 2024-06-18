@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const Quiz = require("../models/Quiz");
 const Question = require("../models/Question");
 const User = require("../models/User");
+const Result = require("../models/Quiz_Result");
 
 const createQuiz = async (req, res) => {
   try {
@@ -106,7 +107,7 @@ const getQuiz = async (req, res) => {
     if (!quiz) {
       return res.status(404).json({ message: "Quiz not found" });
     }
-    res.status(200).json(quiz);
+    return res.status(200).json(quiz);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -127,16 +128,16 @@ const quizzesFromUser = async (req, res) => {
 
     const quizzes = await Quiz.find({ creator: user });
 
-    res.status(200).json(quizzes);
+    return res.status(200).json(quizzes);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 };
 
-const getAllQuizzes = async (req, res) => {
+const getAllQuizzes = async (_req, res) => {
   try {
     const quizes = await Quiz.find();
-    res.status(200).send(quizes);
+    return res.status(200).send(quizes);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -150,9 +151,23 @@ const deleteQuiz = async (req, res) => {
       return res.status(404).send("No such Quiz exists");
     }
 
-    const quiz = await Quiz.findByIdAndDelete(quiz_id);
+    const quiz = await Quiz.findById(quiz_id);
+
+    // delete all associated Quiz_Results
+    await Result.deleteMany({ quizId: quiz_id });
+
+    // delete all associated Questions
+    await Question.deleteMany({
+      _id: { $in: quiz.questions },
+    });
 
     if (!quiz) {
+      return res.status(404).json({ message: "Quiz not found" });
+    }
+
+    const deleteQuiz = await Quiz.findByIdAndDelete(quiz_id);
+
+    if (!deleteQuiz) {
       return res.status(404).json({ message: "Quiz not found" });
     }
 
