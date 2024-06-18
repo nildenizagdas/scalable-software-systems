@@ -15,6 +15,10 @@ const ResultSchema = new Schema({
     ref: "Question",
     required: true,
   },
+  score: {
+    type: Number,
+    required: True,
+  },
   selectedOptions: [
     {
       type: Boolean,
