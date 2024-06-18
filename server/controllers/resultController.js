@@ -9,7 +9,11 @@ const getQuizResult = async (req, res) => {
       return res.status(404).send("No such Session exists");
     }
 
-    const result = await Result.find(question_id, session_id);
+    const result = await Result.find({
+      questionId: question_id,
+      sessionId: session_id,
+    });
+
     if (!result) {
       return res.status(404).json({ message: "No such Session found" });
     }

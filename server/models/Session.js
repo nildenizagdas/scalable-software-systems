@@ -35,7 +35,7 @@ const SessionSchema = new mongoose.Schema({
     {
       //players can be added later just give a empty array as default
       type: String,
-      required: True,
+      required: true,
     },
   ],
 });

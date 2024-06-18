@@ -23,7 +23,7 @@ const ResultSchema = new Schema({
   },
   score: {
     type: Number,
-    required: True,
+    required: true,
   },
   selectedOptions: [
     {
