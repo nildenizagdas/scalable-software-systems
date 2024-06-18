@@ -4,27 +4,28 @@ const ResultSchema = new Schema({
   Session: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Session",
+    required: true,
   },
-  UserAnswers: [
+  Player: {
+    type: String,
+    required: true,
+  },
+  questionId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Question",
+    required: true,
+  },
+  selectedOptions: [
     {
-      name: {
-        type: String,
-        required: true,
-      },
-      Answers: [
-        {
-          selectedOptions: [{ type: Number }],
-          time: {
-            type: Number,
-            required: true,
-          },
-        },
-      ],
+      type: Boolean,
+      required: true,
     },
   ],
+  time: {
+    type: Number,
+    required: true,
+  },
 });
-
-ResultSchema.index({ quiz: 1, "userAnswers.playerName": 1 }, { unique: true });
 
 const Result = mongoose.model("Result", ResultSchema);
 module.exports = Result;
