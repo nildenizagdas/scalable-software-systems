@@ -2,13 +2,9 @@ const mongoose = require("mongoose");
 const { Schema } = mongoose;
 
 const ResultSchema = new Schema({
-  Session: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Session",
-    required: true,
-  },
   Player: {
-    type: String,
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Player",
     required: true,
   },
   quizId: {

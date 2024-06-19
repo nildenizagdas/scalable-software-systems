@@ -5,10 +5,11 @@ const SessionSchema = new mongoose.Schema({
     ref: "User",
     required: true,
   },
-  hostSocket: {
-    type: String, // Changed from Number to String
-    required: true,
+  questionIndex: {
+    type: Number,
+    default: 0,
   },
+
   Quiz: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Quiz",

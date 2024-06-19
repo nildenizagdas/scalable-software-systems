@@ -11,6 +11,7 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+
   email: {
     type: String,
     required: true,
@@ -29,6 +30,14 @@ const userSchema = new mongoose.Schema({
   addedAt: {
     type: Date,
     default: Date.now,
+  },
+  isConnected: {
+    type: Boolean,
+    required: true,
+    default: false,
+  },
+  hostSocket: {
+    type: String, // Changed from Number to String
   },
 });
 
