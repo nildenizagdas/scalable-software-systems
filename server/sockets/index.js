@@ -168,7 +168,7 @@ module.exports = (io) => {
         const question_text = question.question_text;
         const read_time = question.read_time;
 
-        io.to(socket.id).emit("newQuestion", {
+        io.to({ sessionId } - host).emit("newQuestion", {
           message: "Next Question",
           question_text,
           read_time,
@@ -219,7 +219,7 @@ module.exports = (io) => {
         const answer_time = question.answer_time;
         await session.save();
 
-        io.to(socket.id).emit("newAnswers", {
+        io.to(`${sessionId}-host`).emit("newAnswers", {
           message: "Answers",
           answer_text,
           answer_time,
@@ -235,6 +235,7 @@ module.exports = (io) => {
         });
       }
     });
+
     socket.on("submit_answer", async (data) => {
       const { sessionId, answer, token } = data;
       const session = await Session.findById(sessionId);
@@ -244,6 +245,10 @@ module.exports = (io) => {
         return;
       }
       const player = await Player.findById(token);
+      if (!player) {
+        socket.emit("error", { message: "who the fuck are u?" });
+        return;
+      }
 
       const submission_time = Date.now();
       const responseStartTime = questionTimestamps[sessionId];
@@ -265,6 +270,7 @@ module.exports = (io) => {
       io.to(socket.id).emit("AnswerSubmitted", {
         message: "Your answer has been submitted",
       });
+      //todo send host also a message that a user has submitted a answer
     });
     // Show Answers Event
     socket.on("showResult", async (data) => {
@@ -284,12 +290,47 @@ module.exports = (io) => {
           socket.emit("error", { message: "Quiz not found" });
           return;
         }
-
+        const question_index = session.questionIndex;
         const question = quiz.questions[question_index];
-        const answer_text = question.correct_answers;
-        session.questionIndex = session.questionIndex + 1;
+        const correct_answers = question.correct_answers;
+        const answer_num = question.answer_text.length;
+
+        // a array that represents how often the i question was selected by players
+        const anwers = new Array(answer_num).fill(0);
+        session.questionIndex = question_index + 1;
         session.save();
-        io.to(sessionId).emit("newAnswers", {
+
+        players = session.Players;
+
+        for (player in players) {
+          correct = false;
+
+          const result = await Result.Result.find({
+            Player: mongoose.Types.ObjectId(player._id),
+            questionId: mongoose.Types.ObjectId(question._id),
+          });
+          if (!result) {
+            result = new Result({
+              Player: token,
+              score: 0,
+              time: question.answer_time,
+            });
+            await result.save();
+          } else {
+            anwers[result.selectedAnswer] += 1;
+          }
+          if (result.score > 0) {
+            correct = true;
+          }
+          io.to(Player.socketId).emit("Result", {
+            message: "Your result",
+            score: result.score,
+            correct,
+            anwers,
+          });
+        }
+
+        io.to(`${sessionId}-host`).emit("newAnswers", {
           message: "Answers",
           correct_answers,
         });

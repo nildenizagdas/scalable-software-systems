@@ -23,7 +23,6 @@ const ResultSchema = new Schema({
   },
   selectedAnswer: {
     type: Number,
-    required: true,
   },
   time: {
     type: Number,

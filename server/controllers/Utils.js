@@ -1,4 +1,6 @@
 const Question = require("../models/Question");
+const Player = require("../models/Player");
+const Result = require("../models/Quiz_Result");
 
 // https://stackoverflow.com/questions/19605150/regex-for-password-must-contain-at-least-eight-characters-at-least-one-number-a
 const PasswordRegx =
@@ -45,5 +47,9 @@ const calculateScore = async (question_id, answers_number, time) => {
     res.status(500).json({ message: error.message });
   }
 };
+// //returns Result for a questio that is being displaced by the host
+// const getResult = async (session, question) => {
+//   const time = question.time;
+// };
 
 module.exports = { isValidPassword, passwordErrors, calculateScore };
