@@ -3,7 +3,6 @@ const Question = require("../models/Question");
 const Session = require("../models/Session");
 const Quiz = require("../models/Quiz");
 const Player = require("../models/Player");
-const Leaderboard = require("../models/Leaderboard");
 
 let questionTimestamps = {};
 function isNicknameUnique(session, nickname) {
@@ -78,6 +77,7 @@ module.exports = (io) => {
         await session.save();
 
         socket.join(`${sessionId}-Player`);
+        socket.to(session.hostSocket).emit("newPlayer", { nickname });
 
         socket.emit("joinedSession", {
           message: `A player joined`,
@@ -119,10 +119,11 @@ module.exports = (io) => {
       }
     });
 
-    // Send Question Event
+    // only for user
     socket.on("sendQuestion", async (data) => {
       const { sessionId, index } = data;
       try {
+        //todo check if request is from Host
         const session = await Session.findById(sessionId);
         if (!session) {
           socket.emit("error", { message: "Session not found" });
@@ -145,7 +146,7 @@ module.exports = (io) => {
         const question_text = question.question;
         const read_time = question.read_time;
 
-        io.to(sessionId).emit("newQuestion", {
+        io.to(socket.id).emit("newQuestion", {
           message: "Next Question",
           question_text,
           read_time,
@@ -159,7 +160,7 @@ module.exports = (io) => {
     });
 
     // Show Answers Event
-    socket.on("showAnswers", async (data) => {
+    socket.on("showAnswerOptions", async (data) => {
       const { sessionId, question_index } = data;
       try {
         const session = await Session.findById(sessionId);
