@@ -38,11 +38,11 @@
 </template>
 
 <script>
-const axios = require('axios');
 
 import Register from './RegisterField.vue'
 import Login from './LoginField.vue'
-import { getCookie, deleteCookie } from '../helpers.js'
+import {deleteCookie } from '../helpers.js'
+import API from '../api'
 import {userStorage as user} from '../globalStorage.js'
 
 export default {
@@ -63,9 +63,7 @@ export default {
   methods: {
     async logout() {
       try {
-        var res = await axios.get('/api/logout', {
-          headers: { 'authorization': `Bearer ${getCookie('token')}` }
-        })
+        const res = await API.get('/logout')
         console.log('Respose received:', res.data);
 
         if (res.status == 200) {
