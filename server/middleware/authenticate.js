@@ -27,7 +27,6 @@ const removeRefreshToken = (token) => {
 // https://mattermost.com/blog/json-web-token-jwt-authentication-in-nodejs-applications/
 const authenticateToken = (req, res, next) => {
   const token = req.headers['authorization']?.split(' ')[1];
-  console.log(token)
 
   if (!token) {
     res.writeHead(401, { 'Content-Type': 'text/plain' });
@@ -38,13 +37,11 @@ const authenticateToken = (req, res, next) => {
   // Verify if the token is valid
   jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
     if (err) {
-      console.log(err);
       res.writeHead(403, { 'Content-Type': 'text/plain' });
       res.end("Could not verify token");
       return;
     }
     req.user = user;
-    console.log(user)
     next();
   });
 };

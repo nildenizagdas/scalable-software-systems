@@ -1,6 +1,6 @@
-const { Router } = require("express");
+const {Router} = require("express");
 const router = Router();
-const { authenticateToken } = require("../middleware/authenticate.js");
+const {authenticateToken} = require("../middleware/authenticate.js");
 
 const {
   createQuiz,
@@ -13,14 +13,14 @@ const {
 } = require("../controllers/quizController");
 
 router
-  .get("/users/:user_id/quizzes", quizzesFromUser)
-  .post("/users/:user_id/createQuiz", authenticateToken, createQuiz)
-  .post("/quiz/:quiz_id/addQuestion", authenticateToken, addQuestion)
-  .get("/users/:user_id/:quiz_id", getQuiz)
+  .get("/:user_id/quizzes", quizzesFromUser)
+  .post("/:user_id/createQuiz", createQuiz)
+  .post("/:quiz_id/addQuestion", addQuestion)
+  .get("/:user_id/:quiz_id", getQuiz)
   .get("/allQuizzes", getAllQuizzes)
-  .delete("/users/:user_id/:quiz_id", authenticateToken, deleteQuiz)
+  .delete("/:user_id/:quiz_id", deleteQuiz)
   .post(
-    "/:question_id/editQuestion", authenticateToken,
+    "/:question_id/editQuestion",
     editQuestion,
   );
 

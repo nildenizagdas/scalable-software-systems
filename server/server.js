@@ -10,7 +10,8 @@ const resultRouter = require("./routes/resultRouter.js");
 
 const cookieParser = require("cookie-parser");
 const http = require("http");
-const socketIo = require("socket.io"); // Require Socket.IO
+const socketIo = require("socket.io");
+const {authenticateToken} = require("./middleware/authenticate"); // Require Socket.IO
 
 app.use(cors()); // to allow cross origin requests
 app.use(bodyParser.json()); // to convert the request into JSON
@@ -26,9 +27,9 @@ mongoose
   .catch((err) => console.log(err));
 
 app.use("/api/", userRouter);
-app.use("/api/", quizRouter);
-app.use("/api/", authRouter);
-app.use("/api/", resultRouter);
+app.use("/api/", authenticateToken, quizRouter);
+app.use("/api/", authenticateToken, authRouter);
+app.use("/api/", authenticateToken, resultRouter);
 
 // Create an HTTP server and wrap the Express app
 const server = http.createServer(app);
@@ -54,4 +55,4 @@ app.listen(PORT, "0.0.0.0", () => {
   console.log(`App listening at http://localhost:${PORT}`);
 });
 
-module.exports = { app, io };
+module.exports = {app, io};
