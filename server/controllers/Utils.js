@@ -1,5 +1,8 @@
+const Question = require("../models/Question");
+
 // https://stackoverflow.com/questions/19605150/regex-for-password-must-contain-at-least-eight-characters-at-least-one-number-a
-const PasswordRegx = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,32}$/
+const PasswordRegx =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,32}$/;
 
 function isValidPassword(password) {
   return PasswordRegx.test(password);
@@ -26,4 +29,21 @@ function passwordErrors(password) {
   return errors;
 }
 
-module.exports = { isValidPassword, passwordErrors}
+const calculateScore = async (question_id, answers_number, time) => {
+  try {
+    const question = await Question.findById(question_id);
+    if (!question) {
+      return res.status(404).json({ message: "No such Question exists" });
+    }
+    isCorrect = question.correct_answers.includes(answers_number);
+    if (!isCorrect) {
+      return 0;
+    }
+    let points = ((question.answer_time - time) / question.answer_time) * 1000;
+    return Math.max(0, points);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = { isValidPassword, passwordErrors, calculateScore };

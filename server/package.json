@@ -8,7 +8,10 @@
     "dev_client_build": "npm run build --prefix ../client/",
     "dev_client": "npm run serve --prefix ../client/",
     "dev_server": "nodemon server.js --ignore ../client/",
-    "dev": "concurrently \"npm run dev_server\" \"npm run dev_client\""
+    "dev": "concurrently \"npm run dev_server\" \"npm run dev_client\"",
+    "debug_client": "npm run serve --inspect --prefix ../client/",
+    "debug_server": "nodemon --inspect server.js --ignore ../client/",
+    "debug": "concurrently \"npm run debug_server\" \"npm run debug_client\""
   },
   "keywords": [],
   "author": "",

@@ -6,7 +6,7 @@ const questionSchema = new Schema({
   read_time: { type: Number, default: 30 },
   answer_time: { type: Number, default: 30 },
   answer_text: [{ type: String, required: true }],
-  correct_answers: [{ type: Boolean, required: true }],
+  correct_answers: [{ type: Number, required: true }],
 });
 const Question = mongoose.model("Question", questionSchema);
 module.exports = Question;
