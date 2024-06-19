@@ -1,18 +1,10 @@
 <template>
-  <h2>Welcome to Quiz with us!</h2>
-  <p>Try out these links:</p>
-  <ul>
-    <li><RouterLink to="/mine">Your quizzes</RouterLink></li>
-    <li><RouterLink to="/create">Create a quiz</RouterLink></li>
-    <li><RouterLink to="/blablabla">Not existing site</RouterLink></li>
-    <li><RouterLink to="/user/damian">Damian's Quizzes</RouterLink></li>
-    <li><RouterLink to="/user/damian/665e3df160273af96005fbcd">Damian's Quiz with ID '665e3df160273af96005fbcd'</RouterLink></li>
-  </ul>
-  <hr>
-  
-  <p></p>
-
-  <h2>Available Quizzes</h2>
+  <div id="app">
+    <div class="button-container">
+    <RoundButton> Play Quiz </RoundButton>
+    <RoundButton> Create Quiz </RoundButton>
+    </div>
+  </div>
   <QuizList :quizzes="quizzes"></QuizList>
 </template>
 
@@ -20,11 +12,14 @@
 <script>
 import axios from "axios";
 import QuizList from '../components/QuizList.vue';
+import RoundButton from '../components/RoundButton.vue';
+
 
 export default {
   name: 'HomePage',
   components: {
-    QuizList
+    QuizList,
+    RoundButton
   },
   data() { 
     return {
@@ -45,5 +40,37 @@ export default {
 
 
 <style scoped>
-
+#app {
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  text-align: center;
+  color: #2c3e50;
+  margin-top: -100px;
+}
+@font-face {
+  font-family: 'Spongebob';
+  src: url('@/assets/font/SpongeboyRegular-gx2n6.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+.Roundbutton {
+  width: 256px; /* Fixed width */
+  height: 80px; /* Fixed height */
+  font-size: 25px;
+  font-family: 'Spongebob', sans-serif;
+  color: rgb(255, 255, 255);
+  background-color: #dcd800;
+  border: none;
+  border-radius: 20px; /* round edge */
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.Roundbutton:hover {
+  background-color: #eee783;
+}
+.button-container {
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  gap: 100px; /* Space between the buttons */
+}
 </style>
