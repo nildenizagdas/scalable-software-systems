@@ -25,12 +25,10 @@ const ResultSchema = new Schema({
     type: Number,
     required: true,
   },
-  selectedOptions: [
-    {
-      type: Boolean,
-      required: true,
-    },
-  ],
+  selectedAnswer: {
+    type: Number,
+    required: true,
+  },
   time: {
     type: Number,
     required: true,

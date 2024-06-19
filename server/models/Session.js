@@ -25,17 +25,10 @@ const SessionSchema = new mongoose.Schema({
     type: Number,
     default: generateRandomPin,
   },
-  playerSockets: [
-    {
-      type: String, // Changed from Number to String
-      required: true,
-    },
-  ],
   Players: [
     {
-      //players can be added later just give a empty array as default
-      type: String,
-      required: true,
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Player",
     },
   ],
 });

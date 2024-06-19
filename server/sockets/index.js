@@ -2,16 +2,55 @@ const Result = require("../models/Quiz_Result");
 const Question = require("../models/Question");
 const Session = require("../models/Session");
 const Quiz = require("../models/Quiz");
+const Player = require("../models/Player");
 const Leaderboard = require("../models/Leaderboard");
 
 let questionTimestamps = {};
+function isNicknameUnique(session, nickname) {
+  const nicknameTaken = session.Players.some(
+    (player) => player.nickname === nickname
+  );
+  return !nicknameTaken; // Returns true if the nickname is unique within the session
+}
 
 module.exports = (io) => {
   io.on("connection", (socket) => {
     console.log("New client connected");
+    socket.on("disconnect", () => {});
+
+    socket.on("reconnectPlayer", async (data) => {
+      const { token } = data;
+      try {
+        const player = await Player.findById(token);
+        if (player) {
+          player.socketId = socket.id;
+          player.isConnected = true;
+          await player.save();
+          socket.join(`${player.sessionId}-host`);
+          socket.emit("reconnected", { message: "Reconnected successfully" });
+        } else {
+          socket.emit("error", { message: "Player not found" });
+        }
+      } catch (error) {
+        console.error("Reconnection error:", error);
+        socket.emit("error", { message: "Error handling reconnection" });
+      }
+    });
+    socket.on("disconnect", async () => {
+      try {
+        const player = await Player.findOne({ socketId: socket.id });
+        if (player) {
+          player.isConnected = false;
+          await player.save();
+          console.log(`Player ${player.nickname} disconnected`);
+        }
+      } catch (error) {
+        console.error("Error handling disconnect:", error);
+      }
+    });
 
     socket.on("joinSession", async (data) => {
-      const { sessionId, player, pin } = data;
+      const { sessionId, nickname, pin } = data;
       try {
         const session = await Session.findById(sessionId);
 
@@ -19,24 +58,34 @@ module.exports = (io) => {
           socket.emit("error", { message: "Session not found" });
           return;
         }
+        if (isNicknameUnique(session, nickname)) {
+          socket.emit("error", { message: "use a different us ername" });
+          return;
+        }
 
         if (session.pin !== pin) {
           socket.emit("error", { message: "incorrect PIN" });
           return;
         }
+        const player = new Player({
+          nickname: nickname,
+          socketId: socket.id,
+          sessionId: session._id,
+        });
+        await player.save();
 
         session.Players.push(player);
-        session.playerSockets.push(socket.id);
-        session.save();
+        await session.save();
 
-        socket.join(`${sessionId}-host`);
+        socket.join(`${sessionId}-Player`);
 
         socket.emit("joinedSession", {
-          message: `Joined session as ${role}`,
-          sessionId,
+          message: `A player joined`,
+          token: player._id,
+          sessionId: session._id,
         });
         console.log(`Client joined session: ${sessionId} as ${role}`);
-      } catch {
+      } catch (error) {
         console.error("Error joining game:", error);
         socket.emit("error", {
           message: "An error occurred while joining the game",
@@ -58,14 +107,9 @@ module.exports = (io) => {
         });
         await session.save();
 
-        const leaderboard = new Leaderboard({
-          sessionId: session._id,
-          scores: [],
-        });
-        await leaderboard.save();
-
         const sessionId = session._id;
-        socket.join(`${sessionId}-host`);
+        socket.join(`${sessionId}-Host`);
+
         io.emit("gameStarted", { message: "Game has started!", sessionId });
       } catch (error) {
         console.error("Error starting game:", error);
@@ -167,6 +211,9 @@ module.exports = (io) => {
           socket.emit("error", { message: "Session not found" });
           return;
         }
+        if (socket.id !== session.hostSocket) {
+          socket.emit("error", { message: "u are not the host" });
+        }
 
         const quizId = session.Quiz;
         const quiz = await Quiz.findById(quizId);
@@ -233,6 +280,9 @@ module.exports = (io) => {
           message: "An error occurred while sending the answers",
         });
       }
+    });
+    socket.on("submit answer", async (data) => {
+      const { sessionId, index, answer } = data;
     });
   });
 };
