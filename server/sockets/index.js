@@ -3,7 +3,6 @@ const Question = require("../models/Question");
 const Session = require("../models/Session");
 const Quiz = require("../models/Quiz");
 const Player = require("../models/Player");
-const Leaderboard = require("../models/Leaderboard");
 
 let questionTimestamps = {};
 function isNicknameUnique(session, nickname) {
