@@ -18,7 +18,8 @@
 
 
 <script>
-import axios from "axios";
+// import axios from "axios";
+import API from "../api";
 import QuizList from '../components/QuizList.vue';
 
 export default {
@@ -33,7 +34,7 @@ export default {
   },
   async mounted() {
     try {
-      const response = await axios.get("/api/allQuizzes");
+      const response = await API.get("/allQuizzes");
       console.log(response)
       this.quizzes = response.data;
     } catch (error) {

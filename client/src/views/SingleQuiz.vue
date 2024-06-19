@@ -36,9 +36,8 @@
 
 
 <script>
-import axios from "axios";
+import API from "../api";
 import {userStorage as user} from '../globalStorage.js'
-import { getCookie } from '../helpers.js'
 
 export default {
   name: 'SingleQuiz',
@@ -58,7 +57,7 @@ export default {
   },
   async mounted() {
     try {
-      const response = await axios.get("/api/" + this.userToDisplay + "/" + this.quiz_id);
+      const response = await API.get(this.userToDisplay + "/" + this.quiz_id);
       console.log(response)
       this.quiz = response.data;
     } catch (error) {
@@ -79,9 +78,7 @@ export default {
       // Only if logged in as the user who created the quiz
       if (this.userToDisplay == user.name) {
         try {
-          const res = await axios.delete('/api/' + user.name + '/' + this.quiz_id, {
-            headers: { 'authorization': `Bearer ${getCookie('token')}` }
-          })
+          const res = await API.delete(user.name + '/' + this.quiz_id)
           console.log("Response received:", res.data)
 
           if (res.status == 200) {

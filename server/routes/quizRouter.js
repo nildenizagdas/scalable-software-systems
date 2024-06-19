@@ -19,9 +19,6 @@ router
   .get("/:user_id/:quiz_id", getQuiz)
   .get("/allQuizzes", getAllQuizzes)
   .delete("/:user_id/:quiz_id", deleteQuiz)
-  .post(
-    "/:question_id/editQuestion",
-    editQuestion,
-  );
+  .post("/:question_id/editQuestion", editQuestion);
 
 module.exports = router;

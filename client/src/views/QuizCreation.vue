@@ -18,25 +18,25 @@
       <div class="form-group">
         <label for="read_time">Question Read Time in seconds:</label>
         <input type="number" v-model="quizstore.read_time_global" @input="quizstore.updateReadTime()" required
-          min="1" />
+               min="1"/>
       </div>
       <div class="form-group">
         <label for="answer_time">Question Answer Time in seconds:</label>
         <input type="number" v-model="quizstore.answer_time_global" @input="quizstore.updateAnswerTime()" required
-          min="1" />
+               min="1"/>
       </div>
       <div v-for="(question, index) in quizstore.quiz.Questionlist" :key="index" class="question-group">
-        <questionCreation :questionIndex="index" />
+        <questionCreation :questionIndex="index"/>
         <button @click.prevent="quizstore.removeQuestion(index)" :disabled="quizstore.quiz.Questionlist.length <= 1"
-          :class="{ 'disabled-button': quizstore.quiz.Questionlist.length <= 1, 'enabled-delete-button': quizstore.quiz.Questionlist.length > 1 }">
+                :class="{ 'disabled-button': quizstore.quiz.Questionlist.length <= 1, 'enabled-delete-button': quizstore.quiz.Questionlist.length > 1 }">
           Delete Question
         </button>
       </div>
 
       <button @click.prevent="quizstore.addQuestion()">Add Question</button>
       &nbsp;
-      
-      <button type="submit">{{this.edit_mode ? 'Save Changes' : 'Submit Quiz'}}</button>
+
+      <button type="submit">{{ this.edit_mode ? 'Save Changes' : 'Submit Quiz' }}</button>
 
       <!-- Error message box -->
       <div v-if="error_message" :key="error_message_key" class="error-message">{{ error_message }}</div>
@@ -48,10 +48,9 @@
 
 <script>
 import questionCreation from '../components/QuestionCreation.vue';
-import axios from "axios";
-import { quizstore } from '../globalStorage.js';
-import { userStorage as user } from '../globalStorage.js'
-import { getCookie } from '../helpers.js'
+import API from "../api";
+import {quizstore} from '../globalStorage.js';
+import {userStorage as user} from '../globalStorage.js'
 
 export default {
   data() {
@@ -63,7 +62,7 @@ export default {
     };
   },
   setup() {
-    return { quizstore, user };
+    return {quizstore, user};
   },
   components: {
     questionCreation
@@ -103,11 +102,8 @@ export default {
 
       // Submit quiz if validation passed
       try {
-        const res = await axios.post('/api/' + user.name + '/createQuiz',
-          quizstore.quiz,
-          {
-            headers: { 'authorization': `Bearer ${getCookie('token')}` }
-          });
+        const res = await API.post(user.name + '/createQuiz',
+            quizstore.quiz,);
 
         console.log('Sending this quiz:', quizstore.quiz);
         console.log('Received this response:', res);
@@ -122,23 +118,24 @@ export default {
     },
     async loadQuiz() {
       try {
-        const response = await axios.get("/api/" + this.user_name + "/" + this.quiz_id);
+        const response = await API.get(this.user_name + "/" + this.quiz_id);
         console.log(response)
         quizstore.quiz = response.data;
       } catch (error) {
         if (error.response.data.message == "Quiz not found") {
           console.log("Quiz not found. Redirecting...")
-          this.$router.push({ name: '404NotFound' })
+          this.$router.push({name: '404NotFound'})
         }
       }
     },
     async editQuiz() {
       try {
-        const res = await axios.post(
-          '/api/' + user.name + '/' + this.quiz_id + '/edit',
-          quizstore.quiz, 
-          { headers: { 'authorization': `Bearer ${getCookie('token')}` }}
+        const res = await API.post(
+            user.name + '/' + this.quiz_id + '/edit',
+            quizstore.quiz,
         );
+
+        // const res =
 
         console.log('Sending this edited quiz:', quizstore.quiz);
         console.log('Received this response:', res);

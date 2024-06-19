@@ -25,8 +25,7 @@
 </template>
 
 <script>
-import axios from "axios";
-
+import API from "../api";
 import QuizList from '../components/QuizList.vue';
 import {userStorage as user} from '../globalStorage.js'
 
@@ -49,7 +48,7 @@ export default {
   },
   async mounted() {
     try {
-      const response = await axios.get("/api/" + this.userToDisplay + "/quizzes");
+      const response = await API.get(this.userToDisplay + "/quizzes");
       console.log(response)
       this.quizzes = response.data;
       
