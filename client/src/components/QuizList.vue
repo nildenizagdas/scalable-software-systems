@@ -1,11 +1,23 @@
 <template>
-  <div class="quiz-list">
-    <div v-for="quiz in quizzes" :key="quiz._id" class="quiz" @click="openQuiz(quiz._id, quiz.creator)">
-      <h3>{{ quiz.title }}</h3>
-      {{ quiz.description }}
-      <span class="quiz-creator">
-        <u>{{ quiz.creator }}</u>
-      </span>
+  <div class="quiz-list p-4 bg-blue-100 font-krabby">
+    <input v-model="searchQuery" type="text" placeholder="Search quizzes..." class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
+    <div v-if="filteredQuizzes.length === 0" class="error-message text-center text-red-500 text-lg">
+      No quizzes found.
+    </div>
+    <div v-else class="flex flex-wrap justify-center">
+      <div v-for="quiz in filteredQuizzes" :key="quiz._id" class="quiz p-4 m-2 bg-yellow-200 rounded-xl cursor-pointer hover:bg-yellow-300 shadow-md w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/4 flex flex-col items-center text-center">
+        <div @click="openQuiz(quiz._id, quiz.creator)" class="quiz-content w-full">
+          <h3 class="quiz-title text-2xl text-blue-800 mb-2 truncate">
+            {{ truncateText(quiz.title, 30) }}
+          </h3>
+          <p class="quiz-description text-lg text-blue-700 mb-3 truncate">
+            {{ truncateText(quiz.description, 100) }}
+          </p>
+        </div>
+        <span @click="goToUserPage(quiz.creator)" class="quiz-creator text-lg text-teal-600 truncate cursor-pointer transition-colors duration-300 hover:text-green-800">
+          Created by: <u>{{ truncateText(quiz.creator, 20) }}</u>
+        </span>
+      </div>
     </div>
   </div>
 </template>
@@ -14,47 +26,64 @@
 export default {
   name: 'QuizList',
   props: {
-    quizzes: []
+    quizzes: Array
+  },
+  data() {
+    return {
+      searchQuery: ''
+    };
+  },
+  computed: {
+    filteredQuizzes() {
+      return this.quizzes.filter(quiz =>
+        quiz.title.toLowerCase().includes(this.searchQuery.toLowerCase())
+      );
+    }
   },
   methods: {
     openQuiz(quiz_id, creator) {
-      this.$router.push('/user/' + creator + '/' + quiz_id);
+      // Redirect to quiz page
+      this.$router.push(`/user/${creator}/${quiz_id}`);
+    },
+    goToUserPage(creator) {
+      // Redirect to user's page
+      this.$router.push(`/user/${creator}/`);
+    },
+    truncateText(text, maxLength) {
+      if (text.length > maxLength) {
+        return text.slice(0, maxLength) + '...';
+      } else {
+        return text;
+      }
     }
   }
 }
 </script>
 
 <style scoped>
-.quiz-list {
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
+@import url('https://fonts.googleapis.com/css2?family=Krabby+Patty&display=swap');
+
+.quiz-title, .quiz-description, .quiz-creator {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.quiz-list h2 {
-  text-align: center;
+.quiz {
+  box-sizing: border-box;
+  min-width: 250px; /* Mindestbreite der Quiz-Box */
 }
 
-.quiz-creator {
-  float: right;
-
-}
-
-.quiz-list .quiz {
-  width: 40%;
-  padding: 10px;
-  margin: 7px;
-  border-radius: 10px;
-  background-color: #f9f9f9;
+.quiz-content {
   cursor: pointer;
 }
 
-.quiz-list .quiz:hover {
-  background-color: #f1f1f1;
+.quiz-creator {
+  transition: color 0.3s ease;
 }
 
-.quiz-list .quiz:last-child {
-  border-bottom: none;
+.quiz-creator:hover {
+  color: #13442a; /* Dunkelgrüne Farbe */
 }
-
 </style>
