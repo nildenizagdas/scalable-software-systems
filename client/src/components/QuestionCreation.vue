@@ -3,7 +3,7 @@
     <div v-if="isEditing" class="question-form">
       <!-- Question creation form -->
       <div class="form-group">
-        <label for="question">Question:</label>
+        <label for="question">Question: {{ questionIndex+1 }}</label>
         <input type="text" v-model="quizstore.quiz.Questionlist[questionIndex].question" required>
       </div>
       <!-- Answer creation form -->
@@ -85,7 +85,7 @@ export default {
 .hide-button,
 .edit-button {
   padding: 5px 10px;
-  background-color: #6200ea;
+  background-color: #ffa500;
   color: white;
   border: none;
   border-radius: 5px;
