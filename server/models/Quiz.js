@@ -3,6 +3,7 @@ const { Schema } = mongoose;
 
 const quizSchema = new Schema({
   title: { type: String, required: true },
+  privat: { type: Boolean, default: true },
   creator_name: { type: String, required: true },
   creator: {
     type: mongoose.Schema.Types.ObjectId,
