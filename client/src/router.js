@@ -1,10 +1,6 @@
 import { createWebHistory, createRouter } from 'vue-router'
 
 import HomePage from './views/HomePage.vue'
-import QuizCreation from './views/QuizCreation.vue'
-import UserQuizzes from './views/UserQuizzes.vue'
-import SingleQuiz from './views/SingleQuiz.vue'
-import NotFound from './views/404NotFound.vue'
 
 import {userStorage as user} from './globalStorage.js'
 
@@ -13,22 +9,22 @@ const routes = [
   { path: '/', name: "HomePage", component: HomePage },
   
   // Create a quiz
-  { path: '/create', name: 'QuizCreation', component: QuizCreation },
+  { path: '/create', name: 'QuizCreation', component: import('./views/QuizCreation.vue') },
 
   // Own quizzes
-  { path: '/mine', name: 'UserQuizzes', props: {user_name: user.name}, component: UserQuizzes },
+  { path: '/mine', name: 'UserQuizzes', props: {user_name: user.name}, component: import('./views/UserQuizzes.vue') },
 
   // Quizzes of specific user
   // props = true -> route.params are set as component props
-  { path: '/user/:user_name', props: true, component: UserQuizzes },
+  { path: '/user/:user_name', props: true, component: import('./views/UserQuizzes.vue') },
 
   // Single quiz of specific user
-  { path: '/user/:user_name/:quiz_id', name: 'SingleQuiz', props: true, component: SingleQuiz },
+  { path: '/user/:user_name/:quiz_id', name: 'SingleQuiz', props: true, component: import('./views/SingleQuiz.vue')  },
 
   // Edit quiz in QuizCreation
-  { path: '/user/:user_name/:quiz_id/edit', props: true, component: QuizCreation },
+  { path: '/user/:user_name/:quiz_id/edit', props: true, component: import('./views/QuizCreation.vue') },
 
-  { path: '/:pathMatch(.*)*', name: '404NotFound', component: NotFound },
+  { path: '/:pathMatch(.*)*', name: '404NotFound', component: import('./views/404NotFound.vue') },
 ]
 
 const router = createRouter({
