@@ -1,6 +1,5 @@
 const {Router} = require("express");
 const router = Router();
-const {authenticateToken} = require("../middleware/authenticate.js");
 
 const {
   createQuiz,

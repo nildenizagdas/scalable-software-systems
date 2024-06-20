@@ -11,7 +11,7 @@ const {
 router
   .post('/register', registerUser)
   .post('/login', loginUser)
-  .get('/logout', logoutUser)
+  .post('/logout', logoutUser)
   .delete('/deleteUser', deleteUser)
 
 module.exports = router

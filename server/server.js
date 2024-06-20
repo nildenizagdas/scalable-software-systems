@@ -27,9 +27,10 @@ mongoose
   .catch((err) => console.log(err));
 
 app.use("/api/", userRouter);
-app.use("/api/", authenticateToken, quizRouter);
-app.use("/api/", authenticateToken, authRouter);
-app.use("/api/", authenticateToken, resultRouter);
+app.use("/api/", authRouter);
+app.use(authenticateToken)
+app.use("/api/", quizRouter);
+app.use("/api/", resultRouter);
 
 // Create an HTTP server and wrap the Express app
 const server = http.createServer(app);

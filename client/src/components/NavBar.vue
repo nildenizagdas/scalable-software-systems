@@ -63,11 +63,12 @@ export default {
   methods: {
     async logout() {
       try {
-        const res = await API.get('/logout')
+        const res = await API.post('/logout');
         console.log('Respose received:', res.data);
 
         if (res.status == 200) {
           deleteCookie('token')
+          deleteCookie('refreshToken')
           deleteCookie('username')
           user.setLoggedOut()
           /* // Redirect to home page

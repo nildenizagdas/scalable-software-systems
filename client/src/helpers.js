@@ -13,4 +13,10 @@ function deleteCookie(name) {
   document.cookie = `${name}=; max-age=0; path=/; sameSite=Lax`;
 }
 
-module.exports = { getCookie, setCookie, deleteCookie };
+// function logoutUser() {
+//   deleteCookie('token')
+//   deleteCookie('username')
+//   localStorage.removeItem('username');
+// }
+
+module.exports = { getCookie, setCookie, deleteCookie};

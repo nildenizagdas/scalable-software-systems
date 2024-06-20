@@ -80,6 +80,7 @@ export default {
 
         setCookie('token', response.data.jwt)
         setCookie('username', response.data.username)
+        setCookie("refreshToken", response.data.refreshToken)
         user.setLoggedIn(response.data.username)
 
       } catch (error) {

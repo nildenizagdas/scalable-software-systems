@@ -1,7 +1,6 @@
 const User = require('../models/User.js');
 const bcrypt = require("bcryptjs");
 const SALT_FACTOR = 10;
-const cookieparser = require('cookie-parser');
 const { isValidPassword, passwordErrors } = require('./Utils.js')
 
 const {
@@ -90,7 +89,7 @@ const loginUser = async (req, res) => {
 const logoutUser = async (req, res) => {
   const { refreshToken } = req.body;
   removeRefreshToken(refreshToken)
-  res.send("User logged out successfully! (was authorized!)");
+  res.send("User logged out successfully!");
 }
 
 const deleteUser = async (req, res) => {
