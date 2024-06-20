@@ -11,7 +11,7 @@ const resultRouter = require("./routes/resultRouter.js");
 const cookieParser = require("cookie-parser");
 const http = require("http");
 const socketIo = require("socket.io");
-const {authenticateToken} = require("./middleware/authenticate"); // Require Socket.IO
+const {authenticateToken} = require("./middleware/authenticate"); 
 
 app.use(cors()); // to allow cross origin requests
 app.use(bodyParser.json()); // to convert the request into JSON
@@ -28,8 +28,8 @@ mongoose
 
 app.use("/api/", userRouter);
 app.use("/api/", authRouter);
-app.use(authenticateToken)
 app.use("/api/", quizRouter);
+app.use(authenticateToken)
 app.use("/api/", resultRouter);
 
 // Create an HTTP server and wrap the Express app

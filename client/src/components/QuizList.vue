@@ -15,7 +15,7 @@
           </p>
         </div>
         <span @click="goToUserPage(quiz.creator)" class="quiz-creator text-lg text-teal-600 truncate cursor-pointer transition-colors duration-300 hover:text-green-800">
-          Created by: <u>{{ quiz.creator ? truncateText(quiz.creator, 20) : '' }}</u>
+          Created by: <u>{{ quiz.creator_name ? truncateText(quiz.creator_name, 20) : '' }}</u>
         </span>
       </div>
     </div>

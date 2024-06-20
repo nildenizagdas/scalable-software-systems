@@ -47,9 +47,19 @@ const calculateScore = async (question_id, answers_number, time) => {
     res.status(500).json({ message: error.message });
   }
 };
+
 // //returns Result for a questio that is being displaced by the host
 // const getResult = async (session, question) => {
 //   const time = question.time;
 // };
 
-module.exports = { isValidPassword, passwordErrors, calculateScore };
+const crypto = require('crypto');
+
+function generatePIN() {
+    const pinLength = 6;
+    const min = Math.pow(10, pinLength - 1); // Minimum value (100000)
+    const max = Math.pow(10, pinLength) - 1; // Maximum value (999999)
+    return crypto.randomInt(min, max + 1);
+}
+
+module.exports = { isValidPassword, passwordErrors, calculateScore, generatePIN };

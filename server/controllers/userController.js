@@ -17,7 +17,7 @@ const registerUser = async (req, res) => {
     if (!isValidPassword(password)) {
       const errors = passwordErrors(password);
       return res.status(400).json({
-        message: "Password validation failed", errors
+        message: "Password Creation Failed!", errors
       });
     }
 
