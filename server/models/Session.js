@@ -25,6 +25,7 @@ const SessionSchema = new mongoose.Schema({
   pin: {
     type: Number,
     default: generateRandomPin,
+    unique: true,
   },
   Players: [
     {

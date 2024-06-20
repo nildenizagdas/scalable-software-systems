@@ -47,7 +47,7 @@ module.exports = (io) => {
     socket.on("disconnect", async (data) => {
       const { token } = data;
       try {
-        const host = await User.findById({ token });
+        const host = await User.findById(token);
         if (host) {
           host.isConnected = false;
           await host.save();
@@ -65,15 +65,15 @@ module.exports = (io) => {
     });
 
     socket.on("joinSession", async (data) => {
-      const { sessionId, nickname, pin } = data;
+      const { nickname, pin } = data;
       try {
-        const session = await Session.findById(sessionId);
+        const session = await Session.findOne({ pin: pin }).exec();
 
         if (!session) {
           socket.emit("error", { message: "Session not found" });
           return;
         }
-        if (isNicknameUnique(session, nickname)) {
+        if (!isNicknameUnique(session, nickname)) {
           socket.emit("error", { message: "use a different us ername" });
           return;
         }
@@ -130,12 +130,16 @@ module.exports = (io) => {
         user.hostSocket = socket.id;
         await user.save();
 
-        io.emit("gameStarted", { message: "Game has started!", sessionId });
+        io.emit("gameStarted", {
+          message: "Game has started!",
+          token: user_id,
+          session_id: session._id,
+          pin: session.pin,
+        });
       } catch (error) {
         console.error("Error starting game:", error);
         socket.emit("error", {
           message: "An error occurred while starting the game",
-          token: user_id,
         });
       }
     });
@@ -168,7 +172,7 @@ module.exports = (io) => {
         const question_text = question.question_text;
         const read_time = question.read_time;
 
-        io.to({ sessionId } - host).emit("newQuestion", {
+        io.to(`${sessionId} - host`).emit("newQuestion", {
           message: "Next Question",
           question_text,
           read_time,
@@ -298,17 +302,29 @@ module.exports = (io) => {
         // a array that represents how often the i question was selected by players
         const anwers = new Array(answer_num).fill(0);
         session.questionIndex = question_index + 1;
-        session.save();
 
-        players = session.Players;
+        let leaderboard = await Promise.all(
+          session.Players.map(async (playerId) => {
+            const player = await Player.findById(playerId);
+            return {
+              nickname: player.nickname,
+              score: player.score,
+            };
+          })
+        );
+        leaderboard.sort((a, b) => b.score - a.score);
 
-        for (player in players) {
+        await session.save();
+
+        for (const player_id of session.Players) {
           correct = false;
 
-          const result = await Result.Result.find({
-            Player: mongoose.Types.ObjectId(player._id),
-            questionId: mongoose.Types.ObjectId(question._id),
+          const result = await Result.findOne({
+            Player: player_id,
+            questionId: question._id,
           });
+          const player = await Player.findById(player_id);
+
           if (!result) {
             result = new Result({
               Player: token,
@@ -322,17 +338,22 @@ module.exports = (io) => {
           if (result.score > 0) {
             correct = true;
           }
-          io.to(Player.socketId).emit("Result", {
+          const rank =
+            leaderboard.findIndex((p) => p.score === player.score) + 1;
+          //add the current position of the player
+          io.to(player.socketId).emit("Result", {
             message: "Your result",
             score: result.score,
+            total_score: player.score,
             correct,
-            anwers,
+            rank,
           });
         }
 
-        io.to(`${sessionId}-host`).emit("newAnswers", {
-          message: "Answers",
+        io.to(`${sessionId}-host`).emit("Result", {
+          message: "Result for the question",
           correct_answers,
+          anwers,
         });
       } catch (error) {
         console.error("Error sending answers:", error);

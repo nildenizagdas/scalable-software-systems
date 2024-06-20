@@ -3,10 +3,10 @@ const Quiz = require("../models/Quiz");
 const Question = require("../models/Question");
 const User = require("../models/User");
 const Result = require("../models/Quiz_Result");
-
+const addQuestions = async (quiz_id, answers_number, time) => {};
 const createQuiz = async (req, res) => {
   try {
-    const { title, description } = req.body;
+    const { title, description, questions } = req.body;
     const { user_id } = req.params;
 
     if (!mongoose.Types.ObjectId.isValid(user_id)) {
@@ -103,7 +103,7 @@ const getQuiz = async (req, res) => {
       return res.status(404).send("No such Quiz exists");
     }
 
-    const quiz = await Quiz.findById(quiz_id);
+    const quiz = await Quiz.findById(quiz_id).populate("questions");
     if (!quiz) {
       return res.status(404).json({ message: "Quiz not found" });
     }
