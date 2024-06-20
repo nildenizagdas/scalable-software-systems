@@ -1,12 +1,18 @@
 const express = require("express");
-const app = express();
-const mongoose = require("mongoose");
+const http = require("http");
 const cors = require("cors");
+const { Server } = require('socket.io');
+
+const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
+const cookieParser = require("cookie-parser");
+
+const {authenticateToken} = require("./middleware/authenticate"); // Require Socket.IO
 const userRouter = require("./routes/userRouter.js");
 const quizRouter = require("./routes/quizRouter.js");
 const authRouter = require("./routes/authRouter.js");
 const resultRouter = require("./routes/resultRouter.js");
+// const socketStuff = require("./sockets/index.js");
 
 const cookieParser = require("cookie-parser");
 const http = require("http");
@@ -19,7 +25,6 @@ app.use(cookieParser());
 
 let mongoUrl =
   "mongodb+srv://3sprojectpp:Kah00t1stTeuer%21@test-cluster.vujnbgr.mongodb.net/?retryWrites=true&w=majority&appName=test-cluster";
-let PORT = 3000;
 
 mongoose
   .connect(mongoUrl)
@@ -34,14 +39,15 @@ app.use("/api/", resultRouter);
 
 // Create an HTTP server and wrap the Express app
 const server = http.createServer(app);
-
 // Attach Socket.IO to the server
-const io = socketIo(server, {
+const io = new Server(server, {
   cors: {
-    origin: "*",
-    methods: ["GET", "POST"],
-  },
+    origin: "*"
+  }
 });
+
+let PORT = 3000;
+
 
 io.on("connection", (socket) => {
   console.log("New client connected");
@@ -51,9 +57,10 @@ io.on("connection", (socket) => {
   });
 });
 
-// app.listen(PORT, () => console.log(`App listening at http://localhost:${PORT}`))
-app.listen(PORT, "0.0.0.0", () => {
+const serverInstance = app.listen(PORT, "0.0.0.0", () => {
   console.log(`App listening at http://localhost:${PORT}`);
 });
+
+io.listen(serverInstance)
 
 module.exports = {app, io};
