@@ -19,6 +19,10 @@ const SessionSchema = new mongoose.Schema({
     type: Date,
     default: Date.now,
   },
+  changed: {
+    type: Boolean,
+    default: false,
+  },
   endTime: {
     type: Date,
   },
