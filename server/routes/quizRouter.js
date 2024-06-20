@@ -8,17 +8,19 @@ const {
   quizzesFromUser,
   getAllQuizzes,
   deleteQuiz,
-  editQuestion,
+  //editQuestion,
   addQuestion,
 } = require("../controllers/quizController");
 
 router
-  .get("/:user_id/quizzes", quizzesFromUser)
-  .post("/:user_id/createQuiz", authenticateToken, createQuiz)
+  .get("/:user_name/quizzes", authenticateToken, quizzesFromUser)
+  //.get("/:user_id/quizzes", quizzesFromUser) // TODO: view published quizzesFromUser
+  .post("/:user_name/createQuiz", authenticateToken, createQuiz)
   .post("/:quiz_id/addQuestion", authenticateToken, addQuestion)
   .get("/:user_id/:quiz_id", getQuiz)
-  .get("/allQuizzes", getAllQuizzes)
-  .delete("/:user_id/:quiz_id", authenticateToken, deleteQuiz)
-  .post("/:question_id/editQuestion", authenticateToken, editQuestion);
+  .get("/allQuizzes", getAllQuizzes) // TODO: only of public quizzes
+  .delete("/:user_name/:quiz_id", authenticateToken, deleteQuiz)
+  // TODO: editQuiz
+  .post("/:question_id/edit", authenticateToken, createQuiz);
 
 module.exports = router;

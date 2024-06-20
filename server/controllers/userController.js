@@ -67,8 +67,9 @@ const loginUser = async (req, res) => {
     const isMatch = await foundUser.comparePassword(password);
 
     if (isMatch) {
-      const accessToken = genAccessToken(username);
-      const refreshToken = genRefreshToken(username);
+      const user_id = foundUser._id;
+      const accessToken = genAccessToken(username, user_id);
+      const refreshToken = genRefreshToken(username, user_id);
 
       return res.status(200).json({
         message: "User Login Successful!",

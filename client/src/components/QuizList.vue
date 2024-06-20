@@ -6,7 +6,7 @@
     </div>
     <div v-else class="flex flex-wrap justify-center">
       <div v-for="quiz in filteredQuizzes" :key="quiz._id" class="quiz p-4 m-2 bg-yellow-200 rounded-xl cursor-pointer hover:bg-yellow-300 shadow-md w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/4 flex flex-col items-center text-center">
-        <div @click="openQuiz(quiz._id, quiz.creator)" class="quiz-content w-full">
+        <div @click="openQuiz(quiz._id, quiz.creator_name)" class="quiz-content w-full">
           <h3 class="quiz-title text-2xl text-blue-800 mb-2 truncate">
             {{ quiz.title ? truncateText(quiz.title, 30) : '' }}
           </h3>
@@ -14,7 +14,7 @@
             {{ quiz.description ? truncateText(quiz.description, 100) : '' }}
           </p>
         </div>
-        <span @click="goToUserPage(quiz.creator)" class="quiz-creator text-lg text-teal-600 truncate cursor-pointer transition-colors duration-300 hover:text-green-800">
+        <span @click="goToUserPage(quiz.creator_name)" class="quiz-creator text-lg text-teal-600 truncate cursor-pointer transition-colors duration-300 hover:text-green-800">
           Created by: <u>{{ quiz.creator_name ? truncateText(quiz.creator_name, 20) : '' }}</u>
         </span>
       </div>
@@ -41,13 +41,13 @@ export default {
     }
   },
   methods: {
-    openQuiz(quiz_id, creator) {
+    openQuiz(quiz_id, creator_name) {
       // Redirect to quiz page
-      this.$router.push(`/user/${creator}/${quiz_id}`);
+      this.$router.push(`/user/${creator_name}/${quiz_id}`);
     },
-    goToUserPage(creator) {
+    goToUserPage(creator_name) {
       // Redirect to user's page
-      this.$router.push(`/user/${creator}/`);
+      this.$router.push(`/user/${creator_name}/`);
     },
     truncateText(text, maxLength) {
       if (text.length > maxLength) {

@@ -37,7 +37,7 @@ const calculateScore = async (question_id, answers_number, time) => {
     if (!question) {
       return res.status(404).json({ message: "No such Question exists" });
     }
-    isCorrect = question.correct_answers.includes(answers_number);
+    const isCorrect = question.correct_answers.includes(answers_number);
     if (!isCorrect) {
       return 0;
     }
@@ -53,13 +53,4 @@ const calculateScore = async (question_id, answers_number, time) => {
 //   const time = question.time;
 // };
 
-const crypto = require('crypto');
-
-function generatePIN() {
-    const pinLength = 6;
-    const min = Math.pow(10, pinLength - 1); // Minimum value (100000)
-    const max = Math.pow(10, pinLength) - 1; // Maximum value (999999)
-    return crypto.randomInt(min, max + 1);
-}
-
-module.exports = { isValidPassword, passwordErrors, calculateScore, generatePIN };
+module.exports = { isValidPassword, passwordErrors, calculateScore};

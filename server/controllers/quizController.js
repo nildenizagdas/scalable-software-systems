@@ -17,9 +17,10 @@ const addQuestion = async (quiz, body) => {
   await quiz.save();
   return quiz;
 };
+
 const createQuiz = async (req, res) => {
-  const { title, description, questions, _quizId } = req.body;
-  const { user_id } = req.params;
+  const { title, description, Questionlist, _quizId } = req.body;
+  const { user_id } = req.user;
 
   if (!mongoose.Types.ObjectId.isValid(user_id)) {
     return res.status(404).json({ message: "No such user exists" });
@@ -38,6 +39,11 @@ const createQuiz = async (req, res) => {
       if (!quiz) {
         return res.status(404).json({ message: "No Quiz found with that ID" });
       }
+      if (quiz.played) {
+        return res
+          .status(403)
+          .json({ message: "Quiz was already played, can't be edited" });
+      }
     } else {
       quiz = new Quiz({
         title,
@@ -47,7 +53,7 @@ const createQuiz = async (req, res) => {
       });
     }
 
-    for (let question of questions) {
+    for (let question of Questionlist) {
       quiz = await addQuestion(quiz, question); // Ensure we await adding each question
     }
 
@@ -137,7 +143,8 @@ const getQuiz = async (req, res) => {
 };
 
 const quizzesFromUser = async (req, res) => {
-  const { user_id } = req.params;
+  const { user_id } = req.user;
+
   try {
     if (!mongoose.Types.ObjectId.isValid(user_id)) {
       return res.status(404).send("No such User exists");
@@ -176,6 +183,7 @@ const deleteQuiz = async (req, res) => {
 
     const quiz = await Quiz.findById(quiz_id);
 
+    // FIXME:
     // delete all associated Quiz_Results
     await Result.deleteMany({ quizId: quiz_id });
 
@@ -206,6 +214,6 @@ module.exports = {
   quizzesFromUser,
   getAllQuizzes,
   deleteQuiz,
-  editQuestion,
+  // editQuestion,
   addQuestion,
 };

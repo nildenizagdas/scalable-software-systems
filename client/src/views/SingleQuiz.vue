@@ -12,7 +12,7 @@
   <b>Questions:</b>
   <div class="answer-list">
     <ul>
-      <li v-for="question in quiz.Questionlist" :key="question._id">
+      <li v-for="question in quiz.questions" :key="question._id">
         <b>{{ question.question }}</b>
         <ul>
           <li v-for="answer in question.answers" :key="answer._id">

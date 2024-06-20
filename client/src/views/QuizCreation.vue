@@ -98,7 +98,7 @@ export default {
       }
 
       //set creator of the quiz (no need to check if user.name is empty, since it is checked in validateQuiz())
-      quizstore.quiz.creator = user.name;
+      quizstore.quiz.creator_name = user.name;
 
       // Submit quiz if validation passed
       try {

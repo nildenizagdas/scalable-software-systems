@@ -3,7 +3,7 @@ const { Schema } = mongoose;
 
 const quizSchema = new Schema({
   title: { type: String, required: true },
-  privat: { type: Boolean, default: true },
+  published: { type: Boolean, default: true },
   creator_name: { type: String, required: true },
   creator: {
     type: mongoose.Schema.Types.ObjectId,
@@ -13,6 +13,10 @@ const quizSchema = new Schema({
   result: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Result",
+  },
+  played: {
+    type: Boolean,
+    default: false,
   },
   description: { type: String, required: true },
   questions: [

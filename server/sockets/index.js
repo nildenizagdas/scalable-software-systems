@@ -4,11 +4,12 @@ const Session = require("../models/Session");
 const Quiz = require("../models/Quiz");
 const Player = require("../models/Player");
 const User = require("../models/User");
-const { calculateScore } = require("../controllers/Utils");
+const { calculateScore} = require("../controllers/Utils");
 let questionTimestamps = {};
+
 function isNicknameUnique(session, nickname) {
   const nicknameTaken = session.Players.some(
-    (player) => player.nickname === nickname
+    (player) => player.nickname === nickname,
   );
   return !nicknameTaken; // Returns true if the nickname is unique within the session
 }
@@ -114,6 +115,15 @@ module.exports = (io) => {
       const { user_id, quiz_id } = data;
 
       try {
+        let quiz = Quiz.findById(quiz_id);
+
+        if (!quiz) {
+          socket.emit("error", { message: "quiz not found" });
+        }
+
+        quiz.played = true;
+        quiz.save();
+
         const session = new Session({
           Host: user_id,
           Quiz: quiz_id,
@@ -311,7 +321,7 @@ module.exports = (io) => {
               nickname: player.nickname,
               score: player.score,
             };
-          })
+          }),
         );
         leaderboard.sort((a, b) => b.score - a.score);
 
