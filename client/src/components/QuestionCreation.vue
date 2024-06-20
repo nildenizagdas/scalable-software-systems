@@ -4,10 +4,10 @@
       <!-- Question creation form -->
       <div class="form-group">
         <label for="question">Question:</label>
-        <input type="text" v-model="quizstore.quiz.Questionlist[questionIndex].question" required>
+        <input type="text" v-model="quizstore.quiz.questions[questionIndex].question" required>
       </div>
       <!-- Answer creation form -->
-      <div v-for="(answer, index) in quizstore.quiz.Questionlist[questionIndex].answers" :key="index" class="form-group">
+      <div v-for="(answer, index) in quizstore.quiz.questions[questionIndex].answers" :key="index" class="form-group">
 
         <label for="text">Answer:</label>
         <input type="text" v-model="answer.text" required>
@@ -16,19 +16,19 @@
         <input type="checkbox" v-model="answer.isCorrect">
 
         <button @click="quizstore.removeAnswer(questionIndex, index)"
-          :disabled="quizstore.quiz.Questionlist[questionIndex].answers.length <= 2" type="button" class="delete-button">-
+                :disabled="quizstore.quiz.questions[questionIndex].answers.length <= 2" type="button" class="delete-button">-
         </button>
       </div>
       <!-- Add answer button -->
-      <button @click="quizstore.addAnswer(questionIndex)" 
-        :disabled="quizstore.quiz.Questionlist[questionIndex].answers.length >= 4"  type="button" class="add-button">
+      <button @click="quizstore.addAnswer(questionIndex)"
+              :disabled="quizstore.quiz.questions[questionIndex].answers.length >= 4" type="button" class="add-button">
         Add Answer
       </button>
       <!-- Hide button -->
       <button @click="hide" type="button" class="hide-button">hide</button>
     </div>
     <div v-else class="question-display">
-      <p>{{ quizstore.quiz.Questionlist[questionIndex].question }}</p>
+      <p>{{ quizstore.quiz.questions[questionIndex].question }}</p>
       <button @click="edit"  type="button" class="edit-button">Edit</button>
     </div>
   </div>

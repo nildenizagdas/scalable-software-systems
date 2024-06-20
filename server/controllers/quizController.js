@@ -19,7 +19,7 @@ const addQuestion = async (quiz, body) => {
 };
 
 const createQuiz = async (req, res) => {
-  const { title, description, Questionlist, _quizId } = req.body;
+  const { title, description, questions, _quizId } = req.body;
   const { user_id } = req.user;
 
   if (!mongoose.Types.ObjectId.isValid(user_id)) {
@@ -53,7 +53,7 @@ const createQuiz = async (req, res) => {
       });
     }
 
-    for (let question of Questionlist) {
+    for (let question of questions) {
       quiz = await addQuestion(quiz, question); // Ensure we await adding each question
     }
 

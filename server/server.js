@@ -5,7 +5,6 @@ const { Server } = require('socket.io');
 
 const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
-const cookieParser = require("cookie-parser");
 
 const {authenticateToken} = require("./middleware/authenticate"); // Require Socket.IO
 const userRouter = require("./routes/userRouter.js");
@@ -14,14 +13,13 @@ const authRouter = require("./routes/authRouter.js");
 const resultRouter = require("./routes/resultRouter.js");
 // const socketStuff = require("./sockets/index.js");
 
-const cookieParser = require("cookie-parser");
-const http = require("http");
-const socketIo = require("socket.io");
-const {authenticateToken} = require("./middleware/authenticate"); 
+//const cookieParser = require("cookie-parser");
+//const socketIo = require("socket.io");
 
+const app = express();
 app.use(cors()); // to allow cross origin requests
 app.use(bodyParser.json()); // to convert the request into JSON
-app.use(cookieParser());
+// app.use(cookieParser());
 
 let mongoUrl =
   "mongodb+srv://3sprojectpp:Kah00t1stTeuer%21@test-cluster.vujnbgr.mongodb.net/?retryWrites=true&w=majority&appName=test-cluster";

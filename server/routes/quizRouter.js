@@ -21,6 +21,6 @@ router
   .get("/allQuizzes", getAllQuizzes) // TODO: only of public quizzes
   .delete("/:user_name/:quiz_id", authenticateToken, deleteQuiz)
   // TODO: editQuiz
-  .post("/:question_id/edit", authenticateToken, createQuiz);
+  .post("/:user_name/:question_id/edit", authenticateToken, createQuiz);
 
 module.exports = router;

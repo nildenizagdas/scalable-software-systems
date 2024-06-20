@@ -20,7 +20,7 @@ const quizstore = reactive({
     title: "",
     description: "",
     creator_name: "",
-    Questionlist: [
+    questions: [
       {
         read_time: 0,
         answer_time: 0,
@@ -36,19 +36,19 @@ const quizstore = reactive({
   answer_time_global: 30,
 
   updateReadTime() {
-    for (const question of this.quiz.Questionlist) {
+    for (const question of this.quiz.questions) {
       question.read_time = this.read_time_global;
     }
   },
 
   updateAnswerTime() {
-    for (const question of this.quiz.Questionlist) {
+    for (const question of this.quiz.questions) {
       question.answer_time = this.answer_time_global;
     }
   },
 
   addQuestion() {
-    this.quiz.Questionlist.push({
+    this.quiz.questions.push({
       read_time: this.read_time_global,
       answer_time: this.answer_time_global,
       question: "",
@@ -60,7 +60,7 @@ const quizstore = reactive({
   },
 
   removeQuestion(index) {
-    this.quiz.Questionlist.splice(index, 1);
+    this.quiz.questions.splice(index, 1);
   },
 
   //TODO: for more stable code, please add more validation...thx :*
@@ -78,7 +78,7 @@ const quizstore = reactive({
         message: "Can not submit a quiz without a description",
       };
     }
-    for (const question of this.quiz.Questionlist) {
+    for (const question of this.quiz.questions) {
       if (question.question == "") {
         return { error: true, message: "Can not submit an empty question" };
       }
@@ -99,8 +99,8 @@ const quizstore = reactive({
   },
 
   addAnswer(questionindex) {
-    if (this.quiz.Questionlist[questionindex].answers.length < 4) {
-      this.quiz.Questionlist[questionindex].answers.push({
+    if (this.quiz.questions[questionindex].answers.length < 4) {
+      this.quiz.questions[questionindex].answers.push({
         text: "",
         isCorrect: false,
       });
@@ -108,8 +108,8 @@ const quizstore = reactive({
   },
 
   removeAnswer(questionindex, answerindex) {
-    if (this.quiz.Questionlist[questionindex].answers.length > 2) {
-      this.quiz.Questionlist[questionindex].answers.splice(answerindex, 1);
+    if (this.quiz.questions[questionindex].answers.length > 2) {
+      this.quiz.questions[questionindex].answers.splice(answerindex, 1);
     }
   },
 
@@ -120,7 +120,7 @@ const quizstore = reactive({
       title: "",
       description: "",
       creator_name: "",
-      Questionlist: [
+      questions: [
         {
           read_time: 0,
           answer_time: 0,

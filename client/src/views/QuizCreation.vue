@@ -25,10 +25,10 @@
         <input type="number" v-model="quizstore.answer_time_global" @input="quizstore.updateAnswerTime()" required
                min="1"/>
       </div>
-      <div v-for="(question, index) in quizstore.quiz.Questionlist" :key="index" class="question-group">
+      <div v-for="(question, index) in quizstore.quiz.questions" :key="index" class="question-group">
         <questionCreation :questionIndex="index"/>
-        <button @click.prevent="quizstore.removeQuestion(index)" :disabled="quizstore.quiz.Questionlist.length <= 1"
-                :class="{ 'disabled-button': quizstore.quiz.Questionlist.length <= 1, 'enabled-delete-button': quizstore.quiz.Questionlist.length > 1 }">
+        <button @click.prevent="quizstore.removeQuestion(index)" :disabled="quizstore.quiz.questions.length <= 1"
+                :class="{ 'disabled-button': quizstore.quiz.questions.length <= 1, 'enabled-delete-button': quizstore.quiz.questions.length > 1 }">
           Delete Question
         </button>
       </div>
