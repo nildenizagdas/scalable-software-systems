@@ -8,14 +8,14 @@
       <div v-for="quiz in filteredQuizzes" :key="quiz._id" class="quiz p-4 m-2 bg-yellow-200 rounded-xl cursor-pointer hover:bg-yellow-300 shadow-md w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/4 flex flex-col items-center text-center">
         <div @click="openQuiz(quiz._id, quiz.creator)" class="quiz-content w-full">
           <h3 class="quiz-title text-2xl text-blue-800 mb-2 truncate">
-            {{ truncateText(quiz.title, 30) }}
+            {{ quiz.title ? truncateText(quiz.title, 30) : '' }}
           </h3>
           <p class="quiz-description text-lg text-blue-700 mb-3 truncate">
-            {{ truncateText(quiz.description, 100) }}
+            {{ quiz.description ? truncateText(quiz.description, 100) : '' }}
           </p>
         </div>
         <span @click="goToUserPage(quiz.creator)" class="quiz-creator text-lg text-teal-600 truncate cursor-pointer transition-colors duration-300 hover:text-green-800">
-          Created by: <u>{{ truncateText(quiz.creator, 20) }}</u>
+          Created by: <u>{{ quiz.creator ? truncateText(quiz.creator, 20) : '' }}</u>
         </span>
       </div>
     </div>
