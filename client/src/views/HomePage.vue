@@ -1,14 +1,5 @@
 <template>
-  <h2>Welcome to Quiz with us!</h2>
-  <p>Try out these links:</p>
-  <ul>
-    <li><RouterLink to="/mine">Your quizzes</RouterLink></li>
-    <li><RouterLink to="/create">Create a quiz</RouterLink></li>
-    <li><RouterLink to="/blablabla">Not existing site</RouterLink></li>
-    <li><RouterLink to="/user/damian">Damian's Quizzes</RouterLink></li>
-    <li><RouterLink to="/user/damian/665e3df160273af96005fbcd">Damian's Quiz with ID '665e3df160273af96005fbcd'</RouterLink></li>
-  </ul>
-  <hr>
+  
   
   <p></p>
 

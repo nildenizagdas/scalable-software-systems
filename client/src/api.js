@@ -2,7 +2,7 @@ import axios from 'axios';
 import {getCookie} from './helpers';
 
 const API = axios.create({
-  baseURL: "http://localhost:8080/api",
+  baseURL: "http://localhost:3000/api",
 });
 
 API.interceptors.request.use((config) => {
