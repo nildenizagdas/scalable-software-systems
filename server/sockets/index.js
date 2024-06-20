@@ -231,6 +231,7 @@ module.exports = (io) => {
         io.to(`${sessionId}-player`).emit("Answer_time", {
           message: "the answer time has started, select a answer",
           answer_time,
+          answer_text,
         });
       } catch (error) {
         console.error("Error sending answers:", error);

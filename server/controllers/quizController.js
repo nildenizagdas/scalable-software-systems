@@ -3,98 +3,121 @@ const Quiz = require("../models/Quiz");
 const Question = require("../models/Question");
 const User = require("../models/User");
 const Result = require("../models/Quiz_Result");
-const addQuestions = async (quiz_id, answers_number, time) => {};
+
+const addQuestion = async (quiz, body) => {
+  const question = new Question({
+    question: body.question,
+    read_time: body.read_time,
+    answer_time: body.answer_time,
+    answers: body.answers,
+  });
+
+  await question.save();
+  quiz.questions.push(question._id);
+  await quiz.save();
+  return quiz;
+};
 const createQuiz = async (req, res) => {
+  const { title, description, questions, _quizId } = req.body;
+  const { user_id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(user_id)) {
+    return res.status(404).json({ message: "No such user exists" });
+  }
+
   try {
-    const { title, description, questions } = req.body;
-    const { user_id } = req.params;
-
-    if (!mongoose.Types.ObjectId.isValid(user_id)) {
-      return res.status(404).send("No such User exists");
-    }
-
     const foundUser = await User.findById(user_id);
-
     if (!foundUser) {
       return res.status(404).json({ message: "User not found" });
     }
     const creator_name = foundUser.username;
 
-    const quiz = new Quiz({
-      title,
-      description,
-      creator_name,
-      creator: user_id,
-    });
+    let quiz;
+    if (_quizId) {
+      quiz = await Quiz.findById(_quizId);
+      if (!quiz) {
+        return res.status(404).json({ message: "No Quiz found with that ID" });
+      }
+    } else {
+      quiz = new Quiz({
+        title,
+        description,
+        creator_name,
+        creator: user_id,
+      });
+    }
+
+    for (let question of questions) {
+      quiz = await addQuestion(quiz, question); // Ensure we await adding each question
+    }
 
     const newQuiz = await quiz.save();
-
     return res.status(201).json(newQuiz);
   } catch (error) {
     res.status(400).json({ message: error.message });
   }
 };
 
-const editQuestion = async (req, res) => {
-  const { question_id } = req.params;
+// const editQuestion = async (req, res) => {
+//   const { question_id } = req.params;
 
-  try {
-    if (!mongoose.Types.ObjectId.isValid(question_id)) {
-      return res.status(404).send("No such Quiz exists");
-    }
+//   try {
+//     if (!mongoose.Types.ObjectId.isValid(question_id)) {
+//       return res.status(404).send("No such Quiz exists");
+//     }
 
-    const question = await Question.findByIdAndUpdate(question_id, req.body, {
-      new: true,
-    });
+//     const question = await Question.findByIdAndUpdate(question_id, req.body, {
+//       new: true,
+//     });
 
-    if (!question) {
-      return res.status(404).json({ message: "Question not found" });
-    }
+//     if (!question) {
+//       return res.status(404).json({ message: "Question not found" });
+//     }
 
-    return res.json({ message: "Question was edited" });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
+//     return res.json({ message: "Question was edited" });
+//   } catch (error) {
+//     res.status(500).json({ message: error.message });
+//   }
+// };
 
-const addQuestion = async (req, res) => {
-  const {
-    question_text,
-    read_time,
-    answer_time,
-    answer_text,
-    correct_answers,
-  } = req.body;
-  const { quiz_id } = req.params;
+// const addQuestion = async (req, res) => {
+//   const {
+//     question_text,
+//     read_time,
+//     answer_time,
+//     answer_text,
+//     correct_answers,
+//   } = req.body;
+//   const { quiz_id } = req.params;
 
-  try {
-    if (!mongoose.Types.ObjectId.isValid(quiz_id)) {
-      return res.status(404).send("No such Quiz exists");
-    }
+//   try {
+//     if (!mongoose.Types.ObjectId.isValid(quiz_id)) {
+//       return res.status(404).send("No such Quiz exists");
+//     }
 
-    const quiz = await Quiz.findById(quiz_id);
+//     const quiz = await Quiz.findById(quiz_id);
 
-    if (!quiz) {
-      return res.status(404).json({ message: "No Quiz found" });
-    }
+//     if (!quiz) {
+//       return res.status(404).json({ message: "No Quiz found" });
+//     }
 
-    const question = new Question({
-      question_text,
-      read_time,
-      answer_time,
-      answer_text,
-      correct_answers,
-    });
+//     const question = new Question({
+//       question_text,
+//       read_time,
+//       answer_time,
+//       answer_text,
+//       correct_answers,
+//     });
 
-    const newQuestion = await question.save();
+//     const newQuestion = await question.save();
 
-    quiz.questions.push(newQuestion._id);
-    const newQuiz = await quiz.save();
-    return res.status(201).json({ newQuiz, newQuestion });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
+//     quiz.questions.push(newQuestion._id);
+//     const newQuiz = await quiz.save();
+//     return res.status(201).json({ newQuiz, newQuestion });
+//   } catch (error) {
+//     res.status(500).json({ message: error.message });
+//   }
+// };
 
 const getQuiz = async (req, res) => {
   const { quiz_id } = req.params;
