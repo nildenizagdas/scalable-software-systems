@@ -1,18 +1,26 @@
-// test/reconnect.test.js
-import chai, { expect } from "chai";
-import io from "socket.io-client";
-
 describe("Reconnect Functionality", function () {
+  let expect;
+  let io;
   let clientSocket;
 
-  before(function (done) {
+  before(async function () {
+    // Dynamically import chai and socket.io-client
+    const chaiModule = await import('chai');
+    const ioModule = await import('socket.io-client');
+
+    expect = chaiModule.expect;
+    io = ioModule.default;
+
     // Start your server here if it's not already running
     clientSocket = io.connect("http://localhost:3000", {
       "reconnection delay": 0,
       "reopen delay": 0,
       "force new connection": true,
     });
-    clientSocket.on("connect", done);
+
+    return new Promise((resolve) => {
+      clientSocket.on("connect", resolve);
+    });
   });
 
   after(function () {
