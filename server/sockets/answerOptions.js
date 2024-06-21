@@ -1,0 +1,54 @@
+const Session = require("../models/Session");
+const Quiz = require("../models/Quiz");
+module.exports = (socket) => {
+  socket.on("showAnswerOptions", async (data) => {
+    const { sessionId } = data;
+    try {
+      const session = await Session.findById(sessionId);
+      const timestamp = Date.now();
+      if (!questionTimestamps[sessionId]) {
+        questionTimestamps[sessionId] = {};
+      }
+      questionTimestamps[sessionId] = timestamp;
+
+      if (!session) {
+        socket.emit("error", { message: "Session not found" });
+        return;
+      }
+
+      const quizId = session.Quiz;
+      const quiz = await Quiz.findById(quizId);
+      if (!quiz) {
+        socket.emit("error", { message: "Quiz not found" });
+        return;
+      }
+      question_index = session.questionIndex;
+
+      if (question_index >= quiz.questions.length) {
+        socket.emit("error", { message: "there are no questions anymore" });
+        return;
+      }
+
+      const question = quiz.questions[question_index];
+      const answer_text = question.answer_text;
+      const answer_time = question.answer_time;
+      await session.save();
+
+      io.to(`${sessionId}-host`).emit("newAnswers", {
+        message: "Answers",
+        answer_text,
+        answer_time,
+      });
+      io.to(`${sessionId}-player`).emit("Answer_time", {
+        message: "the answer time has started, select a answer",
+        answer_time,
+        answer_text,
+      });
+    } catch (error) {
+      console.error("Error sending answers:", error);
+      socket.emit("error", {
+        message: "An error occurred while sending the answers",
+      });
+    }
+  });
+};
