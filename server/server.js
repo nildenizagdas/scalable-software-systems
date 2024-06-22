@@ -35,9 +35,8 @@ app.use("/api/", quizRouter);
 // app.use(authenticateToken);
 app.use("/api/", resultRouter);
 
-// Create an HTTP server and wrap the Express app
 const server = http.createServer(app);
-// Attach Socket.IO to the server
+
 const io = new Server(server, {
   cors: {
     origin: "*",
@@ -45,18 +44,15 @@ const io = new Server(server, {
 });
 
 let PORT = 3000;
-const serverInstance = app.listen(PORT, "0.0.0.0", () => {
-  console.log(`App listening at http://localhost:${PORT}`);
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server and Socket.IO running at http://localhost:${PORT}`);
 });
 
 io.on("connection", (socket) => {
   console.log("New client connected");
-
   socket.on("disconnect", () => {
     console.log("Client disconnected");
   });
 });
-
-io.listen(serverInstance);
 
 module.exports = { app, io };

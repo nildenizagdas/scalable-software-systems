@@ -1,25 +1,25 @@
-const User = require('../models/User.js');
+const User = require("../models/User.js");
 const bcrypt = require("bcryptjs");
 const SALT_FACTOR = 10;
-const { isValidPassword, passwordErrors } = require('./Utils.js')
+const { isValidPassword, passwordErrors } = require("./Utils.js");
 
 const {
   genAccessToken,
   genRefreshToken,
   removeRefreshToken,
-} = require('../middleware/authenticate.js')
+} = require("../middleware/authenticate.js");
 
 const registerUser = async (req, res) => {
   try {
     const { username, email, password } = req.body;
 
     // check password
-    if (!isValidPassword(password)) {
-      const errors = passwordErrors(password);
-      return res.status(400).json({
-        message: "Password Creation Failed!", errors
-      });
-    }
+    // if (!isValidPassword(password)) {
+    //   const errors = passwordErrors(password);
+    //   return res.status(400).json({
+    //     message: "Password Creation Failed!", errors
+    //   });
+    // }
 
     // check if username is taken
     const existingUsername = await User.findOne({ username });
@@ -37,26 +37,26 @@ const registerUser = async (req, res) => {
       });
     }
 
-    const hashedPassword = await bcrypt.hash(password, SALT_FACTOR)
+    const hashedPassword = await bcrypt.hash(password, SALT_FACTOR);
     const newUser = new User({
       username: username,
       email: email,
-      password: hashedPassword
-    })
+      password: hashedPassword,
+    });
     const savedUser = await newUser.save();
 
     return res.status(201).json({
       message: "Registration was successful",
-      user: savedUser
+      user: savedUser,
     });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
-}
+};
 
 const loginUser = async (req, res) => {
   try {
-    const { username, password } = req.body
+    const { username, password } = req.body;
     const foundUser = await User.findOne({ username: username });
 
     if (!foundUser) {
@@ -77,46 +77,43 @@ const loginUser = async (req, res) => {
         refreshToken: refreshToken,
         username: username,
       });
-
-    }
-    else {
+    } else {
       return res.status(401).json({ message: "Password incorrect!" });
     }
   } catch (error) {
     res.status(401).json({ message: error.message }); // unauthorized
   }
-}
+};
 
 const logoutUser = async (req, res) => {
   const { refreshToken } = req.body;
-  removeRefreshToken(refreshToken)
+  removeRefreshToken(refreshToken);
   res.send("User logged out successfully!");
-}
+};
 
 const deleteUser = async (req, res) => {
   try {
-    const { user_id } = req.body
+    const { user_id } = req.body;
 
     const isDeleted = await User.findByIdAndDelete(user_id);
 
     if (isDeleted) {
       return res.status(200).json({
-        message: "User " + username + " was deleted!"
+        message: "User " + username + " was deleted!",
       });
     } else {
       return res.status(500).json({
-        message: "User Deletion failed"
-      })
+        message: "User Deletion failed",
+      });
     }
-
   } catch (error) {
-    res.status(500).json({ message: error.message })
+    res.status(500).json({ message: error.message });
   }
-}
+};
 
 module.exports = {
   registerUser,
   loginUser,
   logoutUser,
-  deleteUser
+  deleteUser,
 };

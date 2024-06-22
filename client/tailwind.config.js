@@ -1,13 +1,15 @@
 module.exports = {
-  purge: ['./public/**/*.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
-  darkMode: false, // or 'media' or 'class'
+  content: ["./public/**/*.html", "./src/**/*.{vue,js,ts,jsx,tsx}"], // updated from `purge` to `content`
+  darkMode: "media", // already correctly set to 'media'
   theme: {
-    extend: {fontFamily: {
-      krabby: ['KrabbyPatty', 'sans-serif'],
-    },},
+    extend: {
+      fontFamily: {
+        krabby: ["KrabbyPatty", "sans-serif"],
+      },
+    },
   },
   variants: {
     extend: {},
   },
   plugins: [],
-}
+};

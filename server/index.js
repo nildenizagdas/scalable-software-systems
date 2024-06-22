@@ -8,6 +8,7 @@ const answerOptions = require("./sockets/answerOptions");
 const sendQuestion = require("./sockets/sendQuestion");
 
 module.exports = (io) => {
+  console.log("BIG");
   io.on("connection", (socket) => {
     console.log("New client connected");
 
