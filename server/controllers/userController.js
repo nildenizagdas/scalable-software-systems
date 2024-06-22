@@ -14,12 +14,12 @@ const registerUser = async (req, res) => {
     const { username, email, password } = req.body;
 
     // check password
-    // if (!isValidPassword(password)) {
-    //   const errors = passwordErrors(password);
-    //   return res.status(400).json({
-    //     message: "Password Creation Failed!", errors
-    //   });
-    // }
+    if (!isValidPassword(password)) {
+      const errors = passwordErrors(password);
+      return res.status(400).json({
+        message: "Password Creation Failed!", errors
+      });
+    }
 
     // check if username is taken
     const existingUsername = await User.findOne({ username });

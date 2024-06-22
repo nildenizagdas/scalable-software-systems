@@ -1,5 +1,5 @@
 import { createApp } from "vue";
-import { createRouter, createWebHistory } from "vue-router";
+import router from './router' 
 import App from "./App.vue";
 import "./assets/tailwind.css";
 import { checkTokenExpiry } from "./auth";
@@ -12,11 +12,8 @@ setInterval(checkTokenExpiry, checkInterval);
 // Create the Vue application
 const app = createApp(App);
 
-// Router setup (assuming you have some routes configured)
-const router = createRouter({
-  history: createWebHistory(),
-  routes: [], // Define your routes here
-});
+// Use router
+app.use(router);
 
 // Establish a global Socket.IO connection
 const socket = io("http://localhost:3000"); // Adjust the URL/port as needed
@@ -27,9 +24,6 @@ socket.on("connect", () => {
 
 // Provide the socket instance to the entire app
 app.config.globalProperties.$socket = socket;
-
-// Use router
-app.use(router);
 
 // Mount the Vue application
 app.mount("#app");

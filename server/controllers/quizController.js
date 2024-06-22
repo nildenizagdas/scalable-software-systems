@@ -48,6 +48,8 @@ const createQuiz = async (req, res) => {
       });
       // Empty the question array
       quiz.questions = [];
+      quiz.title = title;
+      quiz.description = description;
     } else {
       quiz = new Quiz({
         title,
