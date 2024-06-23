@@ -69,13 +69,13 @@ export default {
   },
   methods: {
     alert(msg) {
-      alert(msg)
+      alert(msg);
     },
     editQuiz() {
-      this.$router.push('/user/' + this.userToDisplay + '/' + this.quiz_id + '/edit')
+      this.$router.push('/user/' + this.userToDisplay + '/' + this.quiz_id + '/edit');
     },
     playQuiz() {
-      this.$router.push('/startGame')
+      this.$router.push('/play/' + this.quiz_id);
     },
     async deleteQuiz() {
       // Only if logged in as the user who created the quiz

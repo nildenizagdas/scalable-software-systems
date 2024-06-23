@@ -93,7 +93,7 @@ h3 {
 }
 
 .play-btn {
-  background-color: #dbdbdb;
+  background-color: #008000;
 }
 
 </style>
