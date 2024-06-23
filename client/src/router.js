@@ -2,7 +2,7 @@ import { createWebHistory, createRouter } from 'vue-router'
 
 import HomePage from './views/HomePage.vue'
 
-import {userStorage as user} from './globalStorage.js'
+import {userStorage as user, quizstore as quiz} from './globalStorage.js'
 
 const routes = [
   // Default: Homepage
@@ -24,11 +24,14 @@ const routes = [
   // Edit quiz in QuizCreation
   { path: '/user/:user_name/:quiz_id/edit', props: true, component: import('./views/QuizCreation.vue') },
 
-// Join Quiz
-// { path: '/play/:session_id', props: true, component: import('./views/PlayQuiz.vue') },
+  // Join Quiz
+ // { path: '/play/:session_id', props: true, component: import('./views/PlayQuiz.vue') },
 
-  // Play Quiz
-  // { path: '/play/:session_id', props: true, component: import('./views/PlayQuiz.vue') },
+  // Play Quiz //TODO: add user_ID
+  // { path: '/play/:quiz_id', props: {/*user_id: user._id, */}, component: import('./views/PlayQuiz.vue') },
+
+  //  Start Game
+  { path: '/startGame', props: { user, quiz }, component: () => import('./views/StartGame.vue') },
 
   // Catch all 404
   { path: '/:pathMatch(.*)*', name: '404NotFound', component: import('./views/404NotFound.vue') },

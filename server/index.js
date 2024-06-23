@@ -8,18 +8,17 @@ const answerOptions = require("./sockets/answerOptions");
 const sendQuestion = require("./sockets/sendQuestion");
 
 module.exports = (io) => {
-  console.log("BIG");
   io.on("connection", (socket) => {
     console.log("New client connected");
 
-    reconnectPlayerHandler(socket);
-    disconnectHandler(socket);
-    joinSessionHandler(socket);
+    //reconnectPlayerHandler(socket);
+    //disconnectHandler(socket);
+    //joinSessionHandler(socket);
     startGameHandler(socket);
-    showResultHandler(socket);
-    submitAnswerHandler(socket);
-    sendQuestion(socket);
-    answerOptions(socket);
+    //showResultHandler(socket);
+    //submitAnswerHandler(socket);
+    //sendQuestion(socket);
+    //answerOptions(socket);
 
     socket.on("disconnect", () => {
       console.log("Client disconnected");

@@ -1,10 +1,11 @@
 const mongoose = require("mongoose");
-const crypto = require('crypto');
+const crypto = require("crypto");
+
 function generatePIN() {
-    const pinLength = 6;
-    const min = Math.pow(10, pinLength - 1); // Minimum value (100000)
-    const max = Math.pow(10, pinLength) - 1; // Maximum value (999999)
-    return crypto.randomInt(min, max + 1);
+  const pinLength = 6;
+  const min = Math.pow(10, pinLength - 1); // Minimum value (100000)
+  const max = Math.pow(10, pinLength) - 1; // Maximum value (999999)
+  return crypto.randomInt(min, max + 1);
 }
 
 const SessionSchema = new mongoose.Schema({

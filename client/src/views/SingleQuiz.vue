@@ -28,7 +28,7 @@
 
   <p></p>
   <div v-if="isOwner">
-    <button class="btn play-btn" @click="alert('WIP')">Play Quiz</button>
+    <button class="btn play-btn" @click="playQuiz()">Play Quiz</button>
     <button class="btn edit-btn" @click="editQuiz()">Edit Quiz</button>
     <button class="btn delete-btn" @click="deleteQuiz()">DELETE QUIZ</button>
   </div>
@@ -73,6 +73,9 @@ export default {
     },
     editQuiz() {
       this.$router.push('/user/' + this.userToDisplay + '/' + this.quiz_id + '/edit')
+    },
+    playQuiz() {
+      this.$router.push('/startGame')
     },
     async deleteQuiz() {
       // Only if logged in as the user who created the quiz

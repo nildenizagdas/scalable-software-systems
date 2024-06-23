@@ -135,8 +135,6 @@ export default {
             quizstore.quiz,
         );
 
-        // const res =
-
         console.log('Sending this edited quiz:', quizstore.quiz);
         console.log('Received this response:', res);
         this.success_message = 'Changes submitted successfully!';
