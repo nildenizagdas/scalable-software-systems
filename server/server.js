@@ -6,12 +6,26 @@ const socketEvents = require("./index");
 const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 
-const { authenticateToken } = require("./middleware/authenticate");
+const {
+  authenticateToken,
+  authenticateSocket,
+} = require("./middleware/authenticate");
+
 const userRouter = require("./routes/userRouter.js");
 const quizRouter = require("./routes/quizRouter.js");
 const authRouter = require("./routes/authRouter.js");
 const resultRouter = require("./routes/resultRouter.js");
 const app = express();
+
+//const reconnectPlayerHandler = require("./sockets/reconnect");
+//const disconnectHandler = require("./sockets/disconnect");
+const joinSessionHandler = require("./sockets/joinSession");
+const startGameHandler = require("./sockets/startSession");
+const deleteSessionHandler = require("./sockets/deleteSession");
+//const showResultHandler = require("./sockets/showResult");
+//const submitAnswerHandler = require("./sockets/submitAnswer");
+//const answerOptions = require("./sockets/answerOptions");
+//const sendQuestion = require("./sockets/sendQuestion");
 
 app.use(cors()); // to allow cross origin requests
 app.use(bodyParser.json()); // to convert the request into JSON
@@ -47,4 +61,23 @@ const io = new Server(server, {
   },
 });
 
-socketEvents(io);
+io.use((socket, next) => {
+  authenticateSocket(socket, next);
+});
+
+// Now you can define your socket event handlers
+io.on("connection", (socket) => {
+  //reconnectPlayerHandler(socket);
+  //disconnectHandler(socket);
+  joinSessionHandler(socket);
+  startGameHandler(socket);
+  deleteSessionHandler(socket);
+  //showResultHandler(socket);
+  //submitAnswerHandler(socket);
+  //sendQuestion(socket);
+  //answerOptions(socket);
+
+  socket.on("disconnect", () => {
+    console.log("Client disconnected");
+  });
+});

@@ -5,13 +5,14 @@ const mongoose = require("mongoose");
 module.exports = (socket) => {
   socket.on("startGame", async (data, callback) => {
     const { quiz_id } = data;
+    const { user_id } = socket.decoded;
 
     try {
       if (!mongoose.Types.ObjectId.isValid(user_id)) {
         callback({
           success: false,
           message: "Invalid user_id",
-          quiz_id: quiz_id,
+          user_id: user_id,
         });
         return;
       }
@@ -19,7 +20,7 @@ module.exports = (socket) => {
         callback({
           success: false,
           message: "Invalid quiz_id",
-          user_id: user_id,
+          quiz_id: quiz_id,
         });
         return;
       }

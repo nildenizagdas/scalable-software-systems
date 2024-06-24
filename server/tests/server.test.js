@@ -6,9 +6,9 @@ describe("API Endpoints", function () {
 
   before(async function () {
     // Dynamically import chai, chai-http, and your app
-    chai = (await import('chai')).default;
-    chaiHttp = (await import('chai-http')).default;
-    app = (await import('../index.js')).app;
+    chai = (await import("chai")).default;
+    chaiHttp = (await import("chai-http")).default;
+    app = (await import("../index.js")).app;
 
     expect = chai.expect;
 

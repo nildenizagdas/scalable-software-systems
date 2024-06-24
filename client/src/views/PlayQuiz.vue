@@ -39,17 +39,13 @@ export default {
       type: String,
       required: true,
     },
-    user_id: {
-      type: String,
-      required: true,
-    }
   },
   data() {
     return {
       quiz: null,
       responseMessage: '',
       errorMessage: '',
-      userToDisplay: this.user_id || user.name,
+      userToDisplay: user.name,
     };
   },
   computed: {
@@ -94,7 +90,6 @@ export default {
     },
     startGame() {
       socket.emit('startGame', {
-        user_id: "665b017d81930fe8a23d3666",
         quiz_id: this.quiz_id,
       }, (response) => {
         if (response.success) {
