@@ -54,6 +54,7 @@ module.exports = (socket) => {
           result = new Result({
             Player: token,
             score: 0,
+            sessionId: sessionId,
             time: question.answer_time,
           });
           await result.save();
