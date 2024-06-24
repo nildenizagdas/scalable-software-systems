@@ -13,7 +13,7 @@ module.exports = (io) => {
 
     //reconnectPlayerHandler(socket);
     //disconnectHandler(socket);
-    //joinSessionHandler(socket);
+    joinSessionHandler(socket);
     startGameHandler(socket);
     //showResultHandler(socket);
     //submitAnswerHandler(socket);

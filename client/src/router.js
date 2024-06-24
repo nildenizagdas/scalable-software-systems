@@ -1,63 +1,59 @@
 import { createWebHistory, createRouter } from "vue-router";
-
 import HomePage from "./views/HomePage.vue";
-
 import { userStorage as user } from "./globalStorage.js";
 
 const routes = [
-  // Default: Homepage
   { path: "/", name: "HomePage", component: HomePage },
 
-  // Create a quiz
   {
     path: "/create",
     name: "QuizCreation",
-    component: import("./views/QuizCreation.vue"),
+    component: () => import("./views/QuizCreation.vue"), // Corrected
   },
 
-  // Own quizzes
   {
     path: "/mine",
     name: "UserQuizzes",
     props: { user_name: user.name },
-    component: import("./views/UserQuizzes.vue"),
+    component: () => import("./views/UserQuizzes.vue"), // Corrected
   },
 
-  // Quizzes of specific user
-  // props = true -> route.params are set as component props
   {
     path: "/user/:user_name",
     props: true,
-    component: import("./views/UserQuizzes.vue"),
+    component: () => import("./views/UserQuizzes.vue"), // Corrected
   },
 
-  // Single quiz of specific user
   {
     path: "/user/:user_name/:quiz_id",
     name: "SingleQuiz",
     props: true,
-    component: import("./views/SingleQuiz.vue"),
+    component: () => import("./views/SingleQuiz.vue"), // Corrected
   },
 
-  // Edit quiz in QuizCreation
   {
     path: "/user/:user_name/:quiz_id/edit",
     props: true,
-    component: import("./views/QuizCreation.vue"),
+    component: () => import("./views/QuizCreation.vue"), // Corrected
+  },
+  {
+    path: "/session/:sessionId",
+    name: "QuizSession",
+    props: true,
+    component: () => import("./views/QuizSession.vue"),
   },
 
-  // Join Quiz
-  // { path: '/play/:session_id', props: true, component: import('./views/PlayQuiz.vue') },
-
-  // Play Quiz //TODO: add user_ID
   {
     path: "/play/:quiz_id",
     props: true,
-    component: () => import("./views/PlayQuiz.vue"),
+    component: () => import("./views/PlayQuiz.vue"), // Already correct
   },
 
-  //  Start Game
-  //{ path: '/startGame', props: { user, quiz }, component: () => import('./views/StartGame.vue') },
+  {
+    path: "/join",
+    name: "JoinQuiz",
+    component: () => import("./views/JoinQuiz.vue"), // Assuming dynamic import is desired
+  },
 
   // Catch all 404
   {
@@ -68,10 +64,8 @@ const routes = [
 ];
 
 const router = createRouter({
-  // createWebHistory makes it seem as if the app is using real URLs
   history: createWebHistory(),
   routes,
-  // when using back and forward buttons in browser scroll back to last position
   scrollBehavior(to, from, savedPosition) {
     return savedPosition || { top: 0 };
 
