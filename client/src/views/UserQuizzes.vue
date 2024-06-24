@@ -50,7 +50,11 @@ export default {
     try {
       const response = await API.get(this.userToDisplay + "/quizzes");
       console.log(response)
-      this.quizzes = response.data;
+      if (response && response.data) {
+        this.quizzes = response.data;
+      } else {
+        console.error("Invalid response format", response);
+      }
       
     } catch (error) {
       console.log(error.response)

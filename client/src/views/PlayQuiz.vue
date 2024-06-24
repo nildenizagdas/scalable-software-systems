@@ -1,13 +1,15 @@
 <template>
-  <div>
+  <div class="quiz-container">
     <h1 class="quiz-title" v-if="quiz">Playing {{ quiz.title }}!</h1>
 
-    <button @click="connect">Connect</button>
-    <button @click="disconnect">Disconnect</button>
+    <div class="button-container">
+      <button class="btn connect-btn" @click="connect">Connect</button>
+      <button class="btn disconnect-btn" @click="disconnect">Disconnect</button>
+    </div>
 
-    <form @submit.prevent="onSubmit">
-      <input :value="value" @input="$emit('update:value', $event.target.value)" />
-      <button type="submit" :disabled="isLoading">Submit</button>
+    <form @submit.prevent="onSubmit" class="submit-form">
+      <input :value="value" @input="$emit('update:value', $event.target.value)" class="input-field" />
+      <button type="submit" :disabled="isLoading" class="submit-btn">Submit</button>
     </form>
 
     <button class="btn start-btn" @click="startGame">Start Game</button>
@@ -120,35 +122,99 @@ export default {
 </script>
 
 <style scoped>
-h3 {
-  text-align: left;
+.quiz-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
-.answer-list h2,
+
 .quiz-title {
   text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
 }
 
-.answer-list ul {
-  list-style-type: none;
-  padding: 0;
+.button-container {
+  text-align: center;
+  margin-bottom: 20px;
 }
 
-.answer-list li {
+.btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  background-color: #3498db;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #2980b9;
+}
+
+.submit-form {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.input-field {
+  flex: 1;
   padding: 10px;
-  border-bottom: 1px solid #ddd;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }
 
-.answer-list li:last-child {
-  border-bottom: none;
+.submit-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  background-color: #27ae60;
+  color: white;
+  transition: background-color 0.3s ease;
 }
 
-.answer-correct {
-  color: green;
+.submit-btn:disabled {
+  background-color: #95a5a6;
+  cursor: not-allowed;
 }
+
+.start-btn {
+  display: block;
+  margin: 0 auto;
+  padding: 12px 24px;
+  font-size: 18px;
+  background-color: #e67e22;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.start-btn:hover {
+  background-color: #d35400;
+}
+
 .response-message {
-  color: green;
+  margin-top: 20px;
+  text-align: center;
+  font-size: 18px;
+  color: #27ae60;
 }
+
 .error-message {
-  color: red;
+  margin-top: 20px;
+  text-align: center;
+  font-size: 18px;
+  color: #c0392b;
 }
 </style>
