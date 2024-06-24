@@ -1,84 +1,71 @@
+what does beforeunmount do and
+what is in here the this object, where is it defined
 <template>
   <h1 class="quiz-title">Join a quiz</h1>
-  <p></p>
-  
-  <div v-if="!pinEntered">
-    Enter Game PIN to join a quiz:
-    <input v-model="accessPin" type="text" placeholder="Game PIN" class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
-    <p></p>
-    <button class="btn play-btn" @click="joinQuiz()">Join!</button>
+  <div v-if="!user.name">
+    <p>You need to be logged in to join a quiz!</p>
   </div>
   <div v-else>
-    Choose a Player Name:
-    <input v-model="playerName" type="text" placeholder="Player Name" class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
+    <div v-if="!pinEntered">
+      Enter Game PIN to join a quiz:
+      <input v-model="accessPin" type="text" placeholder="Game PIN" class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
+      <button class="btn play-btn" @click="joinQuiz()">Join!</button>
+    </div>
+    <div v-else>
+      Choose a Player Name:
+      <input v-model="playerName" type="text" placeholder="Player Name" class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
+      <button class="btn play-btn" @click="emitJoinSession()">Join Session!</button>
+    </div>
   </div>
-
 </template>
 
-
 <script>
-import API from "../api.js";
-import {userStorage as user} from '../globalStorage.js'
+// src/socket.js
+import { socket } from '../socket'; // Import the socket instance
+//import API from '../api.js'; // Assuming this is for other API calls not related to Socket.IO
+import { userStorage as user } from '../globalStorage.js'; // Import if user information is needed
+
 
 export default {
   name: 'JoinQuiz',
-  props: {
-    user_name: String,
-    quiz_id: String
-  },
-  data() { 
+  data() {
     return {
       accessPin: '',
-      playerName: user.name, // user.name is currently logged in user
-    }
-  },
-  setup() {
-    return { user }
+      playerName: '',  // Start with an empty playerName that the user must input
+      pinEntered: false, // To manage input stages
+      user
+    };
   },
   methods: {
-    async joinQuiz() {
-      try {
-        
-        const res = await API.post(user.name + '/' + this.quiz_id)
-        console.log("Response received:", res.data)
-
-        if (res.status == 200) {
-          console.log('Quiz deleted:\n', res.data)
-          this.$router.push({name: 'UserQuizzes', params: { user_name: user.name }})
-        }
-
-      } catch (error) {
-        console.error('Error deleting quiz:\n', error.response ? error.response.data : error.message)
-      }
+    joinQuiz() {
+      this.pinEntered = true; // Toggle to show the player name input
     },
+    emitJoinSession() {
+      if (!this.accessPin || !this.playerName) {
+        alert('Please enter both a PIN and a Player Name.');
+        return;
+      }
+      console.log("we test stuff")
+      socket.emit('joinSession', {
+        nickname: this.playerName,
+        pin: this.accessPin
+      });
+
+      socket.on('error', (error) => { 
+        console.error("Received error from server:", error);
+        alert(error.message); // Show error message from the server
+      });
+
+      socket.on('joinedSession', (data) => {
+        console.log(data.message); // Confirm joining
+        // Navigate to quiz session or show session details
+        this.$router.push({ name: 'QuizSession', params: { sessionId: data.sessionId } });
+      });
+    }
   }
 }
 </script>
 
-
 <style scoped>
-h3 {
-  text-align: left;
-}
-.answer-list h2, .quiz-title {
-  text-align: center;
-}
-
-.answer-list ul {
-  list-style-type: none;
-  padding: 0;
-}
-
-.answer-list li {
-  padding: 10px;
-  border-bottom: 1px solid #ddd;
-}
-
-.answer-list li:last-child {
-  border-bottom: none;
-}
-
-.answer-correct {
-  color: green;
-}
+/* Your existing styles */
 </style>

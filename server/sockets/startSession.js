@@ -32,6 +32,7 @@ module.exports = (socket) => {
 
       user.isConnected = true;
       user.hostSocket = socket.id;
+
       await user.save();
 
       const session = new Session({
@@ -41,6 +42,7 @@ module.exports = (socket) => {
         playerSocket: [],
       });
       await session.save();
+      socket.join(`${session._id}-host`);
 
       callback({
         success: true,

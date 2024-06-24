@@ -20,7 +20,7 @@ describe("Reconnect Functionality", function () {
     });
 
     return new Promise((resolve, reject) => {
-      clientSocket.emit("reconnectPlayers", { token: "someToken" });
+      clientSocket.emit("reconnectPla", { token: "someToken" });
       clientSocket.on("connect", () => {
         resolve();
       });
