@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 
 module.exports = (socket) => {
   socket.on("startGame", async (data, callback) => {
-    const { user_id, quiz_id } = data;
+    const { quiz_id } = data;
 
     try {
       if (!mongoose.Types.ObjectId.isValid(user_id)) {

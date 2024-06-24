@@ -1,0 +1,176 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_OUTPUT_EXCMD	mixed	/number, pattern, mixed, or combineV2/
+!_TAG_OUTPUT_FILESEP	slash	/slash or backslash/
+!_TAG_OUTPUT_MODE	u-ctags	/u-ctags or e-ctags/
+!_TAG_PATTERN_LENGTH_LIMIT	96	/0 for no limit/
+!_TAG_PROC_CWD	/home/vanhoa/Repos/PP3S/server/	//
+!_TAG_PROGRAM_AUTHOR	Universal Ctags Team	//
+!_TAG_PROGRAM_NAME	Universal Ctags	/Derived from Exuberant Ctags/
+!_TAG_PROGRAM_URL	https://ctags.io/	/official site/
+!_TAG_PROGRAM_VERSION	5.9.0	//
+ACCESS_TOKEN_SECRET	middleware/authenticate.js	/^const ACCESS_TOKEN_SECRET =$/;"	C
+AnonymousFunction400e53690100	tests/socket.test.js	/^describe("Reconnect Functionality", function () {$/;"	f
+AnonymousFunction400e53690200	tests/socket.test.js	/^  before(async function () {$/;"	f	function:AnonymousFunction400e53690100
+AnonymousFunction400e53690300	tests/socket.test.js	/^  after(function () {$/;"	f	function:AnonymousFunction400e53690100
+AnonymousFunction400e53690400	tests/socket.test.js	/^  it("should handle reconnection properly", function (done) {$/;"	f	function:AnonymousFunction400e53690100
+AnonymousFunction5e3edac70100	models/Session.js	/^SessionSchema.pre("save", function (next) {$/;"	f
+AnonymousFunction78c41dc20100	models/User.js	/^userSchema.pre("save", async function (next) {$/;"	f
+AnonymousFunctiona87537410100	tests/reconnect.test.js	/^describe("Reconnect Functionality", function () {$/;"	f
+AnonymousFunctiona87537410200	tests/reconnect.test.js	/^  before(async function () {$/;"	f	function:AnonymousFunctiona87537410100
+AnonymousFunctiona87537410300	tests/reconnect.test.js	/^  after(function () {$/;"	f	function:AnonymousFunctiona87537410100
+AnonymousFunctiond69d54d70100	tests/server.test.js	/^describe("API Endpoints", function () {$/;"	f
+AnonymousFunctiond69d54d70200	tests/server.test.js	/^  before(async function () {$/;"	f	function:AnonymousFunctiond69d54d70100
+AnonymousFunctiond69d54d70300	tests/server.test.js	/^  it("GET \/api\/someEndpoint", function (done) {$/;"	f	function:AnonymousFunctiond69d54d70100
+EmailRegx	models/User.js	/^const EmailRegx =$/;"	C
+Leaderboard	models/leaderboard.js	/^const Leaderboard = mongoose.model("Leaderboard", leaderboardSchema);$/;"	C
+PORT	server.js	/^let PORT = 3000;$/;"	v
+PasswordRegx	controllers/Utils.js	/^const PasswordRegx =$/;"	C
+Player	controllers/Utils.js	/^const Player = require("..\/models\/Player");$/;"	C
+Player	models/Player.js	/^const Player = mongoose.model("Player", PlayerSchema);$/;"	C
+Player	sockets/closeGame.js	/^const Player = require("..\/models\/Player");$/;"	C
+Player	sockets/disconnect.js	/^const Player = require("..\/models\/Player");$/;"	C
+Player	sockets/joinSession.js	/^const Player = require("..\/models\/Player");$/;"	C
+Player	sockets/reconnect.js	/^const Player = require("..\/models\/Player");$/;"	C
+Player	sockets/showResult.js	/^const Player = require("..\/models\/Player");$/;"	C
+Player	sockets/submitAnswer.js	/^const Player = require("..\/models\/Player");$/;"	C
+PlayerSchema	models/Player.js	/^const PlayerSchema = new mongoose.Schema({$/;"	C
+Question	controllers/Utils.js	/^const Question = require("..\/models\/Question");$/;"	C
+Question	controllers/quizController.js	/^const Question = require("..\/models\/Question");$/;"	C
+Question	models/Question.js	/^const Question = mongoose.model("Question", questionSchema);$/;"	C
+Quiz	controllers/quizController.js	/^const Quiz = require("..\/models\/Quiz");$/;"	C
+Quiz	models/Quiz.js	/^const Quiz = mongoose.model("Quiz", quizSchema);$/;"	C
+Quiz	sockets/answerOptions.js	/^const Quiz = require("..\/models\/Quiz");$/;"	C
+Quiz	sockets/sendQuestion.js	/^const Quiz = require("..\/models\/Quiz");$/;"	C
+REFRESH_TOKEN_SECRET	controllers/authController.js	/^const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET || '4d15a204af45310f44e21e7717a342/;"	C
+REFRESH_TOKEN_SECRET	middleware/authenticate.js	/^const REFRESH_TOKEN_SECRET =$/;"	C
+Result	controllers/Utils.js	/^const Result = require("..\/models\/Quiz_Result");$/;"	C
+Result	controllers/quizController.js	/^const Result = require("..\/models\/Quiz_Result");$/;"	C
+Result	controllers/resultController.js	/^const Result = require("..\/models\/Quiz_Result");$/;"	C
+Result	models/Quiz_Result.js	/^const Result = mongoose.model("Result", ResultSchema);$/;"	C
+Result	sockets/showResult.js	/^const Result = require("..\/models\/Quiz_Result");$/;"	C
+Result	sockets/submitAnswer.js	/^const Result = require("..\/models\/Quiz_Result");$/;"	C
+ResultSchema	models/Quiz_Result.js	/^const ResultSchema = new Schema({$/;"	C
+SALT_FACTOR	controllers/userController.js	/^const SALT_FACTOR = 10;$/;"	C
+SALT_WORK_FACTOR	models/User.js	/^var SALT_WORK_FACTOR = 10;$/;"	v
+Session	models/Session.js	/^const Session = mongoose.model("Session", SessionSchema);$/;"	C
+Session	sockets/answerOptions.js	/^const Session = require("..\/models\/Session");$/;"	C
+Session	sockets/closeGame.js	/^const Session = require("..\/models\/Session");$/;"	C
+Session	sockets/joinSession.js	/^const Session = require("..\/models\/Session");$/;"	C
+Session	sockets/sendQuestion.js	/^const Session = require("..\/models\/Session");$/;"	C
+Session	sockets/showResult.js	/^const Session = require("..\/models\/Session");$/;"	C
+Session	sockets/startSession.js	/^const Session = require("..\/models\/Session");$/;"	C
+Session	sockets/submitAnswer.js	/^const Session = require("..\/models\/Session");$/;"	C
+SessionSchema	models/Session.js	/^const SessionSchema = new mongoose.Schema({$/;"	C
+User	controllers/quizController.js	/^const User = require("..\/models\/User");$/;"	C
+User	controllers/userController.js	/^const User = require("..\/models\/User.js");$/;"	C
+User	models/User.js	/^const User = mongoose.model("User", userSchema);$/;"	C
+User	sockets/closeGame.js	/^const User = require("..\/models\/User");$/;"	C
+User	sockets/disconnect.js	/^const User = require("..\/models\/User");$/;"	C
+User	sockets/reconnect.js	/^const User = require("..\/models\/User");$/;"	C
+User	sockets/startSession.js	/^const User = require("..\/models\/User");$/;"	C
+accessToken	controllers/userController.js	/^      const accessToken = genAccessToken(username, user_id);$/;"	C
+addQuestion	controllers/quizController.js	/^const addQuestion = async (quiz, body) => {$/;"	C
+answerOptions	index.js	/^const answerOptions = require(".\/sockets\/answerOptions");$/;"	C
+app	server.js	/^const app = express();$/;"	C
+authRouter	server.js	/^const authRouter = require(".\/routes\/authRouter.js");$/;"	C
+authenticateToken	middleware/authenticate.js	/^  authenticateToken,$/;"	M	class:module.exports
+authenticateToken	middleware/authenticate.js	/^const authenticateToken = (req, res, next) => {$/;"	C
+bcrypt	controllers/userController.js	/^const bcrypt = require("bcryptjs");$/;"	C
+bcrypt	models/User.js	/^const bcrypt = require("bcryptjs");$/;"	C
+bodyParser	server.js	/^const bodyParser = require("body-parser");$/;"	C
+calculateScore	controllers/Utils.js	/^const calculateScore = async (question_id, answers_number, time) => {$/;"	C
+comparePassword	models/User.js	/^userSchema.methods.comparePassword = function (candidatePassword) {$/;"	f	function:userSchema.methods
+cors	server.js	/^const cors = require("cors");$/;"	C
+createQuiz	controllers/quizController.js	/^  createQuiz,$/;"	M	class:module.exports
+createQuiz	controllers/quizController.js	/^const createQuiz = async (req, res) => {$/;"	C
+creator_name	controllers/quizController.js	/^    const creator_name = foundUser.username;$/;"	C
+crypto	models/Session.js	/^const crypto = require("crypto");$/;"	C
+deleteQuiz	controllers/quizController.js	/^    const deleteQuiz = await Quiz.findByIdAndDelete(quiz_id);$/;"	C
+deleteQuiz	controllers/quizController.js	/^const deleteQuiz = async (req, res) => {$/;"	C
+deleteUser	controllers/userController.js	/^const deleteUser = async (req, res) => {$/;"	C
+disconnectHandler	index.js	/^const disconnectHandler = require(".\/sockets\/disconnect");$/;"	C
+errors	controllers/userController.js	/^      const errors = passwordErrors(password);$/;"	C
+existingEmail	controllers/userController.js	/^    const existingEmail = await User.findOne({ email });$/;"	C
+existingUsername	controllers/userController.js	/^    const existingUsername = await User.findOne({ username });$/;"	C
+express	server.js	/^const express = require("express");$/;"	C
+foundUser	controllers/quizController.js	/^    const foundUser = await User.findById(user_id);$/;"	C
+foundUser	controllers/userController.js	/^    const foundUser = await User.findOne({ username: username });$/;"	C
+genAccessToken	middleware/authenticate.js	/^const genAccessToken = (username, user_id) => {$/;"	C
+genRefreshToken	middleware/authenticate.js	/^const genRefreshToken = (username, user_id) => {$/;"	C
+generatePIN	models/Session.js	/^function generatePIN() {$/;"	f
+getAllQuizzes	controllers/quizController.js	/^const getAllQuizzes = async (_req, res) => {$/;"	C
+getQuiz	controllers/quizController.js	/^const getQuiz = async (req, res) => {$/;"	C
+getQuizResult	controllers/resultController.js	/^  getQuizResult,$/;"	M	class:module.exports
+getQuizResult	controllers/resultController.js	/^const getQuizResult = async (req, res) => {$/;"	C
+handleRefreshTokens	controllers/authController.js	/^const handleRefreshTokens = async (req, res) => {$/;"	C
+handleRefreshTokens	controllers/authController.js	/^module.exports = { handleRefreshTokens };$/;"	M	class:module.exports
+hashedPassword	controllers/userController.js	/^    const hashedPassword = await bcrypt.hash(password, SALT_FACTOR);$/;"	C
+http	server.js	/^const http = require("http");$/;"	C
+io	server.js	/^const io = new Server(server, {$/;"	C
+isCorrect	controllers/Utils.js	/^    const isCorrect = question.correct_answers.includes(answers_number);$/;"	C
+isDeleted	controllers/userController.js	/^    const isDeleted = await User.findByIdAndDelete(user_id);$/;"	C
+isMatch	controllers/userController.js	/^    const isMatch = await foundUser.comparePassword(password);$/;"	C
+isValidPassword	controllers/Utils.js	/^function isValidPassword(password) {$/;"	f
+isValidPassword	controllers/Utils.js	/^module.exports = { isValidPassword, passwordErrors, calculateScore};$/;"	M	class:module.exports
+joinSessionHandler	index.js	/^const joinSessionHandler = require(".\/sockets\/joinSession");$/;"	C
+jwt	controllers/authController.js	/^const jwt = require('jsonwebtoken');$/;"	C
+jwt	middleware/authenticate.js	/^const jwt = require("jsonwebtoken");$/;"	C
+leaderboardSchema	models/leaderboard.js	/^const leaderboardSchema = new Schema({$/;"	C
+loginUser	controllers/userController.js	/^const loginUser = async (req, res) => {$/;"	C
+logoutUser	controllers/userController.js	/^const logoutUser = async (req, res) => {$/;"	C
+mongoUrl	server.js	/^let mongoUrl =$/;"	v
+mongoose	controllers/quizController.js	/^const mongoose = require("mongoose");$/;"	C
+mongoose	models/Player.js	/^const mongoose = require("mongoose");$/;"	C
+mongoose	models/Question.js	/^const mongoose = require("mongoose");$/;"	C
+mongoose	models/Quiz.js	/^const mongoose = require("mongoose");$/;"	C
+mongoose	models/Quiz_Result.js	/^const mongoose = require("mongoose");$/;"	C
+mongoose	models/Session.js	/^const mongoose = require("mongoose");$/;"	C
+mongoose	models/User.js	/^const mongoose = require("mongoose");$/;"	C
+mongoose	models/leaderboard.js	/^const mongoose = require("mongoose");$/;"	C
+mongoose	server.js	/^const mongoose = require("mongoose");$/;"	C
+mongoose	sockets/startSession.js	/^const mongoose = require("mongoose");$/;"	C
+newQuiz	controllers/quizController.js	/^    const newQuiz = await quiz.save();$/;"	C
+newUser	controllers/userController.js	/^    const newUser = new User({$/;"	C
+passwordErrors	controllers/Utils.js	/^function passwordErrors(password) {$/;"	f
+payload	middleware/authenticate.js	/^  const payload = { username, user_id };$/;"	C
+points	controllers/Utils.js	/^    let points = ((question.answer_time - time) \/ question.answer_time) * 1000;$/;"	v
+question	controllers/Utils.js	/^    const question = await Question.findById(question_id);$/;"	C
+question	controllers/quizController.js	/^  const question = new Question({$/;"	C
+questionSchema	models/Question.js	/^const questionSchema = new Schema({$/;"	C
+quiz	controllers/quizController.js	/^      quiz = new Quiz({$/;"	v
+quiz	controllers/quizController.js	/^    const quiz = await Quiz.findById(quiz_id).populate("questions");$/;"	C
+quiz	controllers/quizController.js	/^    const quiz = await Quiz.findById(quiz_id);$/;"	C
+quiz	controllers/quizController.js	/^    let quiz;$/;"	v
+quizRouter	server.js	/^const quizRouter = require(".\/routes\/quizRouter.js");$/;"	C
+quizSchema	models/Quiz.js	/^const quizSchema = new Schema({$/;"	C
+quizes	controllers/quizController.js	/^    const quizes = await Quiz.find();$/;"	C
+quizzes	controllers/quizController.js	/^    const quizzes = await Quiz.find({ creator: user });$/;"	C
+quizzesFromUser	controllers/quizController.js	/^const quizzesFromUser = async (req, res) => {$/;"	C
+reconnectPlayerHandler	index.js	/^const reconnectPlayerHandler = require(".\/sockets\/reconnect");$/;"	C
+refreshToken	controllers/authController.js	/^    const refreshToken = req.body.refreshToken; \/\/ Extract refreshToken from request body$/;"	C
+refreshToken	controllers/userController.js	/^      const refreshToken = genRefreshToken(username, user_id);$/;"	C
+refreshToken	middleware/authenticate.js	/^  const refreshToken = jwt.sign(payload, REFRESH_TOKEN_SECRET, {$/;"	C
+refreshTokens	middleware/authenticate.js	/^let refreshTokens = [];$/;"	v
+registerUser	controllers/userController.js	/^  registerUser,$/;"	M	class:module.exports
+registerUser	controllers/userController.js	/^const registerUser = async (req, res) => {$/;"	C
+removeRefreshToken	middleware/authenticate.js	/^const removeRefreshToken = (token) => {$/;"	C
+result	controllers/resultController.js	/^    const result = await Result.find({$/;"	C
+resultRouter	server.js	/^const resultRouter = require(".\/routes\/resultRouter.js");$/;"	C
+router	routes/authRouter.js	/^const router = Router()$/;"	C
+router	routes/quizRouter.js	/^const router = Router();$/;"	C
+router	routes/resultRouter.js	/^const router = Router();$/;"	C
+router	routes/userRouter.js	/^const router = Router()$/;"	C
+savedUser	controllers/userController.js	/^    const savedUser = await newUser.save();$/;"	C
+sendQuestion	index.js	/^const sendQuestion = require(".\/sockets\/sendQuestion");$/;"	C
+server	server.js	/^const server = http.createServer(app);$/;"	C
+showResultHandler	index.js	/^const showResultHandler = require(".\/sockets\/showResult");$/;"	C
+socketEvents	server.js	/^const socketEvents = require(".\/index");$/;"	C
+startGameHandler	index.js	/^const startGameHandler = require(".\/sockets\/startSession");$/;"	C
+submitAnswerHandler	index.js	/^const submitAnswerHandler = require(".\/sockets\/submitAnswer");$/;"	C
+token	middleware/authenticate.js	/^  const token = req.headers["authorization"]?.split(" ")[1];$/;"	C
+user	controllers/quizController.js	/^    const user = await User.findById(user_id);$/;"	C
+userRouter	server.js	/^const userRouter = require(".\/routes\/userRouter.js");$/;"	C
+userSchema	models/User.js	/^const userSchema = new mongoose.Schema({$/;"	C
+user_id	controllers/userController.js	/^      const user_id = foundUser._id;$/;"	C
+username	middleware/authenticate.js	/^  const payload = { username, user_id };$/;"	M	class:payload

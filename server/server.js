@@ -11,8 +11,8 @@ const userRouter = require("./routes/userRouter.js");
 const quizRouter = require("./routes/quizRouter.js");
 const authRouter = require("./routes/authRouter.js");
 const resultRouter = require("./routes/resultRouter.js");
-
 const app = express();
+
 app.use(cors()); // to allow cross origin requests
 app.use(bodyParser.json()); // to convert the request into JSON
 
@@ -32,15 +32,19 @@ app.use("/api/", resultRouter);
 
 const server = http.createServer(app);
 
-const io = new Server(server, {
-  cors: {
-    origin: "*",
-  },
-});
-
-socketEvents(io);
-
 let PORT = 3000;
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Server and Socket.IO running at http://localhost:${PORT}`);
 });
+
+const io = new Server(server, {
+  cors: {
+    origin: [
+      "http://localhost:8080",
+      "http://192.168.178.113:8080",
+      "https://admin.socket.io",
+    ],
+  },
+});
+
+socketEvents(io);

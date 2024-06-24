@@ -30,7 +30,7 @@ module.exports = (socket) => {
       session.Players.push(player);
       await session.save();
 
-      socket.join(`${sessionId}-player`);
+      socket.join(`${session._id}-player`);
       socket.to(session.hostSocket).emit("newPlayer", { nickname });
 
       socket.emit("joinedSession", {

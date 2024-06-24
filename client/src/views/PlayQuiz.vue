@@ -93,7 +93,7 @@ export default {
     startGame() {
       socket.emit('startGame', {
         user_id: "665b017d81930fe8a23d3666",
-        quiz_id: "66774ae0b853942511161318",
+        quiz_id: this.quiz_id,
       }, (response) => {
         if (response.success) {
           this.responseMessage = response.message;
