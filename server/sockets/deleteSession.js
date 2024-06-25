@@ -1,6 +1,6 @@
 const Session = require("../models/Session");
 const User = require("../models/User");
-module.exports = (socket) => {
+module.exports = (socket,io) => {
   socket.on("deleteSession", async (data) => {
     const { sessionId, userID } = data;
     try {
@@ -25,11 +25,13 @@ module.exports = (socket) => {
         socket.emit("error", { message: "mission failed" });
         return;
       }
-      socket.emit("joinedSession", {
-        message: `the session was successfully deleted`,
+      socket.emit("sessionDeleted", {
+        message: "The session was successfully deleted.",
       });
-      io.to(`${sessionId} - player`).emit("newQuestion", {
-        message: "the host deleted the session abord",
+
+      // Broadcast to all players in the session
+      io.to(`${sessionId}-player`).emit("sessionEnded", {
+        message: "The session has been deleted by the host.",
       });
     } catch (findError) {
       console.error("fatal error", findError);

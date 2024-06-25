@@ -1,6 +1,8 @@
 const Session = require("../models/Session");
 const Player = require("../models/Player");
 const Result = require("../models/Quiz_Result");
+const Quiz = require("../models/Quiz");
+const { calculateScore } = require("../controllers/Utils");
 module.exports = (socket) => {
   socket.on("submit_answer", async (data) => {
     const { sessionId, answer, token } = data;

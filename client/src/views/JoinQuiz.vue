@@ -1,5 +1,4 @@
-what does beforeunmount do and
-what is in here the this object, where is it defined
+
 <template>
   <h1 class="quiz-title">Join a quiz</h1>
   <div v-if="!user.name">
