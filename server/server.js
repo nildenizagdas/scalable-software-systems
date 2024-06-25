@@ -52,6 +52,7 @@ server.listen(PORT, "0.0.0.0", () => {
 });
 
 const io = new Server(server, {
+  connectionStateRecovery: {},
   cors: {
     origin: [
       "http://localhost:8080",
@@ -61,22 +62,29 @@ const io = new Server(server, {
   },
 });
 
-io.use((socket, next) => {
-  authenticateSocket(socket, next);
-  //next(); 
+const userNamespace = io.of("/users");
+const playerNamespace = io.of("/players");
+
+playerNamespace.on("connection", (socket) => {
+  joinSessionHandler(socket);
+
+  socket.on("disconnect", () => {
+    console.log("Client disconnected");
+  });
+  socket.on("error", (err) => {
+    if (err && err.message === "unauthorized event") {
+      socket.disconnect();
+    }
+  });
 });
 
+userNamespace.use((socket, next) => {
+  authenticateSocket(socket, next);
+});
 
-io.on("connection", (socket) => {
-  if (!socket.decoded) {
-    return callback({
-      success: false,
-      message: "Authentication failed: Please reauthenticate",
-    });
-  }
+userNamespace.on("connection", (socket) => {
   //reconnectPlayerHandler(socket);
   //disconnectHandler(socket);
-  joinSessionHandler(socket);
   startGameHandler(socket);
   deleteSessionHandler(socket);
   //showResultHandler(socket);

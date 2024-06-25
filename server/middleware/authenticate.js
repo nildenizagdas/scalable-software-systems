@@ -53,9 +53,9 @@ const authenticateToken = (req, res, next) => {
 };
 
 const authenticateSocket = (socket, next) => {
-  if (socket.handshake.query && socket.handshake.query.token) {
+  if (socket.handshake.auth && socket.handshake.auth.token) {
     jwt.verify(
-      socket.handshake.query.token,
+      socket.handshake.auth.token,
       ACCESS_TOKEN_SECRET,
       (err, decoded) => {
         if (err) {

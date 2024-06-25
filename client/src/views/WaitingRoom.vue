@@ -1,6 +1,6 @@
 <template>
+  <h1>Quiz Time!</h1>
   <div class="quiz-session">
-    <h1>Quiz Time!</h1>
     <!-- Show waiting message if no questions have been received yet -->
     <p v-if="!currentQuestion && !message">Waiting for the host to start the game...</p>
     <!-- Display the current question if available -->
@@ -11,15 +11,16 @@
 </template>
 
 <script>
-import { socket } from '../socket'; // Ensure this is correctly set up to listen to your socket events
+
+import { playerSocket } from '../socket'; 
 
 export default {
-  name: 'QuizSession',
-  props: ['sessionId'], // Passed from the router if navigated from another component
+  name: 'WaitingRoom',
+  props: ['sessionId'], 
   data() {
     return {
       currentQuestion: null,
-      message: '', // Initially, there's no message until the host starts the game
+      message: '', 
     };
   },
   created() {
@@ -27,26 +28,26 @@ export default {
   },
   methods: {
     listenToQuestions() {
-      socket.on('newQuestion', (data) => {
+      playerSocket.on('newQuestion', (data) => {
         console.log(data.message);
-        this.currentQuestion = data; // Update the current question with data from the server
-        this.message = ''; // Clear the waiting message
+        this.currentQuestion = data; 
+        this.message = ''; 
       });
 
-      socket.on('reading_Time', (data) => {
-        this.message = data.message; // Display reading time information
+      playerSocket.on('reading_Time', (data) => {
+        this.message = data.message; 
       });
 
-      socket.on('error', (error) => {
+      playerSocket.on('error', (error) => {
         console.error("Error received:", error);
-        alert(error.message); // Show error message from the server
+        alert(error.message); 
       });
     }
   },
   beforeUnmount() {
-    socket.off('newQuestion'); // Clean up listeners to prevent memory leaks
-    socket.off('reading_Time');
-    socket.off('error');
+    playerSocket.off('newQuestion'); 
+    playerSocket.off('reading_Time');
+    playerSocket.off('error');
   }
 }
 </script>

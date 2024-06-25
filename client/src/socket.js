@@ -3,20 +3,20 @@ import { getCookie } from "../src/helpers";
 
 const token = getCookie("token");
 
-let socket;
+const playerSocket = io("http://localhost:3000/players");
 
-if (token) {
-  socket = io("http://localhost:3000", {
-    query: {
-      token: token,
-    },
-  });
-} else {
-  socket = io("http://localhost:3000");
-}
+const userSocket = token ? io("http://localhost:3000/users", {
+  auth: {
+    token: token
+  }
+}) : io("http://localhost:3000/users");
 
-socket.on("error", (error) => {
-  console.error("Error from server:", error);
+playerSocket.on("connect_error", (error) => {
+  console.error("Connection failed for player socket!", error);
 });
 
-export { socket };
+userSocket.on("connect_error", (error) => {
+  console.error("Connection failed for user socket!", error);
+});
+
+export { playerSocket, userSocket };

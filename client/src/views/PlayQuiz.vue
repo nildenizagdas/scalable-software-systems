@@ -10,7 +10,7 @@
 </template>
 
 <script>
-import { socket } from '../socket';
+import { userSocket } from '../socket';
 import API from '../api.js';
 import { userStorage as user, quizstore } from '../globalStorage.js';
 
@@ -65,22 +65,14 @@ export default {
     onSubmit() {
       this.$emit('update:isLoading', true);
 
-      // Example: Emitting a socket event
-      // socket.timeout(5000).emit('create-something', this.value, () => {
-      //   this.$emit('update:isLoading', false);
-      // });
     },
     connect() {
-      // Example: Connecting to socket
-      // socket.connect();
     },
     disconnect() {
-      // Example: Disconnecting from socket
-      // socket.disconnect();
     },
 
     startGame() {
-      socket.emit('startGame', {
+      userSocket.emit('startGame', {
         quiz_id: this.quiz_id,
       }, (response) => {
         if (response.success) {
@@ -97,16 +89,12 @@ export default {
         }
       });
 
-      socket.on('gameStarted', (data) => {
+      userSocket.on('gameStarted', (data) => {
         console.log('Game started:', data);
         this.responseMessage = data.message;
       });
 
-      // socket.on("authentication_error", (data) => {
-      //   console.error('Authentication error:', data.message);
-      // });
-
-      socket.on('error', (error) => {
+      userSocket.on('error', (error) => {
         console.error('Error from server:', error);
         this.errorMessage = error.message;
       });

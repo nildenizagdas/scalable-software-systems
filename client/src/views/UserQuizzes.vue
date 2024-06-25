@@ -58,11 +58,14 @@ export default {
       
     } catch (error) {
       console.log(error.response)
-      if (error.response.data.message == "User not found") {
-        console.log("User not found. Redirecting...")
-        this.$router.push({name: '404NotFound'})
+      if (error.response) {
+        if (error.response.data.message == "User not found") {
+          console.log("User not found. Redirecting...")
+          this.$router.push({name: '404NotFound'})
+        }
+      } else {
+        console.error(error);
       }
-      console.error(error);
     }
   }
 }

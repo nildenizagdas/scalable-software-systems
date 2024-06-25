@@ -38,9 +38,9 @@ const routes = [
   },
   {
     path: "/session/:sessionId",
-    name: "QuizSession",
+    name: "WaitingRoom",
     props: true,
-    component: () => import("./views/QuizSession.vue"),
+    component: () => import("./views/WaitingRoom.vue"),
   },
 
   {

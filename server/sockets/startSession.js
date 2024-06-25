@@ -4,7 +4,6 @@ const mongoose = require("mongoose");
 
 module.exports = (socket) => {
   socket.on("startGame", async (data, callback) => {
-
     const { quiz_id } = data;
     const { user_id } = socket.decoded;
 

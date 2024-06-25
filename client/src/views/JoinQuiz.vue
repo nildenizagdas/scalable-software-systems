@@ -14,7 +14,7 @@
 </template>
 
 <script>
-import { socket } from '../socket'; // Import the socket instance
+import { playerSocket } from '../socket'; // Import the socket instance
 
 export default {
   name: 'JoinQuiz',
@@ -35,19 +35,19 @@ export default {
         return;
       }
       console.log("we test stuff")
-      socket.emit('joinSession', {
+      playerSocket.emit('joinSession', {
         nickname: this.playerName,
         pin: this.accessPin
       });
 
-      socket.on('error', (error) => { 
+      playerSocket.on('error', (error) => { 
         console.error("Received error from server:", error);
         alert(error.message); // Show error message from the server
       });
 
-      socket.on('joinedSession', (data) => {
+      playerSocket.on('joinedSession', (data) => {
         console.log(data.message); // Confirm joining
-        this.$router.push({ name: 'QuizSession', params: { sessionId: data.sessionId } });
+        this.$router.push({ name: 'WaitingRoom', params: { sessionId: data.sessionId } });
       });
     }
   }
