@@ -3,7 +3,7 @@
     <h1 class="quiz-title">Welcome to the Quiz Lobby</h1>
 
     <div class="quiz-details">
-      <h2>Quiz PIN:</h2>
+      <h2>PIN:</h2>
       <p class="pin">{{ quiz.pin }}</p>
     </div>
 
@@ -15,6 +15,10 @@
         </li>
       </ul>
       <p v-else>No players have joined yet</p>
+    </div>
+
+    <div v-if="messageFromServer" class="response-message">
+      <p>{{ messageFromServer }}</p>
     </div>
   </div>
 </template>
@@ -30,9 +34,23 @@ export default {
       joinedPlayers: [
         // { id: 1, name: 'Player1' },
         // { id: 2, name: 'Player2' }
-      ]
+      ],
     };
-  }
+  },
+  computed: {
+    messageFromServer() {
+      return this.$route.query.message || '';
+    },
+  },
+  beforeRouteLeave(to, from, next) {
+    const answer = window.confirm('Do you really want to exit the game?');
+    if (answer) {
+      next();
+    } else {
+      next(false);
+    }
+  },
+
 };
 </script>
 
@@ -53,11 +71,13 @@ export default {
   margin-bottom: 30px;
 }
 
-.quiz-details, .joined-players {
+.quiz-details,
+.joined-players {
   margin-bottom: 30px;
 }
 
-.quiz-details h2, .joined-players h2 {
+.quiz-details h2,
+.joined-players h2 {
   font-size: 22px;
   margin-bottom: 15px;
 }

@@ -86,28 +86,31 @@ export default {
         if (response.success) {
           this.responseMessage = response.message;
           console.log('Received response from server:', response);
+          // this.$router.push('/lobby/' + this.quiz_id); // redirect
+          this.$router.push({
+            path: '/lobby/' + this.quiz_id,
+            query: { message: response.message }
+          });
         } else {
           this.errorMessage = response.message;
           console.error('Error from server:', response);
         }
       });
 
-      // Example: Listening for socket events
       socket.on('gameStarted', (data) => {
         console.log('Game started:', data);
         this.responseMessage = data.message;
       });
 
-      socket.on("authentication_error", (data) => {
-        console.error('Authentication error:', data.message);
-      });
+      // socket.on("authentication_error", (data) => {
+      //   console.error('Authentication error:', data.message);
+      // });
 
       socket.on('error', (error) => {
         console.error('Error from server:', error);
         this.errorMessage = error.message;
       });
 
-      this.$router.push('/lobby/' + this.quiz_id);
     }
   }
 

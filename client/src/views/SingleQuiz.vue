@@ -1,39 +1,3 @@
-<!--<template>-->
-<!--  <h1 class="quiz-title">{{ quiz.title }}</h1>-->
-
-<!--  <div v-if="isOwner">-->
-<!--    <h3><RouterLink :to="'/user/' + user_name">Your</RouterLink> quiz</h3>-->
-<!--  </div>-->
-<!--  <div v-else>-->
-<!--    <h3><u><RouterLink :to="'/user/' + user_name">{{ user_name }}</RouterLink></u>'s quiz</h3>-->
-<!--  </div>-->
-
-<!--  <b>Description:</b> <p>{{ quiz.description }}</p>-->
-<!--  <b>Questions:</b>-->
-<!--  <div class="answer-list">-->
-<!--    <ul>-->
-<!--      <li v-for="question in quiz.questions" :key="question._id">-->
-<!--        <b>{{ question.question }}</b>-->
-<!--        <ul>-->
-<!--          <li v-for="answer in question.answers" :key="answer._id">-->
-<!--            <span v-if="answer.isCorrect" class="answer-correct">✅</span>-->
-<!--            <span v-else>❌</span>-->
-<!--            &nbsp;-->
-<!--            <span>{{ answer.text }}</span>-->
-<!--          </li>-->
-<!--        </ul>-->
-<!--      </li>-->
-<!--    </ul>-->
-<!--  </div>-->
-
-<!--  <p></p>-->
-<!--  <div v-if="isOwner">-->
-<!--    <button class="btn play-btn" @click="playQuiz()">Play Quiz</button>-->
-<!--    <button class="btn edit-btn" @click="editQuiz()">Edit Quiz</button>-->
-<!--    <button class="btn delete-btn" @click="deleteQuiz()">DELETE QUIZ</button>-->
-<!--  </div>-->
-<!--</template>-->
-
 <template>
   <div>
     <h1 class="quiz-title">{{ quiz.title }}</h1>
@@ -146,11 +110,12 @@ export default {
 <style scoped>
 .question {
   margin-bottom: 20px;
-  border: 1px solid #ccc;
+  border: 3px solid purple;
   padding: 10px;
 }
+
 .question-btn {
-  background-color: #f0f0f0;
+  background-color: #800080;
   border: none;
   padding: 10px;
   cursor: pointer;
@@ -170,4 +135,3 @@ export default {
   margin-right: 10px;
 }
 </style>
-
