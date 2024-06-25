@@ -85,7 +85,7 @@ export default {
 .hide-button,
 .edit-button {
   padding: 5px 10px;
-  background-color: #6200ea;
+  background-color: #ffa500;
   color: white;
   border: none;
   border-radius: 5px;

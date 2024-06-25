@@ -57,8 +57,8 @@ export default {
   margin-top: 1rem;
   max-width: 800px;
   padding: 20px;
-  background-color: #F1F0E8;
-  border: 1px solid #ccc;
+  /*background-color: #F1F0E8;
+  border: 1px solid #ccc;*/
   border-radius: 4px;
 }
 

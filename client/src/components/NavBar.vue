@@ -109,8 +109,8 @@ body {
 }
 
 .navbar {
-  background-color: #074173;
   overflow: hidden;
+  background-color: #3700b3;
   user-select: none;
 }
 
