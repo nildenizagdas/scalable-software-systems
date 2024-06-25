@@ -59,14 +59,14 @@ const authenticateSocket = (socket, next) => {
       ACCESS_TOKEN_SECRET,
       (err, decoded) => {
         if (err) {
-          return next(new Error("Authentication error"));
+          return next(new Error("Authentication failed"));
         }
         socket.decoded = decoded;
         next();
       },
     );
   } else {
-    next(new Error("Authentication error"));
+    next(new Error("Authentication failed"));
   }
 };
 

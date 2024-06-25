@@ -67,6 +67,12 @@ io.use((socket, next) => {
 
 // Now you can define your socket event handlers
 io.on("connection", (socket) => {
+  if (!socket.decoded) {
+    return callback({
+      success: false,
+      message: "Authentication failed: Please reauthenticate",
+    });
+  }
   //reconnectPlayerHandler(socket);
   //disconnectHandler(socket);
   joinSessionHandler(socket);

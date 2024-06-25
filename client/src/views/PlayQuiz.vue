@@ -107,6 +107,10 @@ export default {
         this.responseMessage = data.message;
       });
 
+      socket.on("authentication_error", (data) => {
+        console.error('Authentication error:', data.message);
+      });
+
       socket.on('error', (error) => {
         console.error('Error from server:', error);
         this.errorMessage = error.message;

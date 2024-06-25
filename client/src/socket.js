@@ -15,8 +15,8 @@ if (token) {
   socket = io("http://localhost:3000");
 }
 
-//socket.on("connect", () => {
-//  console.log("Successfully connected to the Socket.IO server!");
-//});
+socket.on("error", (error) => {
+  console.error("Error from server:", error);
+});
 
 export { socket };

@@ -182,6 +182,7 @@ const getAllQuizzes = async (_req, res) => {
 
 const deleteQuiz = async (req, res) => {
   const { quiz_id } = req.params;
+  const { user_id } = req.user;
 
   try {
     if (!mongoose.Types.ObjectId.isValid(quiz_id)) {
@@ -190,11 +191,13 @@ const deleteQuiz = async (req, res) => {
 
     const quiz = await Quiz.findById(quiz_id);
 
-    // FIXME:
-    // delete all associated Quiz_Results
+    // check for right user
+    if (quiz.creator.toString() !== user_id) {
+      return res.status(403).send("No permission to perform this action");
+    }
+
     await Result.deleteMany({ quizId: quiz_id });
 
-    // delete all associated Questions
     await Question.deleteMany({
       _id: { $in: quiz.questions },
     });
