@@ -27,7 +27,7 @@ export default {
   },
   methods: {
     joinQuiz() {
-      this.pinEntered = true; // Toggle to show the player name input
+      this.pinEntered = true; 
     },
     emitJoinSession() {
       if (!this.accessPin || !this.playerName) {

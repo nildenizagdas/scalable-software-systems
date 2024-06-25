@@ -1,36 +1,41 @@
 <template>
+<div class="main-body">
   <div v-if="!user.name" class="quiz-creation">
     <p>You need to be logged in in order to create a quiz!</p>
   </div>
 
-  <div v-else class="quiz-creation">
+  <div v-else class="quiz-creation font-krabby">
     <h1>{{ edit_mode ? 'Editing Quiz' : 'Create Quiz' }}</h1>
 
     <form @submit.prevent="submitQuiz">
-      <div class="form-group">
-        <label for="title">Title:</label>
-        <input type="text" v-model="quizstore.quiz.title" required>
-      </div>
-      <div class="form-group">
-        <label for="description">Description:</label>
-        <textarea v-model="quizstore.quiz.description" maxlength="500" required></textarea>
-      </div>
-      <div class="form-group">
-        <label for="read_time">Question Read Time in seconds:</label>
-        <input type="number" v-model="quizstore.read_time_global" @input="quizstore.updateReadTime()" required
-               min="1"/>
-      </div>
-      <div class="form-group">
-        <label for="answer_time">Question Answer Time in seconds:</label>
-        <input type="number" v-model="quizstore.answer_time_global" @input="quizstore.updateAnswerTime()" required
-               min="1"/>
-      </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 ">
+          <div class="form-group">
+            <label for="title" class="block">Title:</label>
+            <input type="text" v-model="quizstore.quiz.title" required class="w-full p-2 border rounded">
+          </div>
+          <div class="form-group">
+            <label for="read_time" class="block">Read Time (s):</label>
+            <input type="number" v-model="quizstore.read_time_global" @input="quizstore.updateReadTime()" required min="1" class="w-full p-2 border rounded">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div class="form-group">
+            <label for="description" class="block">Description:</label>
+            <textarea v-model="quizstore.quiz.description" maxlength="500" required class="w-full p-2 border rounded resize-y"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="answer_time" class="block">Answer Time (s):</label>
+            <input type="number" v-model="quizstore.answer_time_global" @input="quizstore.updateAnswerTime()" required min="1" class="w-full p-2 border rounded">
+          </div>
+        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
       <div v-for="(question, index) in quizstore.quiz.questions" :key="index" class="question-group">
-        <questionCreation :questionIndex="index"/>
+        <questionCreation :questionIndex="index" />
         <button @click.prevent="quizstore.removeQuestion(index)" :disabled="quizstore.quiz.questions.length <= 1"
-                :class="{ 'disabled-button': quizstore.quiz.questions.length <= 1, 'enabled-delete-button': quizstore.quiz.questions.length > 1 }">
+          :class="{ 'disabled-button': quizstore.quiz.questions.length <= 1, 'enabled-delete-button': quizstore.quiz.questions.length > 1 }">
           Delete Question
         </button>
+      </div>
       </div>
 
       <button @click.prevent="quizstore.addQuestion()">Add Question</button>
@@ -44,6 +49,7 @@
       <div v-if="success_message" class="success-message">{{ success_message }}</div>
     </form>
   </div>
+</div>
 </template>
 
 <script>
@@ -150,7 +156,16 @@ export default {
 };
 </script>
 
-<style scoped>
+<style>
+
+.main-body {
+  background-color: #F5F5DC;
+  width: 1500px;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .quiz-creation {
   padding: 20px;
   margin: auto;
@@ -162,11 +177,12 @@ export default {
 
 .question-group {
   margin-bottom: 20px;
+  background-color: #FAF9F6;
 }
 
 button {
   padding: 10px 20px;
-  background-color: #6200ea;
+  background-color: #ffa500;
   color: white;
   border: none;
   border-radius: 5px;

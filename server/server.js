@@ -63,9 +63,10 @@ const io = new Server(server, {
 
 io.use((socket, next) => {
   authenticateSocket(socket, next);
+  next(); // Call next() to show error response
 });
 
-// Now you can define your socket event handlers
+
 io.on("connection", (socket) => {
   if (!socket.decoded) {
     return callback({
@@ -85,5 +86,10 @@ io.on("connection", (socket) => {
 
   socket.on("disconnect", () => {
     console.log("Client disconnected");
+  });
+  socket.on("error", (err) => {
+    if (err && err.message === "unauthorized event") {
+      socket.disconnect();
+    }
   });
 });
