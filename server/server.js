@@ -63,7 +63,7 @@ const io = new Server(server, {
 
 io.use((socket, next) => {
   authenticateSocket(socket, next);
-  next(); // Call next() to show error response
+  //next(); 
 });
 
 
