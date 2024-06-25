@@ -45,8 +45,16 @@ const routes = [
 
   {
     path: "/play/:quiz_id",
+    name: "PlayQuiz",
     props: true,
     component: () => import("./views/PlayQuiz.vue"), // Already correct
+  },
+
+  {
+    path: "/lobby/:quiz_id",
+    name: "Lobby",
+    props: true,
+    component: () => import("./views/LobbyQuiz.vue"),
   },
 
   {

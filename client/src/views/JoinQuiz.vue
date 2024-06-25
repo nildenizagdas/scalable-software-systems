@@ -21,24 +21,23 @@ what is in here the this object, where is it defined
 
 <script>
 // src/socket.js
-import { socket } from '../socket'; // Import the socket instance
-//import API from '../api.js'; // Assuming this is for other API calls not related to Socket.IO
-import { userStorage as user } from '../globalStorage.js'; // Import if user information is needed
-
+import { socket } from '../socket'; 
+//import API from '../api.js'; 
+import { userStorage as user } from '../globalStorage.js'; 
 
 export default {
   name: 'JoinQuiz',
   data() {
     return {
       accessPin: '',
-      playerName: '',  // Start with an empty playerName that the user must input
-      pinEntered: false, // To manage input stages
+      playerName: '',  
+      pinEntered: false, 
       user
     };
   },
   methods: {
     joinQuiz() {
-      this.pinEntered = true; // Toggle to show the player name input
+      this.pinEntered = true; 
     },
     emitJoinSession() {
       if (!this.accessPin || !this.playerName) {
