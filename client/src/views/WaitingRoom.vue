@@ -11,16 +11,15 @@
 </template>
 
 <script>
-
-import { playerSocket } from '../socket'; 
+import { playerSocket } from '../socket';
 
 export default {
   name: 'WaitingRoom',
-  props: ['sessionId'], 
+  props: ['sessionId'],
   data() {
     return {
       currentQuestion: null,
-      message: '', 
+      message: '',
     };
   },
   created() {
@@ -30,22 +29,22 @@ export default {
     listenToQuestions() {
       playerSocket.on('newQuestion', (data) => {
         console.log(data.message);
-        this.currentQuestion = data; 
-        this.message = ''; 
+        this.currentQuestion = data;
+        this.message = '';
       });
 
       playerSocket.on('reading_Time', (data) => {
-        this.message = data.message; 
+        this.message = data.message;
       });
 
       playerSocket.on('error', (error) => {
         console.error("Error received:", error);
-        alert(error.message); 
+        alert(error.message);
       });
     }
   },
   beforeUnmount() {
-    playerSocket.off('newQuestion'); 
+    playerSocket.off('newQuestion');
     playerSocket.off('reading_Time');
     playerSocket.off('error');
   }

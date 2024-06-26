@@ -15,14 +15,15 @@
 
 <script>
 import { playerSocket } from '../socket'; // Import the socket instance
+import { setCookie } from '../helpers';
 
 export default {
   name: 'JoinQuiz',
   data() {
     return {
       accessPin: '',
-      playerName: '',  // Start with an empty playerName that the user must input
-      pinEntered: false, // To manage input stages
+      playerName: '',  
+      pinEntered: false, 
     };
   },
   methods: {
@@ -34,7 +35,6 @@ export default {
         alert('Please enter both a PIN and a Player Name.');
         return;
       }
-      console.log("we test stuff")
       playerSocket.emit('joinSession', {
         nickname: this.playerName,
         pin: this.accessPin
@@ -42,11 +42,15 @@ export default {
 
       playerSocket.on('error', (error) => { 
         console.error("Received error from server:", error);
-        alert(error.message); // Show error message from the server
+        alert(error.message); 
       });
 
       playerSocket.on('joinedSession', (data) => {
-        console.log(data.message); // Confirm joining
+        // TODO: generate real uuid -> token == uu_id
+        console.log(data.message); 
+        if (data.token) {
+          setCookie('player_uuid', data.token);
+        }
         this.$router.push({ name: 'WaitingRoom', params: { sessionId: data.sessionId } });
       });
     }

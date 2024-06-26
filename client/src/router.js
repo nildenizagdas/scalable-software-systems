@@ -44,7 +44,7 @@ const routes = [
   },
 
   {
-    path: "/play/:quiz_id",
+    path: "/user/play/:quiz_id",
     name: "PlayQuiz",
     props: true,
     component: () => import("./views/PlayQuiz.vue"), // Already correct
@@ -54,11 +54,11 @@ const routes = [
     path: "/lobby/:quiz_id",
     name: "Lobby",
     props: true,
-    component: () => import("./views/LobbyQuiz.vue"),
+    component: () => import("./views/QuizLobby.vue"),
   },
 
   {
-    path: "/join",
+    path: "/player/join",
     name: "JoinQuiz",
     component: () => import("./views/JoinQuiz.vue"), // Assuming dynamic import is desired
   },

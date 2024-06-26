@@ -24,6 +24,8 @@
 </template>
 
 <script>
+import { userSocket } from '../socket';
+
 export default {
   data() {
     return {
@@ -36,6 +38,12 @@ export default {
         // { id: 2, name: 'Player2' }
       ],
     };
+  },
+  async mounted() {
+    userSocket.on('joinedSession', (data) => {
+      console.log('Response: ', data);
+      this.responseMessage = data.message;
+    });
   },
   computed: {
     messageFromServer() {

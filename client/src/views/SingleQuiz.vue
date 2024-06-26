@@ -83,7 +83,7 @@ export default {
       this.$router.push('/user/' + this.userToDisplay + '/' + this.quiz_id + '/edit');
     },
     playQuiz() {
-      this.$router.push('/play/' + this.quiz_id);
+      this.$router.push('/user/play/' + this.quiz_id);
     },
     async deleteQuiz() {
       // Only if logged in as the user who created the quiz

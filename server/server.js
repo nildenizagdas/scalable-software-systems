@@ -62,8 +62,8 @@ const io = new Server(server, {
   },
 });
 
-const userNamespace = io.of("/users");
-const playerNamespace = io.of("/players");
+const userNamespace = io.of("/user");
+const playerNamespace = io.of("/player");
 
 playerNamespace.on("connection", (socket) => {
   joinSessionHandler(socket);
