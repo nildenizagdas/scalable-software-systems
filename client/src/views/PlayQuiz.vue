@@ -76,24 +76,16 @@ export default {
         quiz_id: this.quiz_id,
       }, (response) => {
         if (response.success) {
-          this.responseMessage = response.message;
           console.log('Received response from server:', response);
-          // this.$router.push('/lobby/' + this.quiz_id); // redirect
           this.$router.push({
             path: '/lobby/' + this.quiz_id,
-            query: { message: response.message }
+              query: { pin: response.pin , session_id: response.session_id}
           });
         } else {
           this.errorMessage = response.message;
           console.error('Error from server:', response);
         }
       });
-
-      userSocket.on('gameStarted', (data) => {
-        console.log('Game started:', data);
-        this.responseMessage = data.message;
-      });
-
       userSocket.on('error', (error) => {
         console.error('Error from server:', error);
         this.errorMessage = error.message;
@@ -101,7 +93,6 @@ export default {
 
     }
   }
-
 };
 </script>
 

@@ -4,7 +4,7 @@
 
     <div class="quiz-details">
       <h2>PIN:</h2>
-      <p class="pin">{{ quiz.pin }}</p>
+      <p class="pin">{{ pin }}</p>
     </div>
 
     <div class="joined-players">
@@ -17,8 +17,8 @@
       <p v-else>No players have joined yet</p>
     </div>
 
-    <div v-if="messageFromServer" class="response-message">
-      <p>{{ messageFromServer }}</p>
+    <div v-if="responseMessage" class="response-message">
+      <p>{{ responseMessage }}</p>
     </div>
   </div>
 </template>
@@ -27,28 +27,36 @@
 import { userSocket } from '../socket';
 
 export default {
+  name: "QuizLobby",
   data() {
     return {
-      quiz: {
-        id: 1,
-        pin: '123456',
-      },
-      joinedPlayers: [
-        // { id: 1, name: 'Player1' },
-        // { id: 2, name: 'Player2' }
-      ],
+      quiz_id: this.$route.params.quiz_id,
+      pin: this.$route.query.pin,
+      session_id: this.$route.query.session_id,
+      joinedPlayers: [],
+      responseMessage: ''
     };
   },
-  async mounted() {
+  mounted() {
     userSocket.on('newPlayer', (data) => {
-      console.log('Response: ', data);
+      console.log('New player joined:', data);
+      this.joinedPlayers.push(data.player);
       this.responseMessage = data.message;
     });
+
+    // Optionally, you might want to emit an event to get the current players
+    // userSocket.emit('getPlayers', { session_id: this.session_id }, (response) => {
+    //   if (response.success) {
+    //     this.joinedPlayers = response.players;
+    //   } else {
+    //     this.responseMessage = response.message;
+    //   }
+    // });
   },
   computed: {
     messageFromServer() {
       return this.$route.query.message || '';
-    },
+    }
   },
   beforeRouteLeave(to, from, next) {
     const answer = window.confirm('Do you really want to exit the game?');
@@ -57,8 +65,7 @@ export default {
     } else {
       next(false);
     }
-  },
-
+  }
 };
 </script>
 
@@ -109,5 +116,10 @@ export default {
 .joined-players p {
   font-style: italic;
   color: #888;
+}
+
+.response-message {
+  font-size: 18px;
+  color: #ff0000;
 }
 </style>
