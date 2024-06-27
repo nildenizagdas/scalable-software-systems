@@ -1,81 +1,125 @@
 <template>
-<div class="main-body">
-  <div v-if="!user.name" class="quiz-creation">
-    <p>You need to be logged in in order to create a quiz!</p>
-  </div>
+  <div class="main-body">
+    <div v-if="!user.name" class="quiz-creation">
+      <p>You need to be logged in in order to create a quiz!</p>
+    </div>
 
-  <div v-else class="quiz-creation font-krabby">
-    <h1>{{ edit_mode ? 'Editing Quiz' : 'Create Quiz' }}</h1>
+    <div v-else class="quiz-creation font-krabby">
+      <h1>{{ edit_mode ? "Editing Quiz" : "Create Quiz" }}</h1>
 
-    <form @submit.prevent="submitQuiz">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 ">
+      <form @submit.prevent="submitQuiz">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           <div class="form-group">
             <label for="title" class="block">Title:</label>
-            <input type="text" v-model="quizstore.quiz.title" required class="w-full p-2 border rounded">
+            <input
+              type="text"
+              v-model="quizstore.quiz.title"
+              required
+              class="w-full p-2 border rounded"
+            />
           </div>
           <div class="form-group">
             <label for="read_time" class="block">Read Time (s):</label>
-            <input type="number" v-model="quizstore.read_time_global" @input="quizstore.updateReadTime()" required min="1" class="w-full p-2 border rounded">
+            <input
+              type="number"
+              v-model="quizstore.read_time_global"
+              @input="quizstore.updateReadTime()"
+              required
+              min="1"
+              class="w-full p-2 border rounded"
+            />
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           <div class="form-group">
             <label for="description" class="block">Description:</label>
-            <textarea v-model="quizstore.quiz.description" maxlength="500" required class="w-full p-2 border rounded resize-y"></textarea>
+            <textarea
+              v-model="quizstore.quiz.description"
+              maxlength="500"
+              required
+              class="w-full p-2 border rounded resize-y"
+            ></textarea>
           </div>
           <div class="form-group">
             <label for="answer_time" class="block">Answer Time (s):</label>
-            <input type="number" v-model="quizstore.answer_time_global" @input="quizstore.updateAnswerTime()" required min="1" class="w-full p-2 border rounded">
+            <input
+              type="number"
+              v-model="quizstore.answer_time_global"
+              @input="quizstore.updateAnswerTime()"
+              required
+              min="1"
+              class="w-full p-2 border rounded"
+            />
           </div>
         </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-      <div v-for="(question, index) in quizstore.quiz.questions" :key="index" class="question-group">
-        <questionCreation :questionIndex="index" />
-        <button @click.prevent="quizstore.removeQuestion(index)" :disabled="quizstore.quiz.questions.length <= 1"
-          :class="{ 'disabled-button': quizstore.quiz.questions.length <= 1, 'enabled-delete-button': quizstore.quiz.questions.length > 1 }">
-          Delete Question
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+          <div
+            v-for="(question, index) in quizstore.quiz.questions"
+            :key="index"
+            class="question-group"
+          >
+            <questionCreation :questionIndex="index" />
+            <button
+              @click.prevent="quizstore.removeQuestion(index)"
+              :disabled="quizstore.quiz.questions.length <= 1"
+              :class="{
+                'disabled-button': quizstore.quiz.questions.length <= 1,
+                'enabled-delete-button': quizstore.quiz.questions.length > 1,
+              }"
+            >
+              Delete Question
+            </button>
+          </div>
+        </div>
+
+        <button @click.prevent="quizstore.addQuestion()">Add Question</button>
+        &nbsp;
+
+        <button type="submit">
+          {{ this.edit_mode ? "Save Changes" : "Submit Quiz" }}
         </button>
-      </div>
-      </div>
 
-      <button @click.prevent="quizstore.addQuestion()">Add Question</button>
-      &nbsp;
-
-      <button type="submit">{{ this.edit_mode ? 'Save Changes' : 'Submit Quiz' }}</button>
-
-      <!-- Error message box -->
-      <div v-if="error_message" :key="error_message_key" class="error-message">{{ error_message }}</div>
-      <!-- Success message box -->
-      <div v-if="success_message" class="success-message">{{ success_message }}</div>
-    </form>
+        <!-- Error message box -->
+        <div
+          v-if="error_message"
+          :key="error_message_key"
+          class="error-message"
+        >
+          {{ error_message }}
+        </div>
+        <!-- Success message box -->
+        <div v-if="success_message" class="success-message">
+          {{ success_message }}
+        </div>
+      </form>
+    </div>
   </div>
-</div>
 </template>
 
 <script>
-import questionCreation from '../components/QuestionCreation.vue';
+import questionCreation from "../components/QuestionCreation.vue";
 import API from "../api";
-import {quizstore} from '../globalStorage.js';
-import {userStorage as user} from '../globalStorage.js'
+import { quizstore } from "../globalStorage.js";
+import { userStorage as user } from "../globalStorage.js";
 
 export default {
   data() {
     return {
-      error_message: '',
+      error_message: "",
       error_message_key: 0,
-      success_message: '',
-      edit_mode: false
+      success_message: "",
+      edit_mode: false,
     };
   },
   setup() {
-    return {quizstore, user};
+    return { quizstore, user };
   },
   components: {
-    questionCreation
+    questionCreation,
   },
   props: {
     user_name: String,
-    quiz_id: String
+    quiz_id: String,
   },
   mounted() {
     if (this.quiz_id && this.user_name) {
@@ -88,13 +132,12 @@ export default {
   methods: {
     async submitQuiz() {
       if (this.edit_mode) {
-        this.editQuiz()
+        this.editQuiz();
       } else {
         this.addQuiz();
       }
     },
     async addQuiz() {
-
       //perform validation (Maybe cap the amount of questions to 100 or sum)
       const validationResult = quizstore.validateQuiz();
       if (validationResult.error == true) {
@@ -108,58 +151,61 @@ export default {
 
       // Submit quiz if validation passed
       try {
-        const res = await API.post(user.name + '/createQuiz',
-            quizstore.quiz,);
+        const res = await API.post(user.name + "/createQuiz", quizstore.quiz);
 
-        console.log('Sending this quiz:', quizstore.quiz);
-        console.log('Received this response:', res);
-        this.success_message = 'Quiz submitted successfully!';
+        console.log("Sending this quiz:", quizstore.quiz);
+        console.log("Received this response:", res);
+        this.success_message = "Quiz submitted successfully!";
         quizstore.resetQuiz();
-        this.error_message = ''; //resetting error message
+        this.error_message = ""; //resetting error message
+        // Redirect to the quizzes page
+        this.$router.push({
+          name: "SingleQuiz",
+          params: { user_name: user.name, quiz_id: res.data._id },
+        });
       } catch (error) {
-        console.error('Error submitting quiz:', error);
-        this.error_message = 'Failed to submit quiz.';
+        console.error("Error submitting quiz:", error);
+        this.error_message = "Failed to submit quiz.";
         this.errorMessageKey++; // Increment key to trigger re-render
       }
     },
     async loadQuiz() {
       try {
         const response = await API.get(this.user_name + "/" + this.quiz_id);
-        console.log(response)
+        console.log(response);
         quizstore.quiz = response.data;
       } catch (error) {
         if (error.response.data.message == "Quiz not found") {
-          console.log("Quiz not found. Redirecting...")
-          this.$router.push({name: '404NotFound'})
+          console.log("Quiz not found. Redirecting...");
+          this.$router.push({ name: "404NotFound" });
         }
       }
     },
     async editQuiz() {
       try {
         const res = await API.post(
-            user.name + '/' + this.quiz_id + '/edit',
-            quizstore.quiz,
+          user.name + "/" + this.quiz_id + "/edit",
+          quizstore.quiz
         );
 
-        console.log('Sending this edited quiz:', quizstore.quiz);
-        console.log('Received this response:', res);
-        this.success_message = 'Changes submitted successfully!';
+        console.log("Sending this edited quiz:", quizstore.quiz);
+        console.log("Received this response:", res);
+        this.success_message = "Changes submitted successfully!";
         quizstore.resetQuiz();
-        this.error_message = ''; //resetting error message
+        this.error_message = ""; //resetting error message
       } catch (error) {
-        console.error('Error submitting changes:', error);
-        this.error_message = 'Failed to submit changes.';
+        console.error("Error submitting changes:", error);
+        this.error_message = "Failed to submit changes.";
         this.errorMessageKey++; // Increment key to trigger re-render
       }
-    }
-  }
+    },
+  },
 };
 </script>
 
 <style>
-
 .main-body {
-  background-color: #F5F5DC;
+  background-color: #f5f5dc;
   width: 1500px;
   position: relative;
   left: 50%;
@@ -177,7 +223,7 @@ export default {
 
 .question-group {
   margin-bottom: 20px;
-  background-color: #FAF9F6;
+  background-color: #faf9f6;
 }
 
 button {
@@ -198,7 +244,7 @@ button:hover {
 }
 
 .enabled-delete-button:hover {
-  background-color: #E10600;
+  background-color: #e10600;
 }
 
 .disabled-button {

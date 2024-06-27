@@ -44,11 +44,17 @@
       <button class="btn edit-btn" @click="editQuiz()">Edit Quiz</button>
       <button class="btn delete-btn" @click="deleteQuiz()">DELETE QUIZ</button>
     </div>
+
+    <div v-if="responseMessage" class="response-message">
+      {{ responseMessage }}
+    </div>
+    <div v-if="errorMessage" class="error-message">{{ errorMessage }}</div>
   </div>
 </template>
 
 <script>
 import API from "../api";
+import { userSocket } from "../socket";
 import { userStorage as user } from "../globalStorage.js";
 
 export default {
@@ -92,13 +98,34 @@ export default {
       );
     },
     playQuiz() {
-      this.$router.push(
-        "/user/" + this.userToDisplay + "/" + this.quiz_id + "/play"
+      userSocket.emit(
+        "startGame",
+        {
+          quiz_id: this.quiz_id,
+        },
+        (response) => {
+          if (response.success) {
+            console.log("Received response from server:", response);
+            this.$router.push({
+              path: "/lobby/" + this.quiz_id,
+              query: { pin: response.pin, session_id: response.session_id },
+            });
+          } else {
+            this.errorMessage = response.message;
+            console.error("Error from server:", response);
+          }
+        }
       );
+      userSocket.on("error", (error) => {
+        console.error("Error from server:", error);
+        this.errorMessage = error.message;
+      });
     },
     async deleteQuiz() {
-      // Only if logged in as the user who created the quiz
-      if (this.userToDisplay == user.name) {
+      const answer = window.confirm("Do you really want to delete the quiz?");
+
+      // Only if prompted 'yes' and logged in as the user who created the quiz
+      if (answer && this.userToDisplay == user.name) {
         try {
           const res = await API.delete(user.name + "/" + this.quiz_id);
           console.log("Response received:", res.data);

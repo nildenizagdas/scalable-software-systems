@@ -46,17 +46,20 @@ export default {
   },
   methods: {
     enterPin() {
-      console.log(this.accessPin);
-
-      playerSocket.emit("existsSession", {
-        pin: this.accessPin,
-      });
-
-      playerSocket.on("sessionExists", (data) => {
-        console.log(data.message);
-
-        this.pinEntered = true;
-      });
+      playerSocket.emit(
+        "existsSession",
+        {
+          pin: this.accessPin,
+        },
+        (response) => {
+          if (response.success) {
+            this.pinEntered = true;
+            localStorage.setItem("pin", JSON.stringify(this.accessPin));
+          } else {
+            alert("Game PIN could not be recognized!");
+          }
+        }
+      );
     },
     emitJoinSession() {
       if (!this.accessPin || !this.playerName) {
@@ -64,8 +67,8 @@ export default {
         return;
       }
       playerSocket.emit("joinSession", {
+        pin: this.accessPin, // JSON.parse(localStorage.getItem('pin')),
         nickname: this.playerName,
-        pin: this.accessPin,
       });
 
       playerSocket.on("error", (error) => {
@@ -74,7 +77,6 @@ export default {
       });
 
       playerSocket.on("joinedSession", (data) => {
-        // TODO: generate real uuid -> token == uu_id
         console.log(data.message);
         if (data.token) {
           setCookie("player_uuid", data.token);
@@ -89,6 +91,4 @@ export default {
 };
 </script>
 
-<style scoped>
-/* Your existing styles */
-</style>
+<style scoped></style>

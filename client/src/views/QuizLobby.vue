@@ -4,11 +4,14 @@
 
     <div class="quiz-details">
       <div>
-        <h2>PIN:</h2>
-        <p class="pin">{{ pin }}</p>
+        <h1>
+          PIN: <span class="pin">{{ pin }}</span>
+        </h1>
       </div>
       <canvas id="qr_code">Loading QR code...</canvas>
     </div>
+
+    <button class="btn start-btn" @click="startGame">Start Game</button>
 
     <div class="joined-players">
       <h2>Players Joined:</h2>
@@ -32,6 +35,8 @@
 
 <script>
 import { userSocket } from "../socket";
+// import API from "../api";
+
 var QRCode = require("qrcode");
 
 export default {
@@ -73,6 +78,26 @@ export default {
     messageFromServer() {
       return this.$route.query.message || "";
     },
+  },
+  methods: {
+    startGame() {
+      alert("Starting game... (Work in Progress)");
+    },
+    /* async loadQuiz() {
+      try {
+        const response = await API.get(`${this.userToDisplay}/${this.quiz_id}`);
+        this.quiz = response.data;
+      } catch (error) {
+        console.error("Failed to fetch quiz:", error);
+        if (
+          error.response &&
+          error.response.data.message === "Quiz not found"
+        ) {
+          console.log("Quiz not found. Redirecting...");
+          this.$router.push({ name: "404NotFound" });
+        }
+      }
+    }, */
   },
   beforeRouteLeave(to, from, next) {
     const answer = window.confirm("Do you really want to exit the game?");
@@ -148,5 +173,38 @@ export default {
   border-radius: 8px;
   margin-bottom: 20px;
   margin-top: 20px;
+}
+
+.btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  background-color: #3498db;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #2980b9;
+}
+
+.start-btn {
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 20px;
+  padding: 12px 24px;
+  font-size: 18px;
+  background-color: #e67e22;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.start-btn:hover {
+  background-color: #d35400;
 }
 </style>

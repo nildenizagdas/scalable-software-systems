@@ -3,27 +3,33 @@ const Player = require("../models/Player");
 const User = require("../models/User");
 
 module.exports = (socket) => {
-  socket.on("existSession", async ({ pin }) => {
+  socket.on("existsSession", async ({ pin }, callback) => {
     try {
       const session = await Session.findOne({ pin });
       if (!session) {
-        socket.emit("error", { message: "Session not found" });
+        callback({
+          success: false,
+          message: "the doesn't session exist",
+          sessionId: session._id,
+        })
         return;
       }
-      socket.emit("joinedSession", {
+      callback({
+        success: true,
         message: "the session exist",
         sessionId: session._id,
       });
-    } catch {
-      console.error("Error during session join:", error.message);
-      socket.emit("error", {
+    } catch (error) {
+      console.error("Error during session join:", error);
+      callback({
+        success: false,
         message: "An error occurred while joining the session.",
       });
     }
   });
-  socket.on("joinSession", async ({ sessionId, nickname }) => {
+  socket.on("joinSession", async ({ pin, nickname }) => {
     try {
-      const session = await Session.findById(sessionId);
+      const session = await Session.findOne({ pin });
       if (!session) {
         socket.emit("error", { message: "Session not found" });
         return;
@@ -39,7 +45,7 @@ module.exports = (socket) => {
       const player = new Player({
         nickname,
         socketId: socket.id,
-        sessionId,
+        sessionId: session._id,
       });
 
       await player.save();
@@ -58,7 +64,7 @@ module.exports = (socket) => {
       socket.emit("joinedSession", {
         message: "You have joined the session.",
         token: player._id,
-        sessionId,
+        sessionId: session._id,
       });
 
       console.log(`Client ${nickname} joined session: ${session._id}`);
