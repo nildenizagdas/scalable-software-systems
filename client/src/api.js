@@ -1,50 +1,32 @@
-import axios from 'axios';
-import {getCookie} from './helpers';
+import axios from "axios";
+import { getCookie, setCookie } from "./helpers";
 
 const API = axios.create({
   baseURL: "http://localhost:3000/api",
 });
 
-API.interceptors.request.use((config) => {
-  const accessToken = getCookie('token');
-  if (accessToken) {
-    config.headers['Authorization'] = `Bearer ${accessToken}`;
-  }
-  return config;
-}, (error) => {
-  return Promise.reject(error);
-});
+API.interceptors.request.use(
+  async (config) => {
+    const refresh = getCookie("refreshToken");
+    if (refresh) {
+      const res = await axios.post("http://localhost:3000/api/token", {
+        refreshToken: refresh,
+      });
 
-// async function refreshAccessToken() {
-//   try {
-//     const response = await axios.post('/api/token');
-//     const newAccessToken = response.data.accessToken;
-//
-//     if (newAccessToken) {
-//       return newAccessToken;
-//     } else {
-//       throw new Error('Failed to obtain new access token');
-//     }
-//   } catch (error) {
-//     console.error('Error refreshing access token:', error);
-//     throw error;
-//   }
-// }
-//
-// API.interceptors.response.use((response) => {
-//   return response;
-// }, async (error) => {
-//   if (error.response &&  error.response.status === 403) {
-//     error.config._retry = true;
-//     try {
-//       const newAccessToken = await refreshAccessToken();
-//       setCookie('token', newAccessToken);
-//       return API(error.config);
-//     } catch (error) {
-//       console.error(error);
-//     }
-//   }
-//   return Promise.reject(error);
-// })
+      if (res.status === 200) {
+        setCookie("token", res.data.accessToken);
+      }
+    }
+
+    const accessToken = getCookie("token");
+    if (accessToken) {
+      config.headers["Authorization"] = `Bearer ${accessToken}`;
+    }
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
 
 export default API;
