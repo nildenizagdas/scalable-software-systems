@@ -3,14 +3,21 @@
     <h1 class="quiz-title">Welcome to the Quiz Lobby</h1>
 
     <div class="quiz-details">
-      <h2>PIN:</h2>
-      <p class="pin">{{ pin }}</p>
+      <div>
+        <h2>PIN:</h2>
+        <p class="pin">{{ pin }}</p>
+      </div>
+      <canvas id="qr_code">Loading QR code...</canvas>
     </div>
 
     <div class="joined-players">
       <h2>Players Joined:</h2>
       <ul v-if="joinedPlayers.length > 0" class="player-list">
-        <li v-for="player in joinedPlayers" :key="player.id" class="player-item">
+        <li
+          v-for="player in joinedPlayers"
+          :key="player.id"
+          class="player-item"
+        >
           {{ player.name }}
         </li>
       </ul>
@@ -24,7 +31,8 @@
 </template>
 
 <script>
-import { userSocket } from '../socket';
+import { userSocket } from "../socket";
+var QRCode = require("qrcode");
 
 export default {
   name: "QuizLobby",
@@ -34,12 +42,20 @@ export default {
       pin: this.$route.query.pin,
       session_id: this.$route.query.session_id,
       joinedPlayers: [],
-      responseMessage: ''
+      responseMessage: "",
     };
   },
   mounted() {
-    userSocket.on('newPlayer', (data) => {
-      console.log('New player joined:', data);
+    // Create QR Code
+    var joinUrl = `http://localhost:8080/join/${this.pin}`;
+    var canvas = document.getElementById("qr_code");
+
+    QRCode.toCanvas(canvas, joinUrl, function (error) {
+      if (error) console.error(error);
+    });
+
+    userSocket.on("newPlayer", (data) => {
+      console.log("New player joined:", data);
       this.joinedPlayers.push(data.player);
       this.responseMessage = data.message;
     });
@@ -55,17 +71,17 @@ export default {
   },
   computed: {
     messageFromServer() {
-      return this.$route.query.message || '';
-    }
+      return this.$route.query.message || "";
+    },
   },
   beforeRouteLeave(to, from, next) {
-    const answer = window.confirm('Do you really want to exit the game?');
+    const answer = window.confirm("Do you really want to exit the game?");
     if (answer) {
       next();
     } else {
       next(false);
     }
-  }
+  },
 };
 </script>
 
@@ -121,5 +137,16 @@ export default {
 .response-message {
   font-size: 18px;
   color: #ff0000;
+}
+
+#qr_code {
+  margin: 0 auto;
+  display: block;
+  min-width: 200px;
+  min-height: 200px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  margin-top: 20px;
 }
 </style>

@@ -2,12 +2,13 @@
   <div class="navbar">
     <RouterLink to="/" class="pagetitle">Quiz Qualle</RouterLink>
 
-    <div v-if="user.loggedIn">
+    <RouterLink to="/join">Join Quiz</RouterLink>
 
+    <div v-if="user.loggedIn">
       <RouterLink to="/mine">My Quizzes</RouterLink>
-      
+
       <RouterLink to="/create">Create Quiz</RouterLink>
-  
+
       <a class="user_management" @click="logout">Logout</a>
 
       <RouterLink to="/mine" class="user_management">
@@ -38,17 +39,16 @@
 </template>
 
 <script>
-
-import Register from './RegisterField.vue'
-import Login from './LoginField.vue'
-import {deleteCookie } from '../helpers.js'
-import API from '../api'
-import {userStorage as user} from '../globalStorage.js'
+import Register from "./RegisterField.vue";
+import Login from "./LoginField.vue";
+import { deleteCookie } from "../helpers.js";
+import API from "../api";
+import { userStorage as user } from "../globalStorage.js";
 
 export default {
-  components:{
+  components: {
     Register,
-    Login
+    Login,
   },
   data() {
     return {
@@ -58,24 +58,23 @@ export default {
     };
   },
   setup() {
-    return { user }
+    return { user };
   },
   methods: {
     async logout() {
       try {
-        const res = await API.post('/logout');
-        console.log('Respose received:', res.data);
+        const res = await API.post("/logout");
+        console.log("Respose received:", res.data);
 
         if (res.status == 200) {
-          deleteCookie('token')
-          deleteCookie('refreshToken')
-          deleteCookie('username')
-          user.setLoggedOut()
+          deleteCookie("token");
+          deleteCookie("refreshToken");
+          deleteCookie("username");
+          user.setLoggedOut();
           /* // Redirect to home page
           this.$router.push({name: 'HomePage'}) */
         }
-      }
-      catch (error) {
+      } catch (error) {
         console.error(error.response?.data);
       }
     },
@@ -96,8 +95,8 @@ export default {
     },
     hideDropdown() {
       this.dropdownVisible = false;
-    }
-  }
+    },
+  },
 };
 </script>
 
@@ -158,7 +157,7 @@ body {
   position: absolute;
   background-color: #f9f9f9;
   min-width: 160px;
-  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
   z-index: 1;
 }
 

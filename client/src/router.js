@@ -5,37 +5,47 @@ import { userStorage as user } from "./globalStorage.js";
 const routes = [
   { path: "/", name: "HomePage", component: HomePage },
 
+  // CREATE, VIEW, EDIT QUIZ
   {
     path: "/create",
     name: "QuizCreation",
-    component: () => import("./views/QuizCreation.vue"), // Corrected
+    component: () => import("./views/QuizCreation.vue"),
   },
 
   {
     path: "/mine",
     name: "UserQuizzes",
     props: { user_name: user.name },
-    component: () => import("./views/UserQuizzes.vue"), // Corrected
+    component: () => import("./views/UserQuizzes.vue"),
   },
 
   {
     path: "/user/:user_name",
     props: true,
-    component: () => import("./views/UserQuizzes.vue"), // Corrected
+    component: () => import("./views/UserQuizzes.vue"),
   },
 
   {
     path: "/user/:user_name/:quiz_id",
     name: "SingleQuiz",
     props: true,
-    component: () => import("./views/SingleQuiz.vue"), // Corrected
+    component: () => import("./views/SingleQuiz.vue"),
   },
 
   {
     path: "/user/:user_name/:quiz_id/edit",
     props: true,
-    component: () => import("./views/QuizCreation.vue"), // Corrected
+    component: () => import("./views/QuizCreation.vue"),
   },
+
+  // PLAYING QUIZ
+  {
+    path: "/join/:pin?", // ? makes the parameter optional
+    name: "JoinQuiz",
+    props: true,
+    component: () => import("./views/JoinQuiz.vue"),
+  },
+
   {
     path: "/session/:sessionId",
     name: "WaitingRoom",
@@ -44,10 +54,10 @@ const routes = [
   },
 
   {
-    path: "/user/play/:quiz_id",
+    path: "/user/:user_name/:quiz_id/play",
     name: "PlayQuiz",
     props: true,
-    component: () => import("./views/PlayQuiz.vue"), // Already correct
+    component: () => import("./views/PlayQuiz.vue"),
   },
 
   {
@@ -55,12 +65,6 @@ const routes = [
     name: "Lobby",
     props: true,
     component: () => import("./views/QuizLobby.vue"),
-  },
-
-  {
-    path: "/player/join",
-    name: "JoinQuiz",
-    component: () => import("./views/JoinQuiz.vue"), // Assuming dynamic import is desired
   },
 
   // Catch all 404

@@ -60,7 +60,9 @@ const io = new Server(server, {
       "http://192.168.178.113:8080",
       "https://admin.socket.io",
     ],
+    credentials: true,
   },
+  allowEIO3: true, // false by default
 });
 
 const userNamespace = io.of("/user");
