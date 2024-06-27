@@ -1,4 +1,3 @@
-
 <template>
   <h1 class="quiz-title">Join a quiz</h1>
   <div v-if="!pinEntered">
@@ -22,22 +21,28 @@ export default {
   data() {
     return {
       accessPin: '',
-      playerName: '',  
-      pinEntered: false, 
+      playerName: '',
+      pinEntered: false,
     };
   },
   methods: {
     joinQuiz() {
-      this.pinEntered = true; 
-    },
-    emitJoinSession() {
-      if (!this.accessPin || !this.playerName) {
-        alert('Please enter both a PIN and a Player Name.');
-        return;
-      }
-      playerSocket.emit('joinSession', {
-        nickname: this.playerName,
+      playerSocket.emit('existsSession', {
         pin: this.accessPin
+      }, (response) => {
+        if (response.success) {
+          this.pinEntered = true;
+          localStorage.setItem('pin', JSON.stringify(this.accessPin)); 
+        } else {
+          alert('Game PIN could not be recognized!');
+        }
+      });
+    },
+
+    emitJoinSession() {
+      playerSocket.emit('joinSession', {
+        pin: this.accessPin, // JSON.parse(localStorage.getItem('pin')),
+        nickname: this.playerName,
       });
 
       playerSocket.on('error', (error) => { 
@@ -46,19 +51,17 @@ export default {
       });
 
       playerSocket.on('joinedSession', (data) => {
-        // TODO: generate real uuid -> token == uu_id
         console.log(data.message); 
         if (data.token) {
           setCookie('player_uuid', data.token);
         }
         this.$router.push({ name: 'WaitingRoom', params: { sessionId: data.sessionId } });
       });
-    }
+    },
   }
-}
+};
 </script>
 
 
 <style scoped>
-/* Your existing styles */
 </style>
