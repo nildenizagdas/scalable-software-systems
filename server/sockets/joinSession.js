@@ -1,5 +1,6 @@
 const Session = require("../models/Session");
 const Player = require("../models/Player");
+const User = require("../models/User")
 
 module.exports = (socket) => {
   socket.on("joinSession", async ({ nickname, pin }) => {
@@ -29,9 +30,13 @@ module.exports = (socket) => {
 
       // Join and notify
       socket.join(`${session._id}-player`);
-      socket.to(session.hostSocket).emit("newPlayer", { nickname });
+
+      // FIXME:
+      const user = await User.findById(session.Host);
+      socket.to(user.hostSocket).emit("newPlayer", { nickname });
+
       socket.emit("joinedSession", {
-        message: "A player joined",
+        message: "You have joined the session",
         token: player._id,
         sessionId: session._id,
       });

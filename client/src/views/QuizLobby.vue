@@ -40,7 +40,7 @@ export default {
     };
   },
   async mounted() {
-    userSocket.on('joinedSession', (data) => {
+    userSocket.on('newPlayer', (data) => {
       console.log('Response: ', data);
       this.responseMessage = data.message;
     });

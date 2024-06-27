@@ -28,6 +28,7 @@ const deleteSessionHandler = require("./sockets/deleteSession");
 //const sendQuestion = require("./sockets/sendQuestion");
 
 app.use(cors()); // to allow cross origin requests
+
 app.use(bodyParser.json()); // to convert the request into JSON
 
 let mongoUrl =
