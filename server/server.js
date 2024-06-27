@@ -2,7 +2,6 @@ const express = require("express");
 const http = require("http");
 const cors = require("cors");
 const { Server } = require("socket.io");
-const socketEvents = require("./index");
 const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 
