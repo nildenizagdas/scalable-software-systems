@@ -60,7 +60,10 @@ const quizstore = reactive({
       },
 
       removeQuestion(index) {
-        this.quiz.Questionlist.splice(index, 1);
+        if (this.quiz.Questionlist.length > 1) {
+          this.quiz.Questionlist.splice(index, 1);
+        }
+        return;
       },
 
       //TODO: for more stable code, please add more validation...thx :*
@@ -99,6 +102,20 @@ const quizstore = reactive({
         if (this.quiz.Questionlist[questionindex].answers.length > 2) {
             this.quiz.Questionlist[questionindex].answers.splice(answerindex, 1);
         }
+      },
+
+      canDeleteAnswer(questionindex) {
+        if (this.quiz.Questionlist[questionindex].answers.length > 2) {
+          return true;
+        }
+        return false;
+      },
+
+      canAddAnswer(questionindex) {
+        if (this.quiz.Questionlist[questionindex].answers.length < 4) {
+          return true;
+        }
+        return false;
       },
 
       resetQuiz() {

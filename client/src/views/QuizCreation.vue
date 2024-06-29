@@ -1,52 +1,50 @@
 <template>
 <div class="main-body">
-  <div v-if="!user.name" class="quiz-creation">
+  <div v-if="!user.name" class="quiz-creation text-white">
     <p>You need to be logged in in order to create a quiz!</p>
   </div>
 
-  <div v-else class="quiz-creation font-krabby">
-    <h1>{{ edit_mode ? 'Editing Quiz' : 'Create Quiz' }}</h1>
+  <div v-else class="quiz-creation">
+    <h1 class="text-4xl text-center mb-4 font-krabby">{{ edit_mode ? 'Editing Quiz' : 'Create a Quiz' }}</h1>
 
-    <form @submit.prevent="submitQuiz">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 ">
-          <div class="form-group">
-            <label for="title" class="block">Title:</label>
-            <input type="text" v-model="quizstore.quiz.title" required class="w-full p-2 border rounded">
-          </div>
-          <div class="form-group">
-            <label for="read_time" class="block">Read Time (s):</label>
-            <input type="number" v-model="quizstore.read_time_global" @input="quizstore.updateReadTime()" required min="1" class="w-full p-2 border rounded">
-          </div>
+    <form @submit.prevent="submitQuiz" class="flex flex-col h-full">
+      <div class="w-4/5 mx-auto">
+        <div class="form-group">
+          <input type="text" v-model="quizstore.quiz.title" placeholder="Add Title..." required class="w-full p-2 border rounded">
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           <div class="form-group">
-            <label for="description" class="block">Description:</label>
-            <textarea v-model="quizstore.quiz.description" maxlength="500" required class="w-full p-2 border rounded resize-y"></textarea>
+            <textarea v-model="quizstore.quiz.description" maxlength="500" placeholder="Add Description..." required class="w-full p-2 border rounded resize-y"></textarea>
           </div>
           <div class="form-group">
+            <label for="read_time" class="block">Read Time (s):</label>
+            <input type="number" v-model="quizstore.read_time_global" @input="quizstore.updateReadTime()" required min="1" max="10000" class="w-full p-2 border rounded">
             <label for="answer_time" class="block">Answer Time (s):</label>
-            <input type="number" v-model="quizstore.answer_time_global" @input="quizstore.updateAnswerTime()" required min="1" class="w-full p-2 border rounded">
+            <input type="number" v-model="quizstore.answer_time_global" @input="quizstore.updateAnswerTime()" required min="1" max="10000" class="w-full p-2 border rounded">
           </div>
         </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-      <div v-for="(question, index) in quizstore.quiz.Questionlist" :key="index" class="question-group">
-        <questionCreation :questionIndex="index" />
-        <button @click.prevent="quizstore.removeQuestion(index)" :disabled="quizstore.quiz.Questionlist.length <= 1"
-          :class="{ 'disabled-button': quizstore.quiz.Questionlist.length <= 1, 'enabled-delete-button': quizstore.quiz.Questionlist.length > 1 }">
-          Delete Question
+      </div>
+      <div id="question-section" class="rounded-lg border border-gray-300 bg-white">
+        
+          <draggable :list="quizstore.quiz.Questionlist"
+          class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 gap-4 p-4">
+            <div v-for="(question, index) in quizstore.quiz.Questionlist" :key="index">
+              <questionCreation :questionIndex="index" />
+            </div>
+          </draggable>
+        
+        <button class="ml-2 mb-2 bg-blue-200 text-gray-600 hover:bg-blue-400 font-bold py-2 px-4 rounded" @click.prevent="quizstore.addQuestion()">
+          Add Question 
+          <font-awesome-icon :icon="['fas', 'circle-plus']" class="text-xl"/>
         </button>
       </div>
-      </div>
-
-      <button @click.prevent="quizstore.addQuestion()">Add Question</button>
-      &nbsp;
       
-      <button type="submit">{{this.edit_mode ? 'Save Changes' : 'Submit Quiz'}}</button>
+      <button class="mt-4 text-lg w-48 bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-4 rounded self-end" type="submit">{{this.edit_mode ? 'Save Changes' : 'Submit Quiz'}}</button>
 
       <!-- Error message box -->
-      <div v-if="error_message" :key="error_message_key" class="error-message">{{ error_message }}</div>
+      <div v-if="error_message" :key="error_message_key" class="error-msg">{{ error_message }}</div>
       <!-- Success message box -->
-      <div v-if="success_message" class="success-message">{{ success_message }}</div>
+      <div v-if="success_message" class="success-msg">{{ success_message }}</div>
     </form>
   </div>
 </div>
@@ -58,6 +56,7 @@ import axios from "axios";
 import { quizstore } from '../globalStorage.js';
 import { userStorage as user } from '../globalStorage.js'
 import { getCookie } from '../helpers.js'
+import { VueDraggableNext } from 'vue-draggable-next'
 
 export default {
   data() {
@@ -65,14 +64,18 @@ export default {
       error_message: '',
       error_message_key: 0,
       success_message: '',
-      edit_mode: false
+      edit_mode: false,
+      dragOptions: {
+        handle: '.drag-handle',
+      },
     };
   },
   setup() {
     return { quizstore, user };
   },
   components: {
-    questionCreation
+    questionCreation,
+    draggable: VueDraggableNext,
   },
   props: {
     user_name: String,
@@ -161,69 +164,31 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
 
 .main-body {
-  background-color: #F5F5DC;
-  width: 1500px;
+  /*background-color: #F5F5DC;
+  background-color: #FFF8DB;*/
+  background-color: #FFF6E9;
+  width: 65%;
   position: relative;
-  left: 50%;
-  transform: translateX(-50%);
+  display: flex;
+  justify-content: center; /* Centers horizontally */
+  align-items: center; /* Centers vertically */
+  border-radius: 0.5rem;
 }
 
 .quiz-creation {
   padding: 20px;
   margin: auto;
+  width: 100%;
 }
 
 .form-group {
   margin-bottom: 20px;
 }
 
-.question-group {
-  margin-bottom: 20px;
-  background-color: #FAF9F6;
-}
-
-button {
-  padding: 10px 20px;
-  background-color: #ffa500;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-button:hover {
-  background-color: #3700b3;
-}
-
-.enabled-delete-button {
-  background-color: #e53935;
-}
-
-.enabled-delete-button:hover {
-  background-color: #E10600;
-}
-
-.disabled-button {
-  background-color: #dddddd;
-  /* Grey background color */
-  color: #777777;
-  /* Dark grey text color */
-  cursor: not-allowed;
-  /* Cursor style */
-}
-
-.disabled-button:hover {
-  background-color: #dddddd;
-  /* Grey background color on hover */
-  color: #777777;
-  /* Dark grey text color on hover */
-}
-
 input[type="text"],
-input[type="number"],
 textarea {
   width: 100%;
   padding: 10px;
@@ -234,70 +199,17 @@ textarea {
 }
 
 textarea {
-  resize: vertical;
+  height: 250px;
+  resize: none;
 }
 
-.error-message {
-  color: white;
-  background-color: #e53935;
-  /* Red background color */
-  padding: 20px;
-  /* Increased padding */
-  border-radius: 10px;
-  /* Increased border radius */
-  position: fixed;
-  bottom: 20px;
-  /* Adjust as needed */
-  right: 20px;
-  /* Adjust as needed */
-  z-index: 999;
-  /* Ensure it's above other elements */
-  animation: slideInDown 0.5s ease forwards, fadeOut 5s ease forwards;
-  /* Animation */
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 16px;
 }
 
-.success-message {
-  color: white;
-  background-color: #43a047;
-  /* Green background color */
-  padding: 20px;
-  /* Increased padding */
-  border-radius: 10px;
-  /* Increased border radius */
-  position: fixed;
-  bottom: 20px;
-  /* Adjust as needed */
-  right: 20px;
-  /* Adjust as needed */
-  z-index: 999;
-  /* Ensure it's above other elements */
-  animation: slideInDown 0.5s ease forwards, fadeOut 5s ease forwards;
-  /* Animation */
-}
-
-@keyframes slideInDown {
-  0% {
-    opacity: 0;
-    transform: translateY(-50px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeOut {
-  0% {
-    opacity: 1;
-  }
-
-  90% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
 </style>
