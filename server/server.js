@@ -2,6 +2,7 @@ const express = require("express");
 const http = require("http");
 const cors = require("cors");
 const { Server } = require("socket.io");
+const { instrument } = require("@socket.io/admin-ui"); // Import the instrument function
 const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 
@@ -62,6 +63,9 @@ const io = new Server(server, {
     credentials: true,
   },
   allowEIO3: true, // false by default
+});
+instrument(io, {
+  auth: false, // Consider using 'auth: true' for production
 });
 
 const userNamespace = io.of("/user");
