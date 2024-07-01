@@ -69,6 +69,7 @@ export default {
       playerSocket.emit("joinSession", {
         pin: this.accessPin, // JSON.parse(localStorage.getItem('pin')),
         nickname: this.playerName,
+        socketId: playerSocket.id 
       });
 
       playerSocket.on("error", (error) => {

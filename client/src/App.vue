@@ -14,6 +14,7 @@
 <script>
 import NavBar from "./components/NavBar.vue";
 import { getCookie } from './helpers.js'
+
 import {userStorage as user} from './globalStorage.js'
 
 export default {
@@ -38,6 +39,9 @@ export default {
       user.setLoggedOut()
     }
     console.log('User:', user)
+   
+
+    
   }
 };
 </script>

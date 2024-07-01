@@ -98,10 +98,12 @@ export default {
       );
     },
     playQuiz() {
+      
       userSocket.emit(
         "startGame",
         {
           quiz_id: this.quiz_id,
+          socketId:userSocket.id
         },
         (response) => {
           if (response.success) {

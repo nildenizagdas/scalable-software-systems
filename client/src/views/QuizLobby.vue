@@ -54,16 +54,17 @@ export default {
     // Create QR Code
     var joinUrl = `http://localhost:8080/join/${this.pin}`;
     var canvas = document.getElementById("qr_code");
+    console.log("pls god")
+    userSocket.on("newPlayer", (data) => {
+      this.joinedPlayers.push(data.nickname);
+      console.log("New player joined:", data.nickname);
+    });
 
     QRCode.toCanvas(canvas, joinUrl, function (error) {
       if (error) console.error(error);
     });
 
-    userSocket.on("newPlayer", (data) => {
-      console.log("New player joined:", data);
-      this.joinedPlayers.push(data.player);
-      this.responseMessage = data.message;
-    });
+    
 
     // Optionally, you might want to emit an event to get the current players
     // userSocket.emit('getPlayers', { session_id: this.session_id }, (response) => {
