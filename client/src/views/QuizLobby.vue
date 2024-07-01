@@ -16,12 +16,8 @@
     <div class="joined-players">
       <h2>Players Joined:</h2>
       <ul v-if="joinedPlayers.length > 0" class="player-list">
-        <li
-          v-for="player in joinedPlayers"
-          :key="player.id"
-          class="player-item"
-        >
-          {{ player.name }}
+        <li v-for="player in joinedPlayers" :key="player" class="player-item">
+          {{ player }}
         </li>
       </ul>
       <p v-else>No players have joined yet</p>
@@ -64,7 +60,7 @@ export default {
       if (error) console.error(error);
     });
 
-    
+
 
     // Optionally, you might want to emit an event to get the current players
     // userSocket.emit('getPlayers', { session_id: this.session_id }, (response) => {

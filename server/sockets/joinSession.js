@@ -65,18 +65,13 @@ module.exports = (socket, userNamespace) => {
       }
 
       // Usage example
-      userNamespace.to(user.hostSocket).emit("newPlayer", { nickname });
+      //userNamespace.to(user.hostSocket).emit("newPlayer", { nickname });
       if (isSocketConnected(userNamespace, user.hostSocket)) {
         userNamespace.to(user.hostSocket).emit("newPlayer", { nickname });
       } else {
         console.log("Host socket not connected");
         socket.emit("error", { message: "Host not currently connected" });
       }
-      //socket.to(user.hostSocket).emit("newPlayer", { nickname });
-      // socket.to(user.hostSocket).emit("newPlayer", {
-      //   nickname,
-      // });
-      //io.of("/user").to(user.hostSocket).emit("newPlayer", { nickname });
 
       socket.emit("joinedSession", {
         message: "You have joined the session.",
