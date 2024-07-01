@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 
 module.exports = (socket) => {
   socket.on("startGame", async (data, callback) => {
-    const { quiz_id } = data;
+    const { quiz_id, socketId } = data;
     const { user_id } = socket.decoded;
 
     try {
@@ -32,8 +32,8 @@ module.exports = (socket) => {
       }
 
       user.isConnected = true;
-      user.hostSocket = socket.id;
-
+      user.hostSocket = socketId;
+      console.log(socketId);
       await user.save();
 
       const session = new Session({
@@ -43,7 +43,7 @@ module.exports = (socket) => {
         playerSocket: [],
       });
       await session.save();
-      socket.join(`${session._id}-host`);
+      socket.join(user_id);
 
       callback({
         success: true,

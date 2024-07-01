@@ -71,16 +71,28 @@ instrument(io, {
 const userNamespace = io.of("/user");
 const playerNamespace = io.of("/player");
 
+const userToPlayer = new Map();
+const playerToUser = new Map();
+
+// Player Namespace
 playerNamespace.on("connection", (socket) => {
-  joinSessionHandler(socket);
+  joinSessionHandler(socket, userNamespace);
+
+  socket.on("linkToUser", (userId) => {
+    const userSocketId = userToPlayer.get(userId);
+    playerToUser.set(socket.id, userSocketId);
+  });
 
   socket.on("disconnect", () => {
-    console.log("Client disconnected");
+    const userId = playerToUser.get(socket.id);
+    userToPlayer.delete(userId);
+    playerToUser.delete(socket.id);
+    console.log("Player Client disconnected");
   });
+
   socket.on("error", (err) => {
-    if (err && err.message === "unauthorized event") {
-      socket.disconnect();
-    }
+    console.error("Player namespace error:", err);
+    socket.disconnect();
   });
 });
 
@@ -98,12 +110,21 @@ userNamespace.on("connection", (socket) => {
   //sendQuestion(socket);
   //answerOptions(socket);
 
-  socket.on("disconnect", () => {
-    console.log("Client disconnected");
+  socket.on("linkToPlayer", (playerId) => {
+    userToPlayer.set(socket.id, playerId);
+    playerToUser.set(playerId, socket.id);
   });
+
+  socket.on("disconnect", () => {
+    const playerId = userToPlayer.get(socket.id);
+    userToPlayer.delete(socket.id);
+    playerToUser.delete(playerId);
+    console.log("User Client disconnected");
+  });
+
   socket.on("error", (err) => {
-    if (err && err.message === "unauthorized event") {
-      socket.disconnect();
-    }
+    console.error("User namespace error:", err);
+    socket.disconnect();
   });
 });
+module.exports = { userNamespace, playerNamespace };
