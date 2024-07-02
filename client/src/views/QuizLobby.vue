@@ -65,8 +65,6 @@ export default {
       if (error) console.error(error);
     });
 
-    
-
     // Optionally, you might want to emit an event to get the current players
     // userSocket.emit('getPlayers', { session_id: this.session_id }, (response) => {
     //   if (response.success) {
@@ -84,11 +82,18 @@ export default {
   methods: {
     startGame() {
       // userSocket.emit('sendQuestion', { sessionId: this.session_id });
-      //event to tell the player tge gane ist starting
-      this.$router.push({
-              path: "/host/" + this.session_id,
-              query: {  userId: this.userId },
-            });
+      userSocket.emit('startGame', { session_id: this.session_id } ,(response) => {
+        if (response.success) {
+          console.log(response.message);
+          this.$router.push({
+            path: "/host/" + this.session_id,
+            query: {  userId: this.userId },
+          });
+        } else {
+          console.error(response.message);
+        }
+      });
+
     },
     /* async loadQuiz() {
       try {

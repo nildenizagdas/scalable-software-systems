@@ -4,7 +4,7 @@ const User = require("../models/User");
 const mongoose = require("mongoose");
 
 module.exports = (socket) => {
-  socket.on("startGame", async (data, callback) => {
+  socket.on("startSession", async (data, callback) => {
     const { quiz_id, socketId } = data;
     const { user_id } = socket.decoded;
 

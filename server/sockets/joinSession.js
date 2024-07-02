@@ -65,7 +65,6 @@ module.exports = (socket, userNamespace) => {
       }
 
       // Usage example
-      //userNamespace.to(user.hostSocket).emit("newPlayer", { nickname });
       if (isSocketConnected(userNamespace, user.hostSocket)) {
         userNamespace.to(user.hostSocket).emit("newPlayer", { nickname });
       } else {

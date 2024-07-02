@@ -25,6 +25,11 @@ export default {
   created() {
     this.listenToQuestions();
   },
+  mounted() {
+    playerSocket.on("GameStart", (data) => {
+      console.log(data.message);
+    }); 
+  },
   methods: {
     listenToQuestions() {
       playerSocket.on('newQuestion', (data) => {

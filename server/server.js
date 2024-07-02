@@ -20,7 +20,8 @@ const app = express();
 //const reconnectPlayerHandler = require("./sockets/reconnect");
 //const disconnectHandler = require("./sockets/disconnect");
 const joinSessionHandler = require("./sockets/joinSession");
-const startGameHandler = require("./sockets/startSession");
+const startSessionHandler = require("./sockets/startSession");
+const startGameHandler = require("./sockets/startGame");
 const deleteSessionHandler = require("./sockets/deleteSession");
 const showResultHandler = require("./sockets/showResult");
 //const submitAnswerHandler = require("./sockets/submitAnswer");
@@ -103,7 +104,8 @@ userNamespace.use((socket, next) => {
 userNamespace.on("connection", (socket) => {
   //reconnectPlayerHandler(socket);
   //disconnectHandler(socket);
-  startGameHandler(socket);
+  startSessionHandler(socket);
+  startGameHandler(socket, playerNamespace);
   deleteSessionHandler(socket);
   showResultHandler(socket);
   //submitAnswerHandler(socket);
@@ -127,4 +129,3 @@ userNamespace.on("connection", (socket) => {
     socket.disconnect();
   });
 });
-module.exports = { userNamespace, playerNamespace };

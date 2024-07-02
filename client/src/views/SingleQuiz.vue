@@ -100,7 +100,7 @@ export default {
     playQuiz() {
       
       userSocket.emit(
-        "startGame",
+        "startSession",
         {
           quiz_id: this.quiz_id,
           socketId:userSocket.id
