@@ -3,50 +3,39 @@
     <RouterLink to="/" class="pagetitle">Quiz Qualle</RouterLink>
 
     <div v-if="user.loggedIn">
-
       <RouterLink to="/mine">My Quizzes</RouterLink>
-      
       <RouterLink to="/create">Create Quiz</RouterLink>
-  
       <a class="user_management" @click="logout">Logout</a>
-
       <RouterLink to="/mine" class="user_management">
         <u>{{ user.name }}</u>
       </RouterLink>
     </div>
     <div v-else>
-      <a class="user_management" @click="showRegister">Register</a>
-      <Register :rvisible="register_visible" @close="closeRegister"></Register>
+      <div class="dropdown" @mouseover="showDropdown" @mouseleave="hideDropdown">
+        <button class="dropbtn">Menu 
+          <i class="fa fa-caret-down"></i>
+        </button>
+        <div class="dropdown-content" v-if="dropdownVisible">
+          <a @click="showRegister">Register</a>
+          <Register :rvisible="register_visible" @close="closeRegister"></Register>
 
-      <a class="user_management" @click="showLogin">Login</a>
-      <Login :lvisible="login_visible" @close="closeLogin"></Login>
-    </div>
-
-    <!-- 
-    <div class="dropdown" @mouseover="showDropdown" @mouseleave="hideDropdown">
-      <button class="dropbtn">Menu 
-        <i class="fa fa-caret-down"></i>
-      </button>
-      <div class="dropdown-content" v-if="dropdownVisible">
-        <a href="#link1">Link 1</a>
-        <a href="#link2">Link 2</a>
-        <a href="#link3">Link 3</a>
+          <a @click="showLogin">Login</a>
+          <Login :lvisible="login_visible" @close="closeLogin"></Login>
+        </div>
       </div>
-    </div>  
-    -->
+    </div>
   </div>
 </template>
 
 <script>
-const axios = require('axios');
-
-import Register from './RegisterField.vue'
-import Login from './LoginField.vue'
-import { getCookie, deleteCookie } from '../helpers.js'
-import {userStorage as user} from '../globalStorage.js'
+import axios from 'axios';
+import Register from './RegisterField.vue';
+import Login from './LoginField.vue';
+import { getCookie, deleteCookie } from '../helpers.js';
+import { userStorage as user } from '../globalStorage.js';
 
 export default {
-  components:{
+  components: {
     Register,
     Login
   },
@@ -63,20 +52,19 @@ export default {
   methods: {
     async logout() {
       try {
-        var res = await axios.get('/api/logout', {
+        const res = await axios.get('/api/logout', {
           headers: { 'authorization': `Bearer ${getCookie('token')}` }
-        })
-        console.log('Respose received:', res.data);
+        });
+        console.log('Response received:', res.data);
 
-        if (res.status == 200) {
-          deleteCookie('token')
-          deleteCookie('username')
-          user.setLoggedOut()
+        if (res.status === 200) {
+          deleteCookie('token');
+          deleteCookie('username');
+          user.setLoggedOut();
           /* // Redirect to home page
-          this.$router.push({name: 'HomePage'}) */
+          this.$router.push({ name: 'HomePage' }); */
         }
-      }
-      catch (error) {
+      } catch (error) {
         console.error(error.response.data);
       }
     },
@@ -138,7 +126,7 @@ body {
 }
 
 .dropdown {
-  float: left;
+  float: right;
   overflow: hidden;
 }
 
@@ -155,7 +143,7 @@ body {
 }
 
 .dropdown-content {
-  display: block;
+  display: none;
   position: absolute;
   background-color: #f9f9f9;
   min-width: 160px;
@@ -174,6 +162,10 @@ body {
 
 .dropdown-content a:hover {
   background-color: #ddd;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
 }
 
 .dropdown:hover .dropbtn {
