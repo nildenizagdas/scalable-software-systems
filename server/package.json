@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "Kommentar:": "Mit --prefix ../client/ wird der Befehl im client Ordner ausgeführt",
-    "dev_client_build": "npm run build --prefix ../client/",
+    "client_build": "npm run build --prefix ../client/",
     "dev_client": "npm run serve --prefix ../client/",
     "dev_server": "nodemon server.js --ignore ../client/",
     "dev": "concurrently \"npm run dev_server\" \"npm run dev_client\"",

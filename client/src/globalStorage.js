@@ -20,17 +20,7 @@ const quizstore = reactive({
     title: "",
     description: "",
     creator_name: "",
-    questions: [
-      {
-        read_time: 0,
-        answer_time: 0,
-        question: "",
-        answers: [
-          { text: "", isCorrect: false },
-          { text: "", isCorrect: false },
-        ],
-      },
-    ],
+    questions: [],
   },
   read_time_global: 15,
   answer_time_global: 30,
@@ -57,10 +47,14 @@ const quizstore = reactive({
         { text: "", isCorrect: false },
       ],
     });
+    console.log("this.quiz.questions", this.quiz.questions);
   },
 
   removeQuestion(index) {
-    this.quiz.questions.splice(index, 1);
+    if (this.quiz.questions.length > 1) {
+      this.quiz.questions.splice(index, 1);
+    }
+    return;
   },
 
   //TODO: for more stable code, please add more validation...thx :*
@@ -113,6 +107,20 @@ const quizstore = reactive({
     }
   },
 
+  canDeleteAnswer(questionindex) {
+    if (this.quiz.questions[questionindex].answers.length > 2) {
+      return true;
+    }
+    return false;
+  },
+
+  canAddAnswer(questionindex) {
+    if (this.quiz.questions[questionindex].answers.length < 4) {
+      return true;
+    }
+    return false;
+  },
+
   resetQuiz() {
     this.read_time_global = 15;
     this.answer_time_global = 30;
@@ -120,20 +128,9 @@ const quizstore = reactive({
       title: "",
       description: "",
       creator_name: "",
-      questions: [
-        {
-          read_time: 0,
-          answer_time: 0,
-          question: "",
-          answers: [
-            { text: "", isCorrect: false },
-            { text: "", isCorrect: false },
-          ],
-        },
-      ],
+      questions: [],
     };
   },
 });
 
 export { userStorage, quizstore };
-
