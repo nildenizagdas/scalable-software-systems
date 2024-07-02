@@ -9,7 +9,6 @@ module.exports = (socket) => {
     const { user_id } = socket.decoded;
 
     try {
-      console.log("start game quiz id", quiz_id);
       if (!mongoose.Types.ObjectId.isValid(user_id)) {
         callback({
           success: false,
