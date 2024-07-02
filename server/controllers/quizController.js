@@ -43,6 +43,7 @@ const createQuiz = async (req, res) => {
           .status(403)
           .json({ message: "Quiz was already played, can't be edited" });
       }
+      //i dont wanna do that
       await Question.deleteMany({
         _id: { $in: quiz.questions },
       });
@@ -61,6 +62,7 @@ const createQuiz = async (req, res) => {
     }
 
     for (let question of questions) {
+      console.log("the question is:", question);
       quiz = await addQuestion(quiz, question); // Ensure we await adding each question
     }
 

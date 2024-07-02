@@ -22,9 +22,9 @@ const app = express();
 const joinSessionHandler = require("./sockets/joinSession");
 const startGameHandler = require("./sockets/startSession");
 const deleteSessionHandler = require("./sockets/deleteSession");
-//const showResultHandler = require("./sockets/showResult");
+const showResultHandler = require("./sockets/showResult");
 //const submitAnswerHandler = require("./sockets/submitAnswer");
-//const answerOptions = require("./sockets/answerOptions");
+const answerOptions = require("./sockets/answerOptions");
 const sendQuestion = require("./sockets/sendQuestion");
 
 app.use(cors()); // to allow cross origin requests
@@ -105,10 +105,10 @@ userNamespace.on("connection", (socket) => {
   //disconnectHandler(socket);
   startGameHandler(socket);
   deleteSessionHandler(socket);
-  //showResultHandler(socket);
+  showResultHandler(socket);
   //submitAnswerHandler(socket);
   sendQuestion(socket);
-  //answerOptions(socket);
+  answerOptions(socket);
 
   socket.on("linkToPlayer", (playerId) => {
     userToPlayer.set(socket.id, playerId);

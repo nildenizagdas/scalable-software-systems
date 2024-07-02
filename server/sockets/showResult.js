@@ -77,6 +77,7 @@ module.exports = (socket) => {
 
       io.to(`${sessionId}-host`).emit("Result", {
         message: "Result for the question",
+        rank,
         correct_answers,
         anwers,
       });

@@ -1,5 +1,6 @@
 const Session = require("../models/Session");
 const Quiz = require("../models/Quiz");
+const Question = require("../models/Question");
 module.exports = (socket) => {
   socket.on("sendQuestion", async (data) => {
     console.log("here we go");
@@ -25,10 +26,14 @@ module.exports = (socket) => {
         return;
       }
 
-      const question = quiz.questions[index];
-      const question_text = question.question_text;
+      questionID = quiz.questions[index];
+      question = await Question.findById(questionID);
+      if (!question) {
+        console.log("fuck me");
+      }
+      console.log(question);
+      const question_text = question.question;
       const read_time = question.read_time;
-      console.log("question text", question_text);
 
       socket.emit("newQuestion", {
         message: "Next Question",

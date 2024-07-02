@@ -19,7 +19,7 @@ module.exports = (socket) => {
     }
 
     const submission_time = Date.now();
-    const responseStartTime = questionTimestamps[sessionId];
+    const responseStartTime = session.AnswerTime;
     const time = submission_time - responseStartTime;
     //
     const quiz = await Quiz.findById(session.Quiz);

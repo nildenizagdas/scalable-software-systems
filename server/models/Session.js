@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const crypto = require("crypto");
+const { type } = require("os");
 
 function generatePIN() {
   const pinLength = 6;
@@ -39,6 +40,9 @@ const SessionSchema = new mongoose.Schema({
     type: Number,
     default: generatePIN(),
     unique: true,
+  },
+  AnswerTime: {
+    type: Date,
   },
   Players: [
     {
