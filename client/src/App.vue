@@ -4,18 +4,16 @@
   </header>
 
   <body class="bg-custom min-h-screen flex items-center justify-center">
-  <div class="main">
     <!-- HERE THE SUBPAGES ARE EMBEDDED -->
     <RouterView />
-  </div>
   </body>
 </template>
 
 <script>
 import NavBar from "./components/NavBar.vue";
-import { getCookie } from './helpers.js'
+import { getCookie } from "./helpers.js";
 
-import {userStorage as user} from './globalStorage.js'
+import { userStorage as user } from "./globalStorage.js";
 
 export default {
   name: "App",
@@ -25,71 +23,72 @@ export default {
     };
   },
   components: {
-    NavBar
+    NavBar,
   },
   setup() {
-    return { user }
+    return { user };
   },
   async mounted() {
-    let cookieUsername = getCookie('username')
-    console.log('Cookie username:', cookieUsername)
+    let cookieUsername = getCookie("username");
+    console.log("Cookie username:", cookieUsername);
     if (cookieUsername) {
-      user.setLoggedIn(cookieUsername)
+      user.setLoggedIn(cookieUsername);
     } else {
-      user.setLoggedOut()
+      user.setLoggedOut();
     }
-    console.log('User:', user)
-   
-
-    
-  }
+    console.log("User:", user);
+  },
 };
 </script>
 
 <style>
-
+/* adds spongebob flower background image */
 .bg-custom {
-  background-image: url('assets/sponge4k.jpg'), linear-gradient(to bottom, transparent, #050c9c);
+  background-image: url("assets/sponge4k.jpg"),
+    linear-gradient(to bottom, transparent, #050c9c);
   background-size: cover;
-  background-repeat: no-repeat; 
+  background-repeat: no-repeat;
   background-attachment: fixed;
   background-position: center;
 }
 
-.main {
-  margin: 0 auto;
-  margin-top: 1rem;
-  max-width: 800px;
-  padding: 20px;
-  /*background-color: #F1F0E8;
-  border: 1px solid #ccc;*/
-  border-radius: 4px;
-}
+/* global Button styling */
 
-.form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-h3 {
-  font-size: 22px;
-  font-weight: bold;
-  text-align: center;
-}
-
-/* Buttons */
-
-.btn {
+.default-btn {
+  background-color: #ffa500;
   color: white;
-  padding: 10px;
-  margin: 5px;
-  cursor: pointer;
+  padding: 10px 10px;
   border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.default-btn:hover {
+  background-color: yellow;
 }
 
 .delete-btn {
-  background-color: #f44336;
+  background-color: #e53935;
+}
+
+.delete-btn:hover {
+  background-color: #e10600;
+}
+
+.disabled-btn {
+  background-color: #dddddd;
+  /* Grey background color */
+  color: #777777;
+  /* Dark grey text color */
+  cursor: not-allowed;
+  /* Cursor style */
+}
+
+.disabled-btn:hover {
+  background-color: #dddddd;
+  /* Grey background color on hover */
+  color: #777777;
+  /* Dark grey text color on hover */
 }
 
 .edit-btn {
@@ -97,7 +96,134 @@ h3 {
 }
 
 .play-btn {
-  background-color: #008000;
+  background-color: #dbdbdb;
 }
 
+.error-msg {
+  color: white;
+  background-color: #e53935;
+  /* Red background color */
+  padding: 20px;
+  /* Increased padding */
+  border-radius: 10px;
+  /* Increased border radius */
+  position: fixed;
+  bottom: 20px;
+  /* Adjust as needed */
+  right: 20px;
+  /* Adjust as needed */
+  z-index: 999;
+  /* Ensure it's above other elements */
+  animation: slideInDown 0.5s ease forwards, fadeOut 5s ease forwards;
+  /* Animation */
+}
+
+.success-msg {
+  color: white;
+  background-color: #43a047;
+  /* Green background color */
+  padding: 20px;
+  /* Increased padding */
+  border-radius: 10px;
+  /* Increased border radius */
+  position: fixed;
+  bottom: 20px;
+  /* Adjust as needed */
+  right: 20px;
+  /* Adjust as needed */
+  z-index: 999;
+  /* Ensure it's above other elements */
+  animation: slideInDown 0.5s ease forwards, fadeOut 5s ease forwards;
+  /* Animation */
+}
+
+@keyframes slideInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.error-msg {
+  color: white;
+  background-color: #e53935;
+  /* Red background color */
+  padding: 20px;
+  /* Increased padding */
+  border-radius: 10px;
+  /* Increased border radius */
+  position: fixed;
+  bottom: 20px;
+  /* Adjust as needed */
+  right: 20px;
+  /* Adjust as needed */
+  z-index: 999;
+  /* Ensure it's above other elements */
+  animation: slideInDown 0.5s ease forwards, fadeOut 5s ease forwards;
+  /* Animation */
+}
+
+.success-msg {
+  color: white;
+  background-color: #43a047;
+  /* Green background color */
+  padding: 20px;
+  /* Increased padding */
+  border-radius: 10px;
+  /* Increased border radius */
+  position: fixed;
+  bottom: 20px;
+  /* Adjust as needed */
+  right: 20px;
+  /* Adjust as needed */
+  z-index: 999;
+  /* Ensure it's above other elements */
+  animation: slideInDown 0.5s ease forwards, fadeOut 5s ease forwards;
+  /* Animation */
+}
+
+@keyframes slideInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
 </style>
