@@ -45,6 +45,7 @@ export default {
     return {
       quiz_id: this.$route.params.quiz_id,
       pin: this.$route.query.pin,
+      userId:this.$route.query.token,
       session_id: this.$route.query.session_id,
       joinedPlayers: [],
       responseMessage: "",
@@ -82,7 +83,12 @@ export default {
   },
   methods: {
     startGame() {
-      alert("Starting game... (Work in Progress)");
+      userSocket.emit('sendQuestion', { sessionId: this.session_id });
+      //event to tell the player tge gane ist starting
+      this.$router.push({
+              path: "/host/" + this.session_id,
+              query: {  userId: this.userId },
+            });
     },
     /* async loadQuiz() {
       try {

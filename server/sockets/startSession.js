@@ -33,7 +33,6 @@ module.exports = (socket) => {
 
       user.isConnected = true;
       user.hostSocket = socketId;
-      console.log(socketId);
       await user.save();
 
       const session = new Session({

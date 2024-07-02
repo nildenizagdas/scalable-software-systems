@@ -25,7 +25,7 @@ const deleteSessionHandler = require("./sockets/deleteSession");
 //const showResultHandler = require("./sockets/showResult");
 //const submitAnswerHandler = require("./sockets/submitAnswer");
 //const answerOptions = require("./sockets/answerOptions");
-//const sendQuestion = require("./sockets/sendQuestion");
+const sendQuestion = require("./sockets/sendQuestion");
 
 app.use(cors()); // to allow cross origin requests
 
@@ -107,7 +107,7 @@ userNamespace.on("connection", (socket) => {
   deleteSessionHandler(socket);
   //showResultHandler(socket);
   //submitAnswerHandler(socket);
-  //sendQuestion(socket);
+  sendQuestion(socket);
   //answerOptions(socket);
 
   socket.on("linkToPlayer", (playerId) => {

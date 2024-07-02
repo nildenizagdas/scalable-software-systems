@@ -59,6 +59,12 @@ const routes = [
     props: true,
     component: () => import("./views/QuizLobby.vue"),
   },
+  {
+    path: "/host/:sessionId",
+    name: "HostGame",
+    props: true,
+    component: () => import("./views/HostGame.vue"),
+  },
 
   // Catch all 404
   {

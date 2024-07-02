@@ -110,7 +110,7 @@ export default {
             console.log("Received response from server:", response);
             this.$router.push({
               path: "/lobby/" + this.quiz_id,
-              query: { pin: response.pin, session_id: response.session_id },
+              query: { pin: response.pin, session_id: response.session_id, userId: response.token},
             });
           } else {
             this.errorMessage = response.message;

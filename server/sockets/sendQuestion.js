@@ -2,6 +2,7 @@ const Session = require("../models/Session");
 const Quiz = require("../models/Quiz");
 module.exports = (socket) => {
   socket.on("sendQuestion", async (data) => {
+    console.log("here we go");
     const { sessionId } = data;
     try {
       //todo check if request is from Host
@@ -27,16 +28,17 @@ module.exports = (socket) => {
       const question = quiz.questions[index];
       const question_text = question.question_text;
       const read_time = question.read_time;
+      console.log("question text", question_text);
 
-      io.to(`${sessionId} - host`).emit("newQuestion", {
+      socket.emit("newQuestion", {
         message: "Next Question",
         question_text,
         read_time,
       });
-      io.to(`${sessionId}-player`).emit("reading_Time", {
-        message: "Time for reading the question",
-        read_time,
-      });
+      // io.to(`${sessionId}-player`).emit("reading_Time", {
+      //   message: "Time for reading the question",
+      //   read_time,
+      // });
     } catch (error) {
       console.error("Error sending question:", error);
       socket.emit("error", {
