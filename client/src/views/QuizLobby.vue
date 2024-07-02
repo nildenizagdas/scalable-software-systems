@@ -18,10 +18,10 @@
       <ul v-if="joinedPlayers.length > 0" class="player-list">
         <li
           v-for="player in joinedPlayers"
-          :key="player.id"
+          :key="player"
           class="player-item"
         >
-          {{ player.name }}
+          {{ player }}
         </li>
       </ul>
       <p v-else>No players have joined yet</p>
