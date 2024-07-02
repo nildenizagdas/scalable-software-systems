@@ -1,3 +1,4 @@
+const Quiz = require("../models/Quiz");
 const Session = require("../models/Session");
 const User = require("../models/User");
 const mongoose = require("mongoose");
@@ -8,6 +9,7 @@ module.exports = (socket) => {
     const { user_id } = socket.decoded;
 
     try {
+      console.log("start game quiz id", quiz_id);
       if (!mongoose.Types.ObjectId.isValid(user_id)) {
         callback({
           success: false,

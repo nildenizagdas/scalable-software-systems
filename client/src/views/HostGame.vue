@@ -27,9 +27,10 @@ export default {
     return {
       userId: this.$route.query.userId,
       question: {},
+      answers:{},
       timeLeft: 0,
       rank:{},
-      currentStage: 'waiting',  // can be 'waiting', 'question', 'answer', 'result'
+      currentStage: 'result',  // can be 'waiting', 'question', 'answer', 'result'
     };
   },
   mounted() {
@@ -43,6 +44,7 @@ export default {
     userSocket.on('newAnswers', (data) => {
       this.currentStage = 'answer';
       this.timeLeft = data.answer_time;
+      this.answers =data.answer_text
       this.startTimer();
     });
 

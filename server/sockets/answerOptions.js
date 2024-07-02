@@ -1,5 +1,6 @@
 const Session = require("../models/Session");
 const Quiz = require("../models/Quiz");
+const Question = require("../models/Question");
 module.exports = (socket) => {
   socket.on("showAnswerOptions", async (data) => {
     const { sessionId } = data;
@@ -32,8 +33,8 @@ module.exports = (socket) => {
       const answer_text = question.answer_text;
       const answer_time = question.answer_time;
       await session.save();
-
-      io.emit("newAnswers", {
+      console.log("sending Answers");
+      socket.emit("newAnswers", {
         message: "Answers",
         answer_text,
         answer_time,
