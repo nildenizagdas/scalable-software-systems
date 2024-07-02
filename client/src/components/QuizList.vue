@@ -1,5 +1,5 @@
 <template>
-  <div class="quiz-list p-4 bg-blue-100 font-krabby">
+  <div class="quiz-list p-4 font-krabby">
     <input v-model="searchQuery" type="text" placeholder="Search quizzes..." class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
     <div v-if="filteredQuizzes.length === 0" class="error-message text-center text-red-500 text-lg">
       No quizzes found.

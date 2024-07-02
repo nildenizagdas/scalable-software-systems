@@ -1,24 +1,28 @@
 <template>
-  <h1 class="quiz-title">Join a quiz</h1>
-  <div v-if="!pin && !pinEntered">
-    Enter Game PIN:
-    <input
-      v-model="accessPin"
-      type="text"
-      placeholder="Game PIN"
-      class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full"
-    />
-    <button class="btn play-btn" @click="enterPin()">Continue</button>
-  </div>
-  <div v-else>
-    Choose a Name:
-    <input
-      v-model="playerName"
-      type="text"
-      placeholder="Player Name"
-      class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full"
-    />
-    <button class="btn play-btn" @click="emitJoinSession()">Join!</button>
+  <div class="main-body">
+    <h1 class="text-4xl text-center mb-4 font-krabby">Join a quiz</h1>
+    <div v-if="!pin && !pinEntered">
+      Enter Game PIN:
+      <input
+        v-model="accessPin"
+        type="text"
+        placeholder="Game PIN"
+        class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full"
+      />
+      <button class="default-btn play-btn" @click="enterPin()">Continue</button>
+    </div>
+    <div v-else>
+      Choose a Name:
+      <input
+        v-model="playerName"
+        type="text"
+        placeholder="Player Name"
+        class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full"
+      />
+      <button class="default-btn play-btn" @click="emitJoinSession()">
+        Join!
+      </button>
+    </div>
   </div>
 </template>
 
@@ -69,7 +73,7 @@ export default {
       playerSocket.emit("joinSession", {
         pin: this.accessPin, // JSON.parse(localStorage.getItem('pin')),
         nickname: this.playerName,
-        socketId: playerSocket.id 
+        socketId: playerSocket.id,
       });
 
       playerSocket.on("error", (error) => {

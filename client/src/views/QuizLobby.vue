@@ -1,6 +1,8 @@
 <template>
   <div class="quiz-lobby">
-    <h1 class="quiz-title">Welcome to the Quiz Lobby</h1>
+    <h1 class="text-4xl text-center mb-4 font-krabby">
+      Welcome to the Quiz Lobby
+    </h1>
 
     <div class="quiz-details">
       <div>
@@ -41,7 +43,7 @@ export default {
     return {
       quiz_id: this.$route.params.quiz_id,
       pin: this.$route.query.pin,
-      userId:this.$route.query.token,
+      userId: this.$route.query.token,
       session_id: this.$route.query.session_id,
       joinedPlayers: [],
       responseMessage: "",
@@ -51,7 +53,7 @@ export default {
     // Create QR Code
     var joinUrl = `http://localhost:8080/join/${this.pin}`;
     var canvas = document.getElementById("qr_code");
-    console.log("pls god")
+    console.log("pls god");
     userSocket.on("newPlayer", (data) => {
       this.joinedPlayers.push(data.nickname);
       console.log("New player joined:", data.nickname);
@@ -60,8 +62,6 @@ export default {
     QRCode.toCanvas(canvas, joinUrl, function (error) {
       if (error) console.error(error);
     });
-
-
 
     // Optionally, you might want to emit an event to get the current players
     // userSocket.emit('getPlayers', { session_id: this.session_id }, (response) => {
@@ -79,12 +79,12 @@ export default {
   },
   methods: {
     startGame() {
-      userSocket.emit('sendQuestion', { sessionId: this.session_id });
+      userSocket.emit("sendQuestion", { sessionId: this.session_id });
       //event to tell the player tge gane ist starting
       this.$router.push({
-              path: "/host/" + this.session_id,
-              query: {  userId: this.userId },
-            });
+        path: "/host/" + this.session_id,
+        query: { userId: this.userId },
+      });
     },
     /* async loadQuiz() {
       try {

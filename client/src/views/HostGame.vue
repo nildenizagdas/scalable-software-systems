@@ -1,18 +1,22 @@
 <template>
-  <div>
-    <h1>Current Question</h1>
-    <div v-if="currentStage === 'question'">
-      <div>{{ question.text }}</div>
-      <div>Time left: {{ timeLeft }}</div>
-    </div>
-    <div v-if="currentStage === 'answer'">
-      <div>{{ question.text }}</div>
-      <!-- Display answers here -->
-      <div>Time left: {{ timeLeft }}</div>
-    </div>
-    <div v-if="currentStage === 'result'">
-      <!-- Display leaderboard or results here -->
-      <button v-if="currentStage === 'result'" @click="nextQuestion">Next Question</button>
+  <div class="main-body">
+    <div>
+      <h1>Current Question</h1>
+      <div v-if="currentStage === 'question'">
+        <div>{{ question.text }}</div>
+        <div>Time left: {{ timeLeft }}</div>
+      </div>
+      <div v-if="currentStage === 'answer'">
+        <div>{{ question.text }}</div>
+        <!-- Display answers here -->
+        <div>Time left: {{ timeLeft }}</div>
+      </div>
+      <div v-if="currentStage === 'result'">
+        <!-- Display leaderboard or results here -->
+        <button v-if="currentStage === 'result'" @click="nextQuestion">
+          Next Question
+        </button>
+      </div>
     </div>
   </div>
 </template>
@@ -21,34 +25,34 @@
 import { userSocket } from "../socket";
 
 export default {
-  name: 'HostGame',
-  props: ['sessionId'],
+  name: "HostGame",
+  props: ["sessionId"],
   data() {
     return {
       userId: this.$route.query.userId,
       question: {},
       timeLeft: 0,
-      rank:{},
-      currentStage: 'waiting',  // can be 'waiting', 'question', 'answer', 'result'
+      rank: {},
+      currentStage: "waiting", // can be 'waiting', 'question', 'answer', 'result'
     };
   },
   mounted() {
-    userSocket.on('newQuestion', (data) => {
+    userSocket.on("newQuestion", (data) => {
       this.question = { text: data.question_text };
       this.timeLeft = data.read_time;
-      this.currentStage = 'question';
+      this.currentStage = "question";
       this.startTimer();
     });
 
-    userSocket.on('newAnswers', (data) => {
-      this.currentStage = 'answer';
+    userSocket.on("newAnswers", (data) => {
+      this.currentStage = "answer";
       this.timeLeft = data.answer_time;
       this.startTimer();
     });
 
-    userSocket.on('Result', (data) => {
-      this.currentStage = 'result';
-      this.rank=data.rank
+    userSocket.on("Result", (data) => {
+      this.currentStage = "result";
+      this.rank = data.rank;
     });
 
     userSocket.on("error", (error) => {
@@ -58,8 +62,8 @@ export default {
   },
   methods: {
     nextQuestion() {
-      userSocket.emit('sendQuestion', { sessionId: this.sessionId });
-      this.currentStage = 'waiting'; // Optionally show a loading or waiting message
+      userSocket.emit("sendQuestion", { sessionId: this.sessionId });
+      this.currentStage = "waiting"; // Optionally show a loading or waiting message
     },
     startTimer() {
       if (this.timer) clearInterval(this.timer);
@@ -68,22 +72,22 @@ export default {
           this.timeLeft -= 1;
         } else {
           clearInterval(this.timer);
-          if (this.currentStage === 'question') {
-            userSocket.emit('showAnswerOptions', { sessionId: this.sessionId });
-          } else if (this.currentStage === 'answer') {
-            userSocket.emit('showResult', { sessionId: this.sessionId });
+          if (this.currentStage === "question") {
+            userSocket.emit("showAnswerOptions", { sessionId: this.sessionId });
+          } else if (this.currentStage === "answer") {
+            userSocket.emit("showResult", { sessionId: this.sessionId });
           }
         }
       }, 1000);
-    }
+    },
   },
   beforeUnmount() {
     if (this.timer) clearInterval(this.timer);
-  }
+  },
 };
 </script>
 
-  <!-- <script>
+<!-- <script>
   import { userSocket } from "../socket";
   export default {
     name: 'HostGame',
@@ -110,4 +114,3 @@ export default {
     
   };
   </script> -->
-  

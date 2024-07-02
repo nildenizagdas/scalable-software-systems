@@ -1,41 +1,36 @@
 <template>
-  
-  
-  <p></p>
+  <div class="main-body">
+    <h1 class="text-4xl text-center mb-4 font-krabby">Available Quizzes</h1>
 
-  <h2>Available Quizzes</h2>
-  <QuizList :quizzes="quizzes"></QuizList>
+    <QuizList :quizzes="quizzes"></QuizList>
+  </div>
 </template>
-
 
 <script>
 // import axios from "axios";
 import API from "../api";
-import QuizList from '../components/QuizList.vue';
+import QuizList from "../components/QuizList.vue";
 
 export default {
-  name: 'HomePage',
+  name: "HomePage",
   components: {
-    QuizList
+    QuizList,
   },
-  data() { 
+  data() {
     return {
       quizzes: [],
-    }
+    };
   },
   async mounted() {
     try {
       const response = await API.get("/allQuizzes");
-      console.log(response)
+      console.log(response);
       this.quizzes = response.data;
     } catch (error) {
       console.error(error);
     }
-  }
-}
+  },
+};
 </script>
 
-
-<style scoped>
-
-</style>
+<style scoped></style>

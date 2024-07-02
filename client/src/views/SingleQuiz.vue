@@ -1,54 +1,64 @@
 <template>
-  <div>
-    <h1 class="quiz-title">{{ quiz.title }}</h1>
+  <div class="main-body">
+    <div>
+      <h1 class="text-4xl text-center mb-4 font-krabby">
+        {{ quiz.title }}
+      </h1>
 
-    <div v-if="isOwner">
-      <h3><RouterLink :to="'/user/' + user_name">Your</RouterLink> quiz</h3>
-    </div>
-    <div v-else>
-      <h3>
-        <u
-          ><RouterLink :to="'/user/' + user_name">{{
-            user_name
-          }}</RouterLink></u
-        >'s quiz
-      </h3>
-    </div>
+      <div v-if="isOwner">
+        <h3><RouterLink :to="'/user/' + user_name">Your</RouterLink> quiz</h3>
+      </div>
+      <div v-else>
+        <h3>
+          <u
+            ><RouterLink :to="'/user/' + user_name">{{
+              user_name
+            }}</RouterLink></u
+          >'s quiz
+        </h3>
+      </div>
 
-    <b>Description:</b>
-    <p>{{ quiz.description }}</p>
-    <b>Questions:</b>
-    <div class="question-list">
-      <ul>
-        <li v-for="question in quiz.questions" :key="question._id">
-          <div class="question">
-            <button class="question-btn" @click="toggleAnswers(question)">
-              <b>{{ question.question }}</b>
-            </button>
-            <ul v-if="question.showAnswers">
-              <li v-for="answer in question.answers" :key="answer._id">
-                <span v-if="answer.isCorrect" class="answer-correct">✅</span>
-                <span v-else>❌</span>
-                &nbsp;
-                <span>{{ answer.text }}</span>
-              </li>
-            </ul>
-          </div>
-        </li>
-      </ul>
-    </div>
+      <b>Description:</b>
+      <p>{{ quiz.description }}</p>
+      <b>Questions:</b>
+      <div class="question-list">
+        <ul>
+          <li v-for="question in quiz.questions" :key="question._id">
+            <div class="question">
+              <button class="question-btn" @click="toggleAnswers(question)">
+                <b>{{ question.question }}</b>
+              </button>
+              <ul v-if="question.showAnswers">
+                <li v-for="answer in question.answers" :key="answer._id">
+                  <span v-if="answer.isCorrect" class="answer-correct">✅</span>
+                  <span v-else>❌</span>
+                  &nbsp;
+                  <span>{{ answer.text }}</span>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
 
-    <p></p>
-    <div v-if="isOwner">
-      <button class="btn play-btn" @click="playQuiz()">Play Quiz</button>
-      <button class="btn edit-btn" @click="editQuiz()">Edit Quiz</button>
-      <button class="btn delete-btn" @click="deleteQuiz()">DELETE QUIZ</button>
-    </div>
+      <p></p>
+      <div v-if="isOwner">
+        <button class="default-btn play-btn" @click="playQuiz()">
+          Play Quiz
+        </button>
+        <button class="default-btn edit-btn" @click="editQuiz()">
+          Edit Quiz
+        </button>
+        <button class="default-btn delete-btn" @click="deleteQuiz()">
+          DELETE QUIZ
+        </button>
+      </div>
 
-    <div v-if="responseMessage" class="response-message">
-      {{ responseMessage }}
+      <div v-if="responseMessage" class="response-message">
+        {{ responseMessage }}
+      </div>
+      <div v-if="errorMessage" class="error-message">{{ errorMessage }}</div>
     </div>
-    <div v-if="errorMessage" class="error-message">{{ errorMessage }}</div>
   </div>
 </template>
 
@@ -98,19 +108,17 @@ export default {
       );
     },
     playQuiz() {
-      
       userSocket.emit(
         "startGame",
         {
           quiz_id: this.quiz_id,
-          socketId:userSocket.id
         },
         (response) => {
           if (response.success) {
             console.log("Received response from server:", response);
             this.$router.push({
               path: "/lobby/" + this.quiz_id,
-              query: { pin: response.pin, session_id: response.session_id, userId: response.token},
+              query: { pin: response.pin, session_id: response.session_id },
             });
           } else {
             this.errorMessage = response.message;
