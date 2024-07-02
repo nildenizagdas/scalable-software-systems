@@ -16,7 +16,7 @@ module.exports = (socket) => {
       }
 
       const quizId = session.Quiz;
-      console.log("our quizID", quizId);
+      //console.log("our quizID", quizId);
       const quiz = await Quiz.findById(quizId);
       if (!quiz) {
         socket.emit("error", { message: "Quiz not found" });
@@ -25,7 +25,7 @@ module.exports = (socket) => {
       const question_index = session.questionIndex;
       const questionID = quiz.questions[question_index];
       const question = await Question.findById(questionID);
-
+      console.log("the question", question);
       const correct_answers = question.answers;
       const answer_num = question.answers.length;
 

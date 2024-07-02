@@ -21,6 +21,7 @@ module.exports = (socket) => {
       index = session.questionIndex;
 
       if (index >= quiz.questions.length) {
+        consol.log(index);
         socket.emit("error", { message: "there are no questions anymore" });
         return;
       }

@@ -30,13 +30,15 @@ module.exports = (socket) => {
 
       const questionID = quiz.questions[question_index];
       question = await Question.findById(questionID);
-      const answer_text = question.answer_text;
+      console.log(question);
+      const answerText = question.answers.map((item) => item.text);
+
       const answer_time = question.answer_time;
       await session.save();
       console.log("sending Answers");
       socket.emit("newAnswers", {
         message: "Answers",
-        answer_text,
+        answerText,
         answer_time,
       });
       // io.to(`${sessionId}-player`).emit("Answer_time", {
