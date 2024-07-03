@@ -55,7 +55,6 @@ export default {
     // Create QR Code
     var joinUrl = `http://localhost:8080/join/${this.pin}`;
     var canvas = document.getElementById("qr_code");
-    console.log("pls god")
     userSocket.on("newPlayer", (data) => {
       this.joinedPlayers.push(data.nickname);
       console.log("New player joined:", data.nickname);
@@ -81,7 +80,7 @@ export default {
   },
   methods: {
     startGame() {
-      // userSocket.emit('sendQuestion', { sessionId: this.session_id });
+      userSocket.emit('sendQuestion', { sessionId: this.session_id });
       userSocket.emit('startGame', { session_id: this.session_id } ,(response) => {
         if (response.success) {
           console.log(response.message);
@@ -111,14 +110,14 @@ export default {
       }
     }, */
   },
-  beforeRouteLeave(to, from, next) {
-    const answer = window.confirm("Do you really want to exit the game?");
-    if (answer) {
-      next();
-    } else {
-      next(false);
-    }
-  },
+  // beforeRouteLeave(to, from, next) {
+  //   const answer = window.confirm("Do you really want to exit the game?");
+  //   if (answer) {
+  //     next();
+  //   } else {
+  //     next(false);
+  //   }
+  // },
 };
 </script>
 

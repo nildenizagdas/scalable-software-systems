@@ -30,7 +30,7 @@ module.exports = (socket) => {
       const answer_num = question.answers.length;
 
       // a array that represents how often the i question was selected by players
-      const anwers = new Array(answer_num).fill(0);
+      const answerDistribution = new Array(answer_num).fill(0);
       session.questionIndex = question_index + 1;
 
       let leaderboard = await Promise.all(
@@ -65,7 +65,7 @@ module.exports = (socket) => {
           });
           await result.save();
         } else {
-          anwers[result.selectedAnswer] += 1;
+          answerDistribution[result.selectedAnswer] += 1;
         }
         if (result.score > 0) {
           correct = true;
@@ -81,11 +81,11 @@ module.exports = (socket) => {
         });
       }
 
-      socket.to(`${sessionId}-host`).emit("Result", {
+      socket.emit("Result", {
         message: "Result for the question",
-        rank,
+        leaderboard,
         correct_answers,
-        anwers,
+        answerDistribution,
       });
     } catch (error) {
       console.error("Error sending answers:", error);
