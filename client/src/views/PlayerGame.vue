@@ -10,19 +10,22 @@
     <!-- Answer Options Stage -->
     <div v-if="currentStage === 'answer'" class="answer-options-section">
       <div class="question-text">{{ question.text }}</div>
-      <ul class="answers-list">
-        <button v-for="(answer, index) in answer_options" :key="index" @click="submitAnswer(index)" :disabled="answerSubmitted">
-          {{ answer }}
-        </button>
-      </ul>
+      <div v-if="!answerSubmitted"> <!-- Show buttons only if no answer has been submitted -->
+        <ul class="answers-list">
+          <button v-for="(answer, index) in answer_options" :key="index" @click="submitAnswer(index)">
+            {{ answer }}
+          </button>
+        </ul>
+      </div>
       <div class="timer">Time left to answer: {{ timeLeft }} seconds</div>
+      <div v-if="answerSubmitted">Waiting for results...</div>
     </div>
 
     <!-- Results Stage -->
     <div v-if="currentStage === 'result'" class="result-section">
       <h2>Results</h2>
       <ul class="answers-list">
-        <li v-for="(answer, index) in correctAnswers" :key="index" :class="{'correct-answer': answer.isCorrect}">
+        <li v-for="(answer, index) in correctAnswers" :key="index" :class="{'correct-answer': answer.isCorrect, 'incorrect-answer': !answer.isCorrect}">
           {{ answer.text }} - Selected by {{ answerDistribution[index] }} players
         </li>
       </ul>
@@ -31,10 +34,10 @@
           {{ result.nickname }}: {{ result.score }} points
         </li>
       </ul>
-      <button @click="nextQuestion">Next Question</button>
     </div>
   </div>
 </template>
+
 
   
 <script>
@@ -42,7 +45,7 @@ import { playerSocket } from "../socket";
 
 export default {
   name: 'PlayerGame',
-  props: ['sessionId','playerName'],
+  props: ['sessionId', 'playerName'],
   data() {
     return {
       playerId: this.$route.query.playerId,
@@ -56,47 +59,50 @@ export default {
       score: 0,
       totalScore: 0,
       currentStage: 'question',
-      answerSubmitted: false,  // Track if answer has been submitted
+      answerSubmitted: false,
     };
   },
   mounted() {
     playerSocket.on('readTime', (data) => {
-      console.log("read time received");
+      this.currentStage = 'question';
       this.question = { text: data.question_text };
       this.timeLeft = data.read_time;
-      this.currentStage = 'question';
       this.startTimer();
+      this.answerSubmitted = false; // Allow answering for a new question
     });
 
     playerSocket.on('Answer_time', (data) => {
-      console.log("answer time received");
       this.currentStage = 'answer';
-      this.timeLeft = data.answer_time;
       this.answer_options = data.answerText;
+      this.timeLeft = data.answer_time;
       this.startTimer();
-      this.answerSubmitted = false;  // Reset for new question
     });
 
     playerSocket.on('Result', (data) => {
-      console.log("result");
       this.currentStage = 'result';
       this.leaderboard = data.leaderboard;
       this.answerDistribution = data.answerDistribution;
-      this.rank = data.rank;
-      this.score = data.score;
-      this.totalScore = data.totalScore;
       this.correctAnswers = data.correct_answers;
+      this.score = data.score; // Used to display if the answer was correct
+      this.rank = data.rank;
+      this.totalScore = data.totalScore;
     });
 
     playerSocket.on("error", (error) => {
       console.error("Received error from server:", error);
       alert(error.message);
     });
-  },
+  },  
   methods: {
     submitAnswer(index) {
-      this.answerSubmitted = true;  // Prevent further submissions
-      playerSocket.emit('submit_answer', { sessionId: this.sessionId, answer: index,token:this.playerId });
+      if (!this.answerSubmitted) {
+        this.answerSubmitted = true;
+        playerSocket.emit('submit_answer', {
+          sessionId: this.sessionId,
+          answer: index,
+          token: this.playerId
+        });
+      }
     },
     startTimer() {
       if (this.timer) clearInterval(this.timer);
@@ -105,16 +111,9 @@ export default {
           this.timeLeft--;
         } else {
           clearInterval(this.timer);
-          if (this.currentStage === 'answer') {
-            // Move to result stage automatically when time runs out
-            this.currentStage = 'result';
-          }
+          // No need to change stage manually, let server trigger the next stage
         }
       }, 1000);
-    },
-    nextQuestion() {
-      this.currentStage = 'question'; // Proceed to next question
-      this.answerSubmitted = false; // Allow answering next question
     },
   },
   beforeUnmount() {
@@ -122,6 +121,7 @@ export default {
   }
 };
 </script>
+
 
   
   
@@ -168,6 +168,9 @@ export default {
   .correct-answer {
     color: green;
     font-weight: bold;
+  }
+  .incorrect-answer {
+    color: red;
   }
   
   button {
