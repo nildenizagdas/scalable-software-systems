@@ -58,8 +58,10 @@ module.exports = (socket, playerNamespace) => {
         if (!result) {
           result = new Result({
             Player: player_id,
-            score: 0,
+            quizId: quizId,
             sessionId: sessionId,
+            questionId: questionID,
+            score: 0,
             time: question.answer_time,
           });
           await result.save();
