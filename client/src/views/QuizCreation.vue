@@ -79,6 +79,19 @@
           </button>
         </div>
 
+        <label
+          for="published"
+          class="block mt-4 mt-4 text-lg w-48 font-bold py-2 px-4 self-end"
+        >
+          Published:</label
+        >
+        <input
+          type="checkbox"
+          v-model="quizstore.published"
+          id="published"
+          class="self-end"
+        />
+
         <button
           class="mt-4 text-lg w-48 bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-4 rounded self-end"
           type="submit"

@@ -1,7 +1,7 @@
 <template>
   <div class="main-body p-6">
     <div>
-      <h1 class="text-5xl text-center mb-8 font-krabby">
+      <h1 class="text-4xl text-center mb-8 font-krabby">
         {{ quiz.title }}
       </h1>
 
@@ -9,7 +9,7 @@
         <h2 class="text-2xl font-bold">Owner:</h2>
         <p class="text-xl text-blue-500">
           <RouterLink :to="'/user/' + user_name" class="hover:underline">
-            {{ isOwner ? 'Yourself' : user_name }}
+            {{ isOwner ? "Yourself" : user_name }}
           </RouterLink>
         </p>
       </div>
@@ -32,13 +32,30 @@
                   <b>{{ question.question }}</b>
                 </button>
                 <ul v-if="question.showAnswers" class="answer-list mt-2">
-                  <li v-for="answer in question.answers" :key="answer._id" class="flex items-center">
-                    <div class="mb-1 w-6 h-6 flex items-center justify-center rounded-full mr-2"
-                         :class="{'bg-green-500': answer.isCorrect, 'bg-red-500': !answer.isCorrect}">
+                  <li
+                    v-for="answer in question.answers"
+                    :key="answer._id"
+                    class="flex items-center"
+                  >
+                    <div
+                      class="mb-1 w-6 h-6 flex items-center justify-center rounded-full mr-2"
+                      :class="{
+                        'bg-green-500': answer.isCorrect,
+                        'bg-red-500': !answer.isCorrect,
+                      }"
+                    >
                       <!-- Custom SVG icon for checkmark -->
-                      <font-awesome-icon  v-if="answer.isCorrect" :icon="['fas', 'check']" class="w-4 h-4 text-white"/>
+                      <font-awesome-icon
+                        v-if="answer.isCorrect"
+                        :icon="['fas', 'check']"
+                        class="w-4 h-4 text-white"
+                      />
                       <!-- Custom SVG icon for cross -->
-                      <font-awesome-icon v-else :icon="['fas', 'xmark']" class="w-4 h-4 text-white"/>
+                      <font-awesome-icon
+                        v-else
+                        :icon="['fas', 'xmark']"
+                        class="w-4 h-4 text-white"
+                      />
                     </div>
                     <span>{{ answer.text }}</span>
                   </li>
@@ -50,13 +67,35 @@
       </div>
 
       <div v-if="isOwner">
-        <button class="default-btn play-btn text-white p-2 m-2" @click="playQuiz()">
+        <button
+          class="mt-4 text-lg w-48 bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-4 rounded"
+          @click="playQuiz()"
+        >
           Play Quiz
         </button>
-        <button class="default-btn edit-btn text-white p-2 m-2" @click="editQuiz()">
-          Edit Quiz
-        </button>
-        <button class="default-btn delete-btn text-white p-2 m-2" @click="deleteQuiz()">
+        &nbsp;
+
+        <span v-if="!quiz.played">
+          <button
+            class="mt-4 text-lg w-48 bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-4 rounded"
+            @click="editQuiz()"
+          >
+            Edit Quiz
+          </button>
+        </span>
+        <span v-else>
+          <button
+            class="mt-4 text-lg w-48 bg-gray-300 text-gray-600 font-bold py-2 px-4 rounded"
+            title="Quiz has been played and cannot be edited"
+          >
+            Edit Quiz
+          </button>
+        </span>
+
+        <button
+          class="default-btn delete-btn text-white p-2 m-2"
+          @click="deleteQuiz()"
+        >
           Delete Quiz
         </button>
       </div>

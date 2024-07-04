@@ -24,6 +24,7 @@ const quizstore = reactive({
   },
   read_time_global: 15,
   answer_time_global: 30,
+  published: true,
 
   updateReadTime() {
     for (const question of this.quiz.questions) {

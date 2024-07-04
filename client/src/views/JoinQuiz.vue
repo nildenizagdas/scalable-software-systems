@@ -79,7 +79,7 @@ export default {
 
       playerSocket.on("error", (error) => {
         console.error("Received error from server:", error);
-        alert(error.message);
+        alert("Maybe an error (wip): " + error.message);
       });
 
       playerSocket.on("joinedSession", (data) => {//fucking int feed
