@@ -43,6 +43,7 @@ const SessionSchema = new mongoose.Schema({
   },
   AnswerTime: {
     type: Date,
+    default: Date.now(),
   },
   Players: [
     {

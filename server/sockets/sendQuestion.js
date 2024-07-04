@@ -26,8 +26,8 @@ module.exports = (socket, playerNamespace) => {
         return;
       }
 
-      questionID = quiz.questions[index];
-      question = await Question.findById(questionID);
+      let questionID = quiz.questions[index];
+      const question = await Question.findById(questionID);
       if (!question) {
         console.log("fuck me");
       }

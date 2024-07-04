@@ -5,7 +5,7 @@ module.exports = (socket, playerNamespace) => {
   socket.on("showAnswerOptions", async (data) => {
     const { sessionId } = data;
     try {
-      const session = await Session.findById(sessionId);
+      let session = await Session.findById(sessionId);
       const timestamp = Date.now();
 
       session.AnswerTime = timestamp;
@@ -21,7 +21,7 @@ module.exports = (socket, playerNamespace) => {
         socket.emit("error", { message: "Quiz not found" });
         return;
       }
-      let question_index = session.questionIndex;
+      const question_index = session.questionIndex;
 
       if (question_index >= quiz.questions.length) {
         socket.emit("finishedPlaying", { message: "there are no questions anymore" });
