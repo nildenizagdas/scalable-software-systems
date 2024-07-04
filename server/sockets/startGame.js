@@ -1,9 +1,11 @@
 module.exports = (socket, playerNamespace) => {
-  socket.on("startGame", async (callback) => {
+  socket.on("startGame", async (data, callback) => {
+    const { session_id } = data;
     try {
-      playerNamespace.emit("GameStart", {
-        message: "Host has started the Game",
+      console.log("${session_id}-player");
+      playerNamespace.to(`${session_id}-player`).emit("GameStarted", {
         success: true,
+        message: "Host has started the Game",
       });
       callback({
         success: true,
@@ -11,10 +13,10 @@ module.exports = (socket, playerNamespace) => {
       });
     } catch (error) {
       console.error("Error starting game:", error);
-      //callback({
-      //  success: false,
-      //  message: "An error occurred while starting the game",
-      //});
+      callback({
+        success: false,
+        message: "An error occurred while starting the game",
+      });
     }
   });
 };

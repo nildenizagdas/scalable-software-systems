@@ -6,6 +6,7 @@ const {
   createQuiz,
   getQuiz,
   quizzesFromUser,
+  publishedQuizzesFromUser,
   getAllQuizzes,
   deleteQuiz,
   //editQuestion,
@@ -14,7 +15,7 @@ const {
 
 router
   .get("/:user_name/quizzes", authenticateToken, quizzesFromUser)
-  //.get("/:user_id/quizzes", quizzesFromUser) // TODO: view published quizzesFromUser
+  .get("/:user_name/publicQuizzes", publishedQuizzesFromUser) // TODO: view published quizzesFromUser
   .post("/:user_name/createQuiz", authenticateToken, createQuiz)
   .post("/:quiz_id/addQuestion", authenticateToken, addQuestion)
   .get("/:user_id/:quiz_id", getQuiz)
