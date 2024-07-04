@@ -107,7 +107,7 @@ userNamespace.on("connection", (socket) => {
   //disconnectHandler(socket);
   startSessionHandler(socket);
   startGameHandler(socket, playerNamespace);
-  deleteSessionHandler(socket);
+  deleteSessionHandler(socket, playerNamespace);
   showResultHandler(socket, playerNamespace);
 
   sendQuestion(socket, playerNamespace);

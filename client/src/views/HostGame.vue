@@ -67,7 +67,6 @@
 
       userSocket.on('newAnswers', (data) => {
         this.currentStage = 'answer';
-        
         this.timeLeft = data.answer_time;
         if(this.timeLeft<10){
           this.timeLeft+=10;
@@ -80,8 +79,14 @@
         this.currentStage = 'result';
         this.leaderboard=data.leaderboard
         this.answerDistribution=data.answerDistribution
-        
         this.correctAnswers = data.correct_answers;
+      });
+
+      userSocket.on('finishedPlaying', (data) => {
+        console.log(data.message);
+        userSocket.emit("deleteSession", {
+          sessionId: this.sessionId, userID: this.userId
+        });
       });
 
       userSocket.on("error", (error) => {

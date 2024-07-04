@@ -48,6 +48,7 @@ const calculateScore = async (question_id, answers_number, time) => {
     return Math.max(0, points);
   } catch (error) {
     console.log(error);
+    console.log(error);
   }
 };
 

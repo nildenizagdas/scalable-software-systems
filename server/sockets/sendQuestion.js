@@ -21,13 +21,13 @@ module.exports = (socket, playerNamespace) => {
       index = session.questionIndex;
 
       if (index >= quiz.questions.length) {
-        consol.log(index);
-        socket.emit("error", { message: "there are no questions anymore" });
+        console.log(index);
+        socket.emit("finishedPlaying", { message: "there are no questions anymore" });
         return;
       }
 
-      questionID = quiz.questions[index];
-      question = await Question.findById(questionID);
+      let questionID = quiz.questions[index];
+      const question = await Question.findById(questionID);
       if (!question) {
         console.log("fuck me");
       }
