@@ -34,14 +34,14 @@ module.exports = (socket, userNamespace) => {
         socket.emit("error", { message: "Session not found" });
         return;
       }
-
-      if (session.Players.some((player) => player.nickname === nickname)) {
+      const players = await Player.find({ _id: { $in: session.Players}});
+      const isNameTaken = (players.map(player => player.nickname)).includes(nickname)
+      if (isNameTaken) { 
         socket.emit("error", {
           message: "Nickname already taken, use a different username",
         });
         return;
       }
-
       const player = new Player({
         nickname,
         socketId: socketId,
@@ -59,13 +59,11 @@ module.exports = (socket, userNamespace) => {
         socket.emit("error", { message: "Host not found" });
         return;
       }
-      console.log("hey");
       function isSocketConnected(namespace, socketId) {
         return !!namespace.sockets.get(socketId);
       }
 
       // Usage example
-      //userNamespace.to(user.hostSocket).emit("newPlayer", { nickname });
       if (isSocketConnected(userNamespace, user.hostSocket)) {
         userNamespace.to(user.hostSocket).emit("newPlayer", { nickname });
       } else {

@@ -1,13 +1,10 @@
 <template>
   <div class="main-body">
-    <h1 class="text-4xl text-center mb-4 font-krabby">Quiz Time!</h1>
+    <h1 class="text-4xl text-center mb-8 font-krabby">Quiz Time!</h1>
+
     <div class="quiz-session">
       <!-- Show waiting message if no questions have been received yet -->
-      <p v-if="!currentQuestion && !message">
-        Waiting for the host to start the game...
-      </p>
-      <!-- Display the current question if available -->
-      <p v-if="currentQuestion">{{ currentQuestion.question_text }}</p>
+      <p v-if="!message">Waiting for the host to start the game...</p>
       <!-- Display additional messages (like reading time) -->
       <p v-if="message">{{ message }}</p>
     </div>
@@ -19,11 +16,11 @@ import { playerSocket } from "../socket";
 
 export default {
   name: "WaitingRoom",
-  props: ["sessionId"],
+  props: ["sessionId", "playerName"],
   data() {
     return {
-      currentQuestion: null,
       message: "",
+      playerId: this.$route.query.playerId,
     };
   },
   created() {
@@ -31,14 +28,14 @@ export default {
   },
   methods: {
     listenToQuestions() {
-      playerSocket.on("newQuestion", (data) => {
+      playerSocket.on("GameStarted", (data) => {
+        console.log("the playerID:", this.playerId);
         console.log(data.message);
-        this.currentQuestion = data;
-        this.message = "";
-      });
-
-      playerSocket.on("reading_Time", (data) => {
-        this.message = data.message;
+        this.$router.push({
+          name: "PlayerGame",
+          params: { playerName: this.playerName, sessionId: this.sessionId },
+          query: { playerId: this.playerId },
+        });
       });
 
       playerSocket.on("error", (error) => {
@@ -48,8 +45,7 @@ export default {
     },
   },
   beforeUnmount() {
-    playerSocket.off("newQuestion");
-    playerSocket.off("reading_Time");
+    playerSocket.off("startGame");
     playerSocket.off("error");
   },
 };

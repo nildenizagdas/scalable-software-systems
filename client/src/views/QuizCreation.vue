@@ -79,6 +79,19 @@
           </button>
         </div>
 
+        <label
+          for="published"
+          class="block mt-4 mt-4 text-lg w-48 font-bold py-2 px-4 self-end"
+        >
+          Published:</label
+        >
+        <input
+          type="checkbox"
+          v-model="quizstore.published"
+          id="published"
+          class="self-end"
+        />
+
         <button
           class="mt-4 text-lg w-48 bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-4 rounded self-end"
           type="submit"
@@ -202,6 +215,10 @@ export default {
         this.success_message = "Changes submitted successfully!";
         quizstore.resetQuiz();
         this.error_message = ""; //resetting error message
+        // Redirect to the quiz page in 1s
+        setTimeout(() => {
+          this.$router.push(`/user/${user.name}/${this.quiz_id}`);
+        }, 1000);
       } catch (error) {
         console.error("Error submitting changes:", error);
         this.error_message = "Failed to submit changes.";

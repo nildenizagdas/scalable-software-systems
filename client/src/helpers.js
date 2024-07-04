@@ -13,10 +13,10 @@ function deleteCookie(name) {
   document.cookie = `${name}=; max-age=0; path=/; sameSite=Lax`;
 }
 
-// function logoutUser() {
-//   deleteCookie('token')
-//   deleteCookie('username')
-//   localStorage.removeItem('username');
-// }
+// https://stackoverflow.com/questions/51292406/check-if-token-expired-using-this-jwt-library
+function isTokenExpired(token) {
+  const expiry = (JSON.parse(atob(token.split('.')[1]))).exp;
+  return (Math.floor((new Date()).getTime() / 1000)) >= expiry;
+}
 
-module.exports = { getCookie, setCookie, deleteCookie};
+module.exports = { getCookie, setCookie, deleteCookie, isTokenExpired};

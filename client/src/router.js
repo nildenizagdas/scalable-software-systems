@@ -53,7 +53,7 @@ const routes = [
   },
 
   {
-    path: "/session/:sessionId",
+    path: "/session/:playerName/:sessionId",
     name: "WaitingRoom",
     props: true,
     component: () => import("./views/WaitingRoom.vue"),
@@ -70,6 +70,12 @@ const routes = [
     name: "HostGame",
     props: true,
     component: () => import("./views/HostGame.vue"),
+  },
+  {
+    path: "/player/:playerName/:sessionId",
+    name: "PlayerGame",
+    props: true,
+    component: () => import("./views/PlayerGame.vue"),
   },
 
   // Catch all 404

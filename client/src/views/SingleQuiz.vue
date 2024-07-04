@@ -1,72 +1,110 @@
 <template>
-  <div class="main-body p-6">
-    <div>
-      <h1 class="text-5xl text-center mb-8 font-krabby">
-        {{ quiz.title }}
-      </h1>
+  <div class="main-body">
+    <h1 class="text-4xl text-center mb-8 font-krabby">
+      {{ quiz.title }}
+    </h1>
 
-      <div class="mb-6 p-4 pb-0 border border-gray-300 rounded-lg bg-gray-100">
-        <h2 class="text-2xl font-bold">Owner:</h2>
-        <p class="text-xl text-blue-500">
-          <RouterLink :to="'/user/' + user_name" class="hover:underline">
-            {{ isOwner ? 'Yourself' : user_name }}
-          </RouterLink>
-        </p>
-      </div>
+    <div class="mb-6 p-4 pb-0 border border-gray-300 rounded-lg bg-gray-100">
+      <h2 class="text-2xl font-bold">Owner:</h2>
+      <p class="text-xl text-blue-500">
+        <RouterLink :to="'/user/' + user_name" class="hover:underline">
+          {{ isOwner ? "Yourself" : user_name }}
+        </RouterLink>
+      </p>
+    </div>
 
-      <div class="mb-6 p-4 pb-0 border border-gray-300 rounded-lg bg-gray-100">
-        <h2 class="text-2xl font-bold">Description:</h2>
-        <p class="text-lg">{{ quiz.description }}</p>
-      </div>
+    <div class="mb-6 p-4 pb-0 border border-gray-300 rounded-lg bg-gray-100">
+      <h2 class="text-2xl font-bold">Description:</h2>
+      <p class="text-lg">{{ quiz.description }}</p>
+    </div>
 
-      <div class="mb-6 p-4 pb-2 border border-gray-300 rounded-lg bg-gray-100">
-        <h2 class="text-2xl font-bold">Questions:</h2>
-        <div class="question-list">
-          <ul>
-            <li v-for="question in quiz.questions" :key="question._id">
-              <div class="question mb-1 p-1.5 rounded-lg bg-blue-400">
-                <button
-                  class="question-btn rounded-lg bg-blue-200 border-none p-2 w-full text-left cursor-pointer hover:bg-blue-100"
-                  @click="toggleAnswers(question)"
+    <div class="mb-6 p-4 pb-2 border border-gray-300 rounded-lg bg-gray-100">
+      <h2 class="text-2xl font-bold">Questions:</h2>
+      <div class="question-list">
+        <ul>
+          <li v-for="question in quiz.questions" :key="question._id">
+            <div class="question mb-1 p-1.5 rounded-lg bg-blue-400">
+              <button
+                class="question-btn rounded-lg bg-blue-200 border-none p-2 w-full text-left cursor-pointer hover:bg-blue-100"
+                @click="toggleAnswers(question)"
+              >
+                <b>{{ question.question }}</b>
+              </button>
+              <ul v-if="question.showAnswers" class="answer-list mt-2">
+                <li
+                  v-for="answer in question.answers"
+                  :key="answer._id"
+                  class="flex items-center"
                 >
-                  <b>{{ question.question }}</b>
-                </button>
-                <ul v-if="question.showAnswers" class="answer-list mt-2">
-                  <li v-for="answer in question.answers" :key="answer._id" class="flex items-center">
-                    <div class="mb-1 w-6 h-6 flex items-center justify-center rounded-full mr-2"
-                         :class="{'bg-green-500': answer.isCorrect, 'bg-red-500': !answer.isCorrect}">
-                      <!-- Custom SVG icon for checkmark -->
-                      <font-awesome-icon  v-if="answer.isCorrect" :icon="['fas', 'check']" class="w-4 h-4 text-white"/>
-                      <!-- Custom SVG icon for cross -->
-                      <font-awesome-icon v-else :icon="['fas', 'xmark']" class="w-4 h-4 text-white"/>
-                    </div>
-                    <span>{{ answer.text }}</span>
-                  </li>
-                </ul>
-              </div>
-            </li>
-          </ul>
-        </div>
+                  <div
+                    class="mb-1 w-6 h-6 flex items-center justify-center rounded-full mr-2"
+                    :class="{
+                      'bg-green-500': answer.isCorrect,
+                      'bg-red-500': !answer.isCorrect,
+                    }"
+                  >
+                    <!-- Custom SVG icon for checkmark -->
+                    <font-awesome-icon
+                      v-if="answer.isCorrect"
+                      :icon="['fas', 'check']"
+                      class="w-4 h-4 text-white"
+                    />
+                    <!-- Custom SVG icon for cross -->
+                    <font-awesome-icon
+                      v-else
+                      :icon="['fas', 'xmark']"
+                      class="w-4 h-4 text-white"
+                    />
+                  </div>
+                  <span>{{ answer.text }}</span>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ul>
       </div>
+    </div>
 
-      <div v-if="isOwner">
-        <button class="default-btn play-btn text-white p-2 m-2" @click="playQuiz()">
-          Play Quiz
-        </button>
-        <button class="default-btn edit-btn text-white p-2 m-2" @click="editQuiz()">
+    <div v-if="isOwner">
+      <button
+        class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-8 rounded"
+        @click="playQuiz()"
+      >
+        Play Quiz
+      </button>
+      &nbsp;
+
+      <span v-if="!quiz.played">
+        <button
+          class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-8 rounded"
+          @click="editQuiz()"
+        >
           Edit Quiz
         </button>
-        <button class="default-btn delete-btn text-white p-2 m-2" @click="deleteQuiz()">
-          Delete Quiz
+      </span>
+      <span v-else>
+        <button
+          class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-8 rounded cursor-default"
+          title="Quiz has been played and cannot be edited"
+        >
+          Edit Quiz
         </button>
-      </div>
+      </span>
+      &nbsp;
 
-      <div v-if="responseMessage" class="response-message text-green-500 mt-2">
-        {{ responseMessage }}
-      </div>
-      <div v-if="errorMessage" class="error-message text-red-500 mt-2">
-        {{ errorMessage }}
-      </div>
+      <button
+        class="mt-4 text-lg bg-red-400 text-gray-600 hover:bg-red-500 font-bold py-2 px-2 rounded"
+        @click="deleteQuiz()"
+      >
+        Delete Quiz
+      </button>
+    </div>
+
+    <div v-if="responseMessage" class="response-message text-green-500 mt-2">
+      {{ responseMessage }}
+    </div>
+    <div v-if="errorMessage" class="error-message text-red-500 mt-2">
+      {{ errorMessage }}
     </div>
   </div>
 </template>
@@ -87,6 +125,8 @@ export default {
       quiz: {},
       isOwner: this.user_name == user.name,
       userToDisplay: this.user_name || user.name, // user.name is currently logged in user
+      errorMessage: "",
+      responseMessage: "",
     };
   },
   setup() {
@@ -118,7 +158,7 @@ export default {
     },
     playQuiz() {
       userSocket.emit(
-        "startGame",
+        "startSession",
         {
           quiz_id: this.quiz_id,
         },

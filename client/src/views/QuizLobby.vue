@@ -57,7 +57,6 @@ export default {
     // Create QR Code
     var joinUrl = `http://localhost:8080/join/${this.pin}`;
     var canvas = document.getElementById("qr_code");
-    console.log("pls god");
     userSocket.on("newPlayer", (data) => {
       this.joinedPlayers.push(data.nickname);
       console.log("New player joined:", data.nickname);
@@ -66,7 +65,6 @@ export default {
     QRCode.toCanvas(canvas, joinUrl, function (error) {
       if (error) console.error(error);
     });
-
 
     // Optionally, you might want to emit an event to get the current players
     // userSocket.emit('getPlayers', { session_id: this.session_id }, (response) => {
@@ -84,11 +82,19 @@ export default {
   },
   methods: {
     startGame() {
-      //event to tell the player tge gane ist starting
-      this.$router.push({
-        path: "/host/" + this.session_id,
-        query: { userId: this.userId },
+      userSocket.emit('sendQuestion', { sessionId: this.session_id });
+      userSocket.emit('startGame', { session_id: this.session_id } ,(response) => {
+        if (response.success) {
+          console.log(response.message);
+          this.$router.push({
+            path: "/host/" + this.session_id,
+            query: {  userId: this.userId },
+          });
+        } else {
+          console.error(response.message);
+        }
       });
+
     },
     /* async loadQuiz() {
       try {
@@ -106,14 +112,14 @@ export default {
       }
     }, */
   },
-  beforeRouteLeave(to, from, next) {
-    const answer = window.confirm("Do you really want to exit the game?");
-    if (answer) {
-      next();
-    } else {
-      next(false);
-    }
-  },
+  // beforeRouteLeave(to, from, next) {
+  //   const answer = window.confirm("Do you really want to exit the game?");
+  //   if (answer) {
+  //     next();
+  //   } else {
+  //     next(false);
+  //   }
+  // },
 };
 </script>
 
