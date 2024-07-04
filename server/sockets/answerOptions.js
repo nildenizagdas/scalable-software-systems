@@ -21,15 +21,15 @@ module.exports = (socket) => {
         socket.emit("error", { message: "Quiz not found" });
         return;
       }
-      question_index = session.questionIndex;
+      let question_index = session.questionIndex;
 
       if (question_index >= quiz.questions.length) {
-        socket.emit("error", { message: "there are no questions anymore" });
+        socket.emit("finishedPlaying", { message: "there are no questions anymore" });
         return;
       }
 
       const questionID = quiz.questions[question_index];
-      question = await Question.findById(questionID);
+      let question = await Question.findById(questionID);
       console.log(question);
       const answerText = question.answers.map((item) => item.text);
 

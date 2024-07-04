@@ -21,8 +21,8 @@ module.exports = (socket, playerNamespace) => {
       index = session.questionIndex;
 
       if (index >= quiz.questions.length) {
-        consol.log(index);
-        socket.emit("error", { message: "there are no questions anymore" });
+        console.log(index);
+        socket.emit("finishedPlaying", { message: "there are no questions anymore" });
         return;
       }
 
