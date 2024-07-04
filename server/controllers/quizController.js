@@ -173,6 +173,24 @@ const quizzesFromUser = async (req, res) => {
   }
 };
 
+
+const publishedQuizzesFromUser = async (req, res) => {
+  const { user_id } = req.body;
+  try {
+    if (!mongoose.Types.ObjectId.isValid(user_id)) {
+      return res.status(404).send("No such User exists");
+    }
+    const user = await User.findById(user_id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    const quizzes = await Quiz.find({ creator: user, published: true });
+    return res.status(200).json(quizzes);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 const getAllQuizzes = async (_req, res) => {
   try {
     const quizes = await Quiz.find();
@@ -224,6 +242,7 @@ module.exports = {
   createQuiz,
   getQuiz,
   quizzesFromUser,
+  publishedQuizzesFromUser,
   getAllQuizzes,
   deleteQuiz,
   // editQuestion,
