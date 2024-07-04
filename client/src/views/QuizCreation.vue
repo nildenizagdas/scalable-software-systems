@@ -1,6 +1,6 @@
 <template>
   <div class="main-body">
-    <div v-if="!user.name" class="quiz-creation text-white">
+    <div v-if="!user.name" class="quiz-creation text-black">
       <p>You need to be logged in in order to create a quiz!</p>
     </div>
 

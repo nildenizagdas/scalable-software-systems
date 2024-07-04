@@ -26,6 +26,12 @@ const routes = [
   },
 
   {
+    path: "/browse",
+    props: false,
+    component: () => import("./views/BrowseQuizzes.vue"),
+  },
+
+  {
     path: "/user/:user_name/:quiz_id",
     name: "SingleQuiz",
     props: true,
