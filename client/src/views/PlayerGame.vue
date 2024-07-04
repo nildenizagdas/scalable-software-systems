@@ -23,17 +23,14 @@
 
     <!-- Results Stage -->
     <div v-if="currentStage === 'result'" class="result-section">
-      <h2>Results</h2>
-      <ul class="answers-list">
-        <li v-for="(answer, index) in correctAnswers" :key="index" :class="{'correct-answer': answer.isCorrect, 'incorrect-answer': !answer.isCorrect}">
-          {{ answer.text }} - Selected by {{ answerDistribution[index] }} players
-        </li>
-      </ul>
-      <ul>
-        <li v-for="(result, index) in leaderboard" :key="index">
-          {{ result.nickname }}: {{ result.score }} points
-        </li>
-      </ul>
+  <h2>Results</h2>
+  <!-- Display player's score and total score -->
+  <div class="score-display">
+          <p>Your Score for This Question: <strong>{{ score }}</strong></p>
+      <p>Your Total Score: <strong>{{ totalScore }}</strong></p>
+        <p v-if="score > 0" class="correct-answer">You answered correctly!</p>
+        <p v-else class="incorrect-answer">Incorrect answer.</p>
+      </div>
     </div>
   </div>
 </template>
@@ -85,7 +82,7 @@ export default {
       this.correctAnswers = data.correct_answers;
       this.score = data.score; // Used to display if the answer was correct
       this.rank = data.rank;
-      this.totalScore = data.totalScore;
+      this.totalScore = data.total_score;
     });
 
     playerSocket.on("error", (error) => {
@@ -117,6 +114,10 @@ export default {
     },
   },
   beforeUnmount() {
+    playerSocket.off('readTime')
+    playerSocket.off('Result');
+    playerSocket.off('Answer_time');
+
     if (this.timer) clearInterval(this.timer);
   }
 };
