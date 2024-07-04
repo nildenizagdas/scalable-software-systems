@@ -38,7 +38,7 @@
 
   
 <script>
-import { userSocket } from "../socket";
+import { playerSocket } from "../socket";
 
 export default {
   name: 'PlayerGame',
@@ -60,14 +60,16 @@ export default {
     };
   },
   mounted() {
-    userSocket.on('readTime', (data) => {
+    playerSocket.on('readTime', (data) => {
+      console.log("read time received");
       this.question = { text: data.question_text };
       this.timeLeft = data.read_time;
       this.currentStage = 'question';
       this.startTimer();
     });
 
-    userSocket.on('Answer_time', (data) => {
+    playerSocket.on('Answer_time', (data) => {
+      console.log("answer time received");
       this.currentStage = 'answer';
       this.timeLeft = data.answer_time;
       this.answer_options = data.answerText;
@@ -75,7 +77,8 @@ export default {
       this.answerSubmitted = false;  // Reset for new question
     });
 
-    userSocket.on('Result', (data) => {
+    playerSocket.on('Result', (data) => {
+      console.log("result");
       this.currentStage = 'result';
       this.leaderboard = data.leaderboard;
       this.answerDistribution = data.answerDistribution;
@@ -85,7 +88,7 @@ export default {
       this.correctAnswers = data.correct_answers;
     });
 
-    userSocket.on("error", (error) => {
+    playerSocket.on("error", (error) => {
       console.error("Received error from server:", error);
       alert(error.message);
     });
@@ -93,7 +96,7 @@ export default {
   methods: {
     submitAnswer(index) {
       this.answerSubmitted = true;  // Prevent further submissions
-      userSocket.emit('submit_answer', { sessionId: this.sessionId, selected: index,token:this.playerId });
+      playerSocket.emit('submit_answer', { sessionId: this.sessionId, answer: index,token:this.playerId });
     },
     startTimer() {
       if (this.timer) clearInterval(this.timer);
