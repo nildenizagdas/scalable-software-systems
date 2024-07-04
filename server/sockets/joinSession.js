@@ -34,9 +34,11 @@ module.exports = (socket, userNamespace) => {
         socket.emit("error", { message: "Session not found" });
         return;
       }
-      const players = await Player.find({ _id: { $in: session.Players}});
-      const isNameTaken = (players.map(player => player.nickname)).includes(nickname)
-      if (isNameTaken) { 
+      const players = await Player.find({ _id: { $in: session.Players } });
+      const isNameTaken = players
+        .map((player) => player.nickname)
+        .includes(nickname);
+      if (isNameTaken) {
         socket.emit("error", {
           message: "Nickname already taken, use a different username",
         });
@@ -77,7 +79,7 @@ module.exports = (socket, userNamespace) => {
         sessionId: session._id,
       });
 
-      console.log(`Client ${nickname} joined session: ${session._id}`);
+      //console.log(`Client ${nickname} joined session: ${session._id}`);
     } catch (error) {
       console.error("Error during session join:", error.message);
       socket.emit("error", {
