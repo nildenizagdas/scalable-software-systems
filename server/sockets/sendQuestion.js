@@ -40,14 +40,11 @@ module.exports = (socket, playerNamespace) => {
         question_text,
         read_time,
       });
-      console.log(
-        "the sessionId and playernamespace",
-        sessionId,
-        playerNamespace
-      );
-      playerNamespace.to(`${sessionId}-player`).emit("reading_Time", {
+
+      playerNamespace.to(`${sessionId}-player`).emit("readTime", {
         message: "Time for reading the question",
         read_time,
+        question_text,
       });
     } catch (error) {
       console.error("Error sending question:", error);
