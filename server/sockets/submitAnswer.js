@@ -20,17 +20,20 @@ module.exports = (socket) => {
 
     const submission_time = Date.now();
     const responseStartTime = session.AnswerTime;
-    const time = submission_time - responseStartTime;
+    const time = (submission_time - responseStartTime) / 1000;
     //
     const quiz = await Quiz.findById(session.Quiz);
     const question = quiz.questions[session.questionIndex];
-    //calculate score of the submitted answer
-    score = calculateScore(question._id, answer, time);
-    player.score = player.score + score;
+    console.log("id answer time", question._id, answer, time);
+    const score = await calculateScore(question._id, answer, time);
+    player.score += score;
     const result = new Result({
       Player: token,
       score,
       time,
+      questionId: question,
+      quizId: session.Quiz,
+      sessionId: session._id,
       selectedAnswer: answer,
     });
     await player.save();

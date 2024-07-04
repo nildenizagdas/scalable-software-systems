@@ -34,17 +34,20 @@ function passwordErrors(password) {
 const calculateScore = async (question_id, answers_number, time) => {
   try {
     const question = await Question.findById(question_id);
+
     if (!question) {
-      return res.status(404).json({ message: "No such Question exists" });
+      throw new Error("Question is not defined");
     }
-    const isCorrect = question.correct_answers.includes(answers_number);
-    if (!isCorrect) {
+    const Correct = question.answers[answers_number].isCorrect;
+    if (!Correct) {
       return 0;
     }
-    let points = ((question.answer_time - time) / question.answer_time) * 1000;
+    const points =
+      Math.floor(((question.answer_time - time) / question.answer_time) * 1000);
     return Math.max(0, points);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.log(error);
+    console.log(error);
   }
 };
 
@@ -53,4 +56,4 @@ const calculateScore = async (question_id, answers_number, time) => {
 //   const time = question.time;
 // };
 
-module.exports = { isValidPassword, passwordErrors, calculateScore};
+module.exports = { isValidPassword, passwordErrors, calculateScore };
