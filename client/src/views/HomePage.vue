@@ -62,7 +62,6 @@ export default {
   width: 256px; /* Fixed width */
   height: 80px; /* Fixed height */
   font-size: 25px;
-  font-family: 'Spongebob', sans-serif;
   color: rgb(255, 255, 255);
   background-color: #e8da15;
   border: none;
@@ -74,5 +73,6 @@ export default {
 .Roundbutton:hover {
   background-color: #eee783;
 }
+
 
 </style>
