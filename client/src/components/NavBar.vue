@@ -2,26 +2,33 @@
   <div class="navbar">
     <RouterLink to="/" class="pagetitle">Quiz Qualle</RouterLink>
 
-    <div v-if="user.loggedIn">
-      <RouterLink to="/mine">My Quizzes</RouterLink>
-      <RouterLink to="/create">Create Quiz</RouterLink>
-      <a class="user_management" @click="logout">Logout</a>
-      <RouterLink to="/mine" class="user_management">
-        <u>{{ user.name }}</u>
-      </RouterLink>
-    </div>
-    <div v-else>
-      <div class="dropdown" @mouseover="showDropdown" @mouseleave="hideDropdown">
+    <div class="user-menu">
+      <div class="dropdown" @mouseover="showDropdown" @mouseleave="hideDropdown" :class="{ 'logged-out': !user.loggedIn }">
         <button class="dropbtn">Menu 
           <i class="fa fa-caret-down"></i>
         </button>
         <div class="dropdown-content" v-if="dropdownVisible">
-          <a @click="showRegister">Register</a>
-          <Register :rvisible="register_visible" @close="closeRegister"></Register>
+          <div v-if="user.loggedIn">
+            <RouterLink to="/mine">My Quizzes</RouterLink>
+            <RouterLink to="/create">Create Quiz</RouterLink>
+            <RouterLink to="/play">Play Quiz</RouterLink>
+            <a @click="logout">Logout</a>
+          </div>
+          <div v-else>
+            <a @click="showRegister">Register</a>
+            <Register :rvisible="register_visible" @close="closeRegister"></Register>
 
-          <a @click="showLogin">Login</a>
-          <Login :lvisible="login_visible" @close="closeLogin"></Login>
+            <a @click="showLogin">Login</a>
+            <Login :lvisible="login_visible" @close="closeLogin"></Login>
+
+            <RouterLink to="/create">Create Quiz</RouterLink>
+            <RouterLink to="/play">Play Quiz</RouterLink>
+          </div>
         </div>
+      </div>
+  
+      <div class="user-info" v-if="user.loggedIn">
+        <span class="username">{{ user.name }}</span>
       </div>
     </div>
   </div>
@@ -101,20 +108,31 @@ body {
   background-color: #074173;
   overflow: hidden;
   user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
 }
 
 .navbar .pagetitle {
   font-weight: bold;
+  padding: 14px 20px;
+  margin: 0;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
 }
 
 .navbar a {
-  float: left;
-  display: block;
   color: white;
   text-align: center;
   padding: 14px 20px;
   text-decoration: none;
   cursor: pointer;
+  display: block;
 }
 
 .navbar .user_management {
@@ -126,8 +144,11 @@ body {
 }
 
 .dropdown {
-  float: right;
   overflow: hidden;
+}
+
+.dropdown.logged-out {
+  margin-left: -30px; /* Adjusted to ensure full visibility of "Create a Quiz" */
 }
 
 .dropdown .dropbtn {
@@ -170,5 +191,15 @@ body {
 
 .dropdown:hover .dropbtn {
   background-color: #3700b3;
+}
+
+.user-info {
+  margin-left: 10px; /* Adjusted for spacing */
+}
+
+.username {
+  color: white;
+  font-weight: bold;
+  padding: 14px 20px;
 }
 </style>
