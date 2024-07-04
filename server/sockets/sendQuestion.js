@@ -22,7 +22,9 @@ module.exports = (socket, playerNamespace) => {
 
       if (index >= quiz.questions.length) {
         console.log(index);
-        socket.emit("finishedPlaying", { message: "there are no questions anymore" });
+        socket.emit("finishedPlaying", {
+          message: "there are no questions anymore",
+        });
         return;
       }
 

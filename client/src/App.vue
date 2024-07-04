@@ -52,8 +52,20 @@ export default {
   background-position: center;
 }
 
-/* global Button styling */
+.main-body {
+  /*background-color: #F5F5DC;
+  background-color: #FFF8DB;*/
+  background-color: #fff6e9;
+  width: 65%;
+  position: relative;
+  justify-content: center; /* Centers horizontally */
+  align-items: center; /* Centers vertically */
+  border-radius: 0.5rem;
+  margin-top: 10px;
+  padding: 20px;
+}
 
+/* global Button styling */
 .default-btn {
   background-color: #ffa500;
   color: white;
@@ -61,6 +73,7 @@ export default {
   border: none;
   border-radius: 5px;
   cursor: pointer;
+  margin-right: 5px;
 }
 
 .default-btn:hover {
