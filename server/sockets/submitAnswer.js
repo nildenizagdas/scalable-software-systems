@@ -35,9 +35,8 @@ module.exports = (socket) => {
     });
     await player.save();
     await result.save();
-    io.to(socket.id).emit("AnswerSubmitted", {
+    socket.emit("AnswerSubmitted", {
       message: "Your answer has been submitted",
     });
-    //todo: send host also a message that a user has submitted a answer
   });
 };

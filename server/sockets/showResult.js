@@ -78,6 +78,7 @@ module.exports = (socket, playerNamespace) => {
           total_score: player.score,
           correct,
           rank,
+          leaderboard,
         });
       }
 

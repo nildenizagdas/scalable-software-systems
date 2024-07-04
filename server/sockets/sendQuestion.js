@@ -22,12 +22,14 @@ module.exports = (socket, playerNamespace) => {
 
       if (index >= quiz.questions.length) {
         console.log(index);
-        socket.emit("error", { message: "there are no questions anymore" });
+        socket.emit("finishedPlaying", {
+          message: "there are no questions anymore",
+        });
         return;
       }
 
-      questionID = quiz.questions[index];
-      question = await Question.findById(questionID);
+      let questionID = quiz.questions[index];
+      const question = await Question.findById(questionID);
       if (!question) {
         console.log("fuck me");
       }
@@ -40,14 +42,11 @@ module.exports = (socket, playerNamespace) => {
         question_text,
         read_time,
       });
-      console.log(
-        "the sessionId and playernamespace",
-        sessionId,
-        playerNamespace
-      );
-      playerNamespace.to(`${sessionId}-player`).emit("reading_Time", {
+
+      playerNamespace.to(`${sessionId}-player`).emit("readTime", {
         message: "Time for reading the question",
         read_time,
+        question_text,
       });
     } catch (error) {
       console.error("Error sending question:", error);
