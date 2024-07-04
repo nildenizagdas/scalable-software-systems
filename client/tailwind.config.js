@@ -6,6 +6,14 @@ module.exports = {
       fontFamily: {
         krabby: ["KrabbyPatty", "sans-serif"],
       },
+      height: {
+        '16': '4rem',
+        '20': '5rem',
+      },
+      width: {
+        '16': '4rem',
+        '20': '5rem',
+      },
     },
   },
   variants: {
