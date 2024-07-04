@@ -215,6 +215,10 @@ export default {
         this.success_message = "Changes submitted successfully!";
         quizstore.resetQuiz();
         this.error_message = ""; //resetting error message
+        // Redirect to the quiz page in 1s
+        setTimeout(() => {
+          this.$router.push(`/user/${user.name}/${this.quiz_id}`);
+        }, 1000);
       } catch (error) {
         console.error("Error submitting changes:", error);
         this.error_message = "Failed to submit changes.";

@@ -1,21 +1,39 @@
 <template>
   <div class="quiz-list p-4 font-krabby">
-    <input v-model="searchQuery" type="text" placeholder="Search quizzes..." class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
-    <div v-if="filteredQuizzes.length === 0" class="error-message text-center text-red-500 text-lg">
+    <input
+      v-model="searchQuery"
+      type="text"
+      placeholder="Search quizzes..."
+      class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full"
+    />
+    <div v-if="timedOut" class="error-message text-center text-red-500 text-lg">
       No quizzes found.
     </div>
     <div v-else class="flex flex-wrap justify-center">
-      <div v-for="quiz in filteredQuizzes" :key="quiz._id" class="quiz p-4 m-2 bg-yellow-200 rounded-xl cursor-pointer hover:bg-yellow-300 shadow-md w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/4 flex flex-col items-center text-center">
-        <div @click="openQuiz(quiz._id, quiz.creator_name)" class="quiz-content w-full">
+      <div
+        v-for="quiz in filteredQuizzes"
+        :key="quiz._id"
+        class="quiz p-4 m-2 bg-yellow-200 rounded-xl cursor-pointer hover:bg-yellow-300 shadow-md w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/4 flex flex-col items-center text-center"
+      >
+        <div
+          @click="openQuiz(quiz._id, quiz.creator_name)"
+          class="quiz-content w-full"
+        >
           <h3 class="quiz-title text-2xl text-blue-800 mb-2 truncate">
-            {{ quiz.title ? truncateText(quiz.title, 30) : '' }}
+            {{ quiz.title ? truncateText(quiz.title, 30) : "" }}
           </h3>
           <p class="quiz-description text-lg text-blue-700 mb-3 truncate">
-            {{ quiz.description ? truncateText(quiz.description, 100) : '' }}
+            {{ quiz.description ? truncateText(quiz.description, 100) : "" }}
           </p>
         </div>
-        <span @click="goToUserPage(quiz.creator_name)" class="quiz-creator text-lg text-teal-600 truncate cursor-pointer transition-colors duration-300 hover:text-green-800">
-          Created by: <u>{{ quiz.creator_name ? truncateText(quiz.creator_name, 20) : '' }}</u>
+        <span
+          @click="goToUserPage(quiz.creator_name)"
+          class="quiz-creator text-lg text-teal-600 truncate cursor-pointer transition-colors duration-300 hover:text-green-800"
+        >
+          Created by:
+          <u>{{
+            quiz.creator_name ? truncateText(quiz.creator_name, 20) : ""
+          }}</u>
         </span>
       </div>
     </div>
@@ -24,21 +42,30 @@
 
 <script>
 export default {
-  name: 'QuizList',
+  name: "QuizList",
   props: {
-    quizzes: Array
+    quizzes: Array,
   },
   data() {
     return {
-      searchQuery: ''
+      searchQuery: "",
+      timedOut: false,
     };
   },
   computed: {
     filteredQuizzes() {
-      return this.quizzes.filter(quiz =>
+      return this.quizzes.filter((quiz) =>
         quiz.title.toLowerCase().includes(this.searchQuery.toLowerCase())
       );
-    }
+    },
+  },
+  mounted() {
+    // Wait for 3 seconds before showing "No quizzes found" message
+    setTimeout(() => {
+      if (this.quizzes.length === 0) {
+        this.timedOut = true;
+      }
+    }, 3000);
   },
   methods: {
     openQuiz(quiz_id, creator_name) {
@@ -51,19 +78,21 @@ export default {
     },
     truncateText(text, maxLength) {
       if (text.length > maxLength) {
-        return text.slice(0, maxLength) + '...';
+        return text.slice(0, maxLength) + "...";
       } else {
         return text;
       }
-    }
-  }
-}
+    },
+  },
+};
 </script>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Krabby+Patty&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Krabby+Patty&display=swap");
 
-.quiz-title, .quiz-description, .quiz-creator {
+.quiz-title,
+.quiz-description,
+.quiz-creator {
   max-width: 100%;
   white-space: nowrap;
   overflow: hidden;

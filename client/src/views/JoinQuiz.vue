@@ -9,7 +9,23 @@
         placeholder="Game PIN"
         class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full"
       />
-      <button class="default-btn play-btn" @click="enterPin()">Continue</button>
+
+      <span v-if="!validPinLength">
+        <button
+          class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
+          title="Enter a valid PIN"
+        >
+          Continue
+        </button>
+      </span>
+      <span v-else>
+        <button
+          class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
+          @click="enterPin()"
+        >
+          Continue
+        </button>
+      </span>
     </div>
     <div v-else>
       Choose a Name:
@@ -19,9 +35,23 @@
         placeholder="Player Name"
         class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full"
       />
-      <button class="default-btn play-btn" @click="emitJoinSession()">
-        Join!
-      </button>
+
+      <span v-if="playerName == ''">
+        <button
+          class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
+          title="Enter a username"
+        >
+          Join!
+        </button>
+      </span>
+      <span v-else>
+        <button
+          class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
+          @click="emitJoinSession()"
+        >
+          Join!
+        </button>
+      </span>
     </div>
   </div>
 </template>
@@ -40,7 +70,6 @@ export default {
       pinEntered: false,
       accessPin: "",
       playerName: "",
-      
     };
   },
   mounted() {
@@ -48,6 +77,11 @@ export default {
       this.accessPin = this.pin;
       this.enterPin();
     }
+  },
+  computed: {
+    validPinLength() {
+      return this.accessPin.length === 6;
+    },
   },
   methods: {
     enterPin() {
@@ -82,7 +116,8 @@ export default {
         alert("Maybe an error (wip): " + error.message);
       });
 
-      playerSocket.on("joinedSession", (data) => {//fucking int feed
+      playerSocket.on("joinedSession", (data) => {
+        //fucking int feed
         console.log(data.message);
         if (data.token) {
           setCookie("player_uuid", data.token);
@@ -90,12 +125,12 @@ export default {
         this.$router.push({
           name: "WaitingRoom",
           params: {
-          playerName: this.playerName,
-          sessionId: data.sessionId
+            playerName: this.playerName,
+            sessionId: data.sessionId,
           },
           query: {
-            playerId: data.token
-          }
+            playerId: data.token,
+          },
         });
       });
     },
