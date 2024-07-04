@@ -25,7 +25,7 @@ export default {
   },
   methods: {
     listenToQuestions() {
-      playerSocket.on('startGame', (data) => {
+      playerSocket.on('GameStarted', (data) => {
         console.log("the playerID:", this.playerId);
         console.log(data.message);
         this.$router.push({
@@ -35,7 +35,7 @@ export default {
         });
       });
 
-      
+     
 
       playerSocket.on('error', (error) => {
         console.error("Error received:", error);

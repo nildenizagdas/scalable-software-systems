@@ -1,7 +1,7 @@
 const Session = require("../models/Session");
 const Quiz = require("../models/Quiz");
 const Question = require("../models/Question");
-module.exports = (socket) => {
+module.exports = (socket, playerNamespace) => {
   socket.on("sendQuestion", async (data) => {
     const { sessionId } = data;
     try {
@@ -40,10 +40,15 @@ module.exports = (socket) => {
         question_text,
         read_time,
       });
-      // io.to(`${sessionId}-player`).emit("reading_Time", {
-      //   message: "Time for reading the question",
-      //   read_time,
-      // });
+      console.log(
+        "the sessionId and playernamespace",
+        sessionId,
+        playerNamespace
+      );
+      playerNamespace.to(`${sessionId}-player`).emit("reading_Time", {
+        message: "Time for reading the question",
+        read_time,
+      });
     } catch (error) {
       console.error("Error sending question:", error);
       socket.emit("error", {

@@ -2,7 +2,8 @@ module.exports = (socket, playerNamespace) => {
   socket.on("startGame", async (data, callback) => {
     const { session_id } = data;
     try {
-      playerNamespace.to(`${session_id}-player`).emit("startGame", {
+      console.log("${session_id}-player");
+      playerNamespace.to(`${session_id}-player`).emit("GameStarted", {
         success: true,
         message: "Host has started the Game",
       });

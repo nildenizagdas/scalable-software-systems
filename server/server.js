@@ -109,7 +109,7 @@ userNamespace.on("connection", (socket) => {
   deleteSessionHandler(socket);
   showResultHandler(socket, playerNamespace);
   //submitAnswerHandler(socket);
-  sendQuestion(socket);
+  sendQuestion(socket, playerNamespace);
   answerOptions(socket);
 
   socket.on("linkToPlayer", (playerId) => {

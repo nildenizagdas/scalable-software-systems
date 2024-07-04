@@ -48,7 +48,7 @@ module.exports = (socket, playerNamespace) => {
       for (const player_id of session.Players) {
         correct = false;
 
-        const result = await Result.findOne({
+        result = await Result.findOne({
           Player: player_id,
           questionId: question._id,
         });
