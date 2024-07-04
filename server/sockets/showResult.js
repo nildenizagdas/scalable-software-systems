@@ -3,7 +3,7 @@ const Player = require("../models/Player");
 const Result = require("../models/Quiz_Result");
 const Quiz = require("../models/Quiz");
 const Question = require("../models/Question");
-module.exports = (socket) => {
+module.exports = (socket, playerNamespace) => {
   socket.on("showResult", async (data) => {
     // incre
     const { sessionId } = data;
@@ -25,7 +25,6 @@ module.exports = (socket) => {
       const question_index = session.questionIndex;
       const questionID = quiz.questions[question_index];
       const question = await Question.findById(questionID);
-      console.log("the question", question);
       const correct_answers = question.answers;
       const answer_num = question.answers.length;
 
@@ -43,7 +42,6 @@ module.exports = (socket) => {
         })
       );
       leaderboard.sort((a, b) => b.score - a.score);
-      const rank = leaderboard.findIndex((p) => p.score === player.score) + 1;
 
       await session.save();
 
@@ -55,10 +53,11 @@ module.exports = (socket) => {
           questionId: question._id,
         });
         const player = await Player.findById(player_id);
+        const rank = leaderboard.findIndex((p) => p.score === player.score) + 1;
 
         if (!result) {
           result = new Result({
-            Player: token,
+            Player: player_id,
             score: 0,
             sessionId: sessionId,
             time: question.answer_time,
@@ -70,9 +69,8 @@ module.exports = (socket) => {
         if (result.score > 0) {
           correct = true;
         }
-
         //add the current position of the player
-        socket.to(player.socketId).emit("Result", {
+        playerNamespace.to(player.socketId).emit("Result", {
           message: "Your result",
           score: result.score,
           total_score: player.score,
