@@ -3,7 +3,6 @@ const Quiz = require("../models/Quiz");
 const Question = require("../models/Question");
 module.exports = (socket) => {
   socket.on("sendQuestion", async (data) => {
-    console.log("here we go");
     const { sessionId } = data;
     try {
       //todo check if request is from Host
@@ -31,7 +30,7 @@ module.exports = (socket) => {
       if (!question) {
         console.log("fuck me");
       }
-      console.log(question);
+      //console.log(question);
       const question_text = question.question;
       const read_time = question.read_time;
 

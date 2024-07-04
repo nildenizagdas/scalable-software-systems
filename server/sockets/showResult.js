@@ -1,6 +1,8 @@
 const Session = require("../models/Session");
 const Player = require("../models/Player");
 const Result = require("../models/Quiz_Result");
+const Quiz = require("../models/Quiz");
+const Question = require("../models/Question");
 module.exports = (socket) => {
   socket.on("showResult", async (data) => {
     // incre
@@ -14,15 +16,18 @@ module.exports = (socket) => {
       }
 
       const quizId = session.Quiz;
+      console.log("our quizID", quizId);
       const quiz = await Quiz.findById(quizId);
       if (!quiz) {
         socket.emit("error", { message: "Quiz not found" });
         return;
       }
       const question_index = session.questionIndex;
-      const question = quiz.questions[question_index];
-      const correct_answers = question.correct_answers;
-      const answer_num = question.answer_text.length;
+      const questionID = quiz.questions[question_index];
+      const question = await Question.findById(questionID);
+
+      const correct_answers = question.answers;
+      const answer_num = question.answers.length;
 
       // a array that represents how often the i question was selected by players
       const anwers = new Array(answer_num).fill(0);
@@ -38,6 +43,7 @@ module.exports = (socket) => {
         })
       );
       leaderboard.sort((a, b) => b.score - a.score);
+      const rank = leaderboard.findIndex((p) => p.score === player.score) + 1;
 
       await session.save();
 
@@ -64,9 +70,9 @@ module.exports = (socket) => {
         if (result.score > 0) {
           correct = true;
         }
-        const rank = leaderboard.findIndex((p) => p.score === player.score) + 1;
+
         //add the current position of the player
-        io.to(player.socketId).emit("Result", {
+        socket.to(player.socketId).emit("Result", {
           message: "Your result",
           score: result.score,
           total_score: player.score,
@@ -75,7 +81,7 @@ module.exports = (socket) => {
         });
       }
 
-      io.to(`${sessionId}-host`).emit("Result", {
+      socket.to(`${sessionId}-host`).emit("Result", {
         message: "Result for the question",
         rank,
         correct_answers,
