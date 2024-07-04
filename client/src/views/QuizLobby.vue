@@ -1,56 +1,80 @@
 <template>
-  <div class="quiz-lobby">
-    <h1 class="text-4xl text-center mb-4 font-krabby">
-      Welcome to the Quiz Lobby
-    </h1>
+  <!-- HOST -->
+  <div v-if="isHost">
+    <div class="quiz-lobby">
+      <h1 class="text-4xl text-center mb-4 font-krabby">
+        Welcome to the Quiz Lobby
+      </h1>
 
-    <div class="quiz-details">
-      <div>
-        <h1>
-          PIN: <span class="pin">{{ pin }}</span>
-        </h1>
+      <div class="quiz-details">
+        <div>
+          <h1>
+            PIN:
+            <span class="pin">{{ pin }}</span>
+          </h1>
+        </div>
+        <canvas id="qr_code">Loading QR code...</canvas>
       </div>
-      <canvas id="qr_code">Loading QR code...</canvas>
+
+      <button class="btn start-btn" @click="startHostingGame">
+        Start Game
+      </button>
+
+      <div class="joined-players">
+        <h2>Players Joined:</h2>
+        <ul v-if="joinedPlayers.length > 0" class="player-list">
+          <li v-for="player in joinedPlayers" :key="player" class="player-item">
+            {{ player }}
+          </li>
+        </ul>
+        <p v-else>No players have joined yet</p>
+      </div>
+
+      <div v-if="responseMessage" class="response-message">
+        <p>{{ responseMessage }}</p>
+      </div>
     </div>
+  </div>
 
-    <button class="btn start-btn" @click="startGame">Start Game</button>
+  <!-- PLAYER -->
+  <div v-else>
+    <div class="main-body">
+      <h1 class="text-4xl text-center mb-8 font-krabby">Quiz Time!</h1>
 
-    <div class="joined-players">
-      <h2>Players Joined:</h2>
-      <ul v-if="joinedPlayers.length > 0" class="player-list">
-        <li
-          v-for="player in joinedPlayers"
-          :key="player"
-          class="player-item"
-        >
-          {{ player }}
-        </li>
-      </ul>
-      <p v-else>No players have joined yet</p>
-    </div>
-
-    <div v-if="responseMessage" class="response-message">
-      <p>{{ responseMessage }}</p>
+      <div class="quiz-session">
+        <!-- Show waiting message if no questions have been received yet -->
+        <p v-if="!message">Waiting for the host to start the game...</p>
+        <!-- Display additional messages (like reading time) -->
+        <p v-if="message">{{ clientMessage }}</p>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
 import { userSocket } from "../socket";
-// import API from "../api";
+import { userStorage as user } from "../globalStorage.js";
+import { getCookie } from "../helpers";
 
 var QRCode = require("qrcode");
 
 export default {
   name: "QuizLobby",
+  props: {
+    session_id: String,
+  },
   data() {
     return {
-      quiz_id: this.$route.params.quiz_id,
-      pin: this.$route.query.pin,
-      userId: this.$route.query.token,
-      session_id: this.$route.query.session_id,
+      isHost: user.host.isHost,
+      /* quiz_id: this.$route.params.quiz_id, */
+      /* session_id: user.host.session_id, */
+      pin: user.host.pin,
+
+      userId: getCookie("token"),
+
       joinedPlayers: [],
       responseMessage: "",
+      clientMessage: "",
     };
   },
   mounted() {
@@ -81,20 +105,23 @@ export default {
     },
   },
   methods: {
-    startGame() {
-      userSocket.emit('sendQuestion', { sessionId: this.session_id });
-      userSocket.emit('startGame', { session_id: this.session_id } ,(response) => {
-        if (response.success) {
-          console.log(response.message);
-          this.$router.push({
-            path: "/host/" + this.session_id,
-            query: {  userId: this.userId },
-          });
-        } else {
-          console.error(response.message);
+    startHostingGame() {
+      userSocket.emit("sendQuestion", { sessionId: this.session_id });
+      userSocket.emit(
+        "startGame",
+        { session_id: this.session_id },
+        (response) => {
+          if (response.success) {
+            console.log(response.message);
+            this.$router.push({
+              path: "/host/" + this.session_id,
+              query: { userId: this.userId },
+            });
+          } else {
+            console.error(response.message);
+          }
         }
-      });
-
+      );
     },
     /* async loadQuiz() {
       try {
@@ -112,14 +139,14 @@ export default {
       }
     }, */
   },
-  // beforeRouteLeave(to, from, next) {
-  //   const answer = window.confirm("Do you really want to exit the game?");
-  //   if (answer) {
-  //     next();
-  //   } else {
-  //     next(false);
-  //   }
-  // },
+  beforeRouteLeave(to, from, next) {
+    const answer = window.confirm("Do you really want to exit the game?");
+    if (answer) {
+      next();
+    } else {
+      next(false);
+    }
+  },
 };
 </script>
 

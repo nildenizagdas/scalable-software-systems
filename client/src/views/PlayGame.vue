@@ -10,39 +10,39 @@
     <!-- Answer Options Stage -->
     <div v-if="currentStage === 'answer'" class="answer-options-section">
       <div class="question-text">{{ question.text }}</div>
-      <div v-if="!answerSubmitted"> <!-- Show buttons only if no answer has been submitted -->
-        <ul class="answers-list">
-          <button v-for="(answer, index) in answer_options" :key="index" @click="submitAnswer(index)">
-            {{ answer }}
-          </button>
-        </ul>
-      </div>
+      <ul class="answers-list">
+        <button v-for="(answer, index) in answer_options" :key="index" @click="submitAnswer(index)" :disabled="answerSubmitted">
+          {{ answer }}
+        </button>
+      </ul>
       <div class="timer">Time left to answer: {{ timeLeft }} seconds</div>
-      <div v-if="answerSubmitted">Waiting for results...</div>
     </div>
 
     <!-- Results Stage -->
     <div v-if="currentStage === 'result'" class="result-section">
-  <h2>Results</h2>
-  <!-- Display player's score and total score -->
-  <div class="score-display">
-          <p>Your Score for This Question: <strong>{{ score }}</strong></p>
-      <p>Your Total Score: <strong>{{ totalScore }}</strong></p>
-        <p v-if="score > 0" class="correct-answer">You answered correctly!</p>
-        <p v-else class="incorrect-answer">Incorrect answer.</p>
-      </div>
+      <h2>Results</h2>
+      <ul class="answers-list">
+        <li v-for="(answer, index) in correctAnswers" :key="index" :class="{'correct-answer': answer.isCorrect}">
+          {{ answer.text }} - Selected by {{ answerDistribution[index] }} players
+        </li>
+      </ul>
+      <ul>
+        <li v-for="(result, index) in leaderboard" :key="index">
+          {{ result.nickname }}: {{ result.score }} points
+        </li>
+      </ul>
+      <button @click="nextQuestion">Next Question</button>
     </div>
   </div>
 </template>
 
-
   
 <script>
-import { playerSocket } from "../socket";
+import { userSocket } from "../socket";
 
 export default {
   name: 'PlayerGame',
-  props: ['sessionId', 'playerName'],
+  props: ['sessionId','playerName'],
   data() {
     return {
       playerId: this.$route.query.playerId,
@@ -56,50 +56,44 @@ export default {
       score: 0,
       totalScore: 0,
       currentStage: 'question',
-      answerSubmitted: false,
+      answerSubmitted: false,  // Track if answer has been submitted
     };
   },
   mounted() {
-    playerSocket.on('readTime', (data) => {
-      this.currentStage = 'question';
+    userSocket.on('readTime', (data) => {
       this.question = { text: data.question_text };
       this.timeLeft = data.read_time;
+      this.currentStage = 'question';
       this.startTimer();
-      this.answerSubmitted = false; // Allow answering for a new question
     });
 
-    playerSocket.on('Answer_time', (data) => {
+    userSocket.on('Answer_time', (data) => {
       this.currentStage = 'answer';
-      this.answer_options = data.answerText;
       this.timeLeft = data.answer_time;
+      this.answer_options = data.answerText;
       this.startTimer();
+      this.answerSubmitted = false;  // Reset for new question
     });
 
-    playerSocket.on('Result', (data) => {
+    userSocket.on('Result', (data) => {
       this.currentStage = 'result';
       this.leaderboard = data.leaderboard;
       this.answerDistribution = data.answerDistribution;
-      this.correctAnswers = data.correct_answers;
-      this.score = data.score; // Used to display if the answer was correct
       this.rank = data.rank;
-      this.totalScore = data.total_score;
+      this.score = data.score;
+      this.totalScore = data.totalScore;
+      this.correctAnswers = data.correct_answers;
     });
 
-    playerSocket.on("error", (error) => {
+    userSocket.on("error", (error) => {
       console.error("Received error from server:", error);
       alert(error.message);
     });
-  },  
+  },
   methods: {
     submitAnswer(index) {
-      if (!this.answerSubmitted) {
-        this.answerSubmitted = true;
-        playerSocket.emit('submit_answer', {
-          sessionId: this.sessionId,
-          answer: index,
-          token: this.playerId
-        });
-      }
+      this.answerSubmitted = true;  // Prevent further submissions
+      userSocket.emit('submit_answer', { sessionId: this.sessionId, selected: index,token:this.playerId });
     },
     startTimer() {
       if (this.timer) clearInterval(this.timer);
@@ -108,21 +102,23 @@ export default {
           this.timeLeft--;
         } else {
           clearInterval(this.timer);
-          // No need to change stage manually, let server trigger the next stage
+          if (this.currentStage === 'answer') {
+            // Move to result stage automatically when time runs out
+            this.currentStage = 'result';
+          }
         }
       }, 1000);
     },
+    nextQuestion() {
+      this.currentStage = 'question'; // Proceed to next question
+      this.answerSubmitted = false; // Allow answering next question
+    },
   },
   beforeUnmount() {
-    playerSocket.off('readTime')
-    playerSocket.off('Result');
-    playerSocket.off('Answer_time');
-
     if (this.timer) clearInterval(this.timer);
   }
 };
 </script>
-
 
   
   
@@ -169,9 +165,6 @@ export default {
   .correct-answer {
     color: green;
     font-weight: bold;
-  }
-  .incorrect-answer {
-    color: red;
   }
   
   button {
