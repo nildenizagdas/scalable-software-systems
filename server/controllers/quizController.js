@@ -172,7 +172,6 @@ const quizzesFromUser = async (req, res) => {
   }
 };
 
-
 const publishedQuizzesFromUser = async (req, res) => {
   const { user_id } = req.body;
   try {
@@ -192,7 +191,7 @@ const publishedQuizzesFromUser = async (req, res) => {
 
 const getAllQuizzes = async (_req, res) => {
   try {
-    const quizes = await Quiz.find();
+    const quizes = await Quiz.find({ published: true });
     return res.status(200).send(quizes);
   } catch (error) {
     res.status(500).json({ message: error.message });

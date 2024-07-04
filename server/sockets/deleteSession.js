@@ -1,6 +1,6 @@
 const Session = require("../models/Session");
 const User = require("../models/User");
-module.exports = (socket,io) => {
+module.exports = (socket, playerNamespace) => {
   socket.on("deleteSession", async (data) => {
     const { sessionId, userID } = data;
     try {
@@ -14,15 +14,11 @@ module.exports = (socket,io) => {
         socket.emit("error", { message: "user doesnt exist" });
         return;
       }
-      const result = await User.findByIdAndDelete(id);
-      if (!session.Host.equals(userID)) {
+      const deletSession = await Session.findByIdAndDelete(sessionId);
+      if (!deletSession) {
         socket.emit("error", {
-          message: "fbi open up, u dont have permission to delete this session",
+          message: "deletion of session failed",
         });
-        return;
-      }
-      if (!result) {
-        socket.emit("error", { message: "mission failed" });
         return;
       }
       socket.emit("sessionDeleted", {
@@ -30,7 +26,7 @@ module.exports = (socket,io) => {
       });
 
       // Broadcast to all players in the session
-      io.to(`${sessionId}-player`).emit("sessionEnded", {
+      playerNamespace.to(`${sessionId}-player`).emit("sessionEnded", {
         message: "The session has been deleted by the host.",
       });
     } catch (findError) {

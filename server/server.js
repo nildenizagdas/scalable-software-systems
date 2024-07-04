@@ -24,7 +24,7 @@ const startSessionHandler = require("./sockets/startSession");
 const startGameHandler = require("./sockets/startGame");
 const deleteSessionHandler = require("./sockets/deleteSession");
 const showResultHandler = require("./sockets/showResult");
-//const submitAnswerHandler = require("./sockets/submitAnswer");
+const submitAnswerHandler = require("./sockets/submitAnswer");
 const answerOptions = require("./sockets/answerOptions");
 const sendQuestion = require("./sockets/sendQuestion");
 
@@ -78,6 +78,7 @@ const playerToUser = new Map();
 // Player Namespace
 playerNamespace.on("connection", (socket) => {
   joinSessionHandler(socket, userNamespace);
+  submitAnswerHandler(socket);
 
   socket.on("linkToUser", (userId) => {
     const userSocketId = userToPlayer.get(userId);
@@ -106,11 +107,11 @@ userNamespace.on("connection", (socket) => {
   //disconnectHandler(socket);
   startSessionHandler(socket);
   startGameHandler(socket, playerNamespace);
-  deleteSessionHandler(socket);
+  deleteSessionHandler(socket, playerNamespace);
   showResultHandler(socket, playerNamespace);
-  //submitAnswerHandler(socket);
+
   sendQuestion(socket, playerNamespace);
-  answerOptions(socket);
+  answerOptions(socket, playerNamespace);
 
   socket.on("linkToPlayer", (playerId) => {
     userToPlayer.set(socket.id, playerId);
