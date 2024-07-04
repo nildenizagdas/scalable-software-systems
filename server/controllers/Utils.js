@@ -43,8 +43,7 @@ const calculateScore = async (question_id, answers_number, time) => {
       return 0;
     }
     const points =
-      ((question.answer_time - time) / question.answer_time) * 1000;
-    console.log("points: ", points);
+      Math.floor(((question.answer_time - time) / question.answer_time) * 1000);
     return Math.max(0, points);
   } catch (error) {
     console.log(error);
