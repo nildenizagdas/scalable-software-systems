@@ -62,7 +62,6 @@ const createQuiz = async (req, res) => {
     }
 
     for (let question of questions) {
-      console.log("the question is:", question);
       quiz = await addQuestion(quiz, question); // Ensure we await adding each question
     }
 

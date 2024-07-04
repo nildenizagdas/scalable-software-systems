@@ -36,6 +36,7 @@ export default {
       pinEntered: false,
       accessPin: "",
       playerName: "",
+      
     };
   },
   mounted() {
@@ -77,14 +78,20 @@ export default {
         alert(error.message);
       });
 
-      playerSocket.on("joinedSession", (data) => {
+      playerSocket.on("joinedSession", (data) => {//fucking int feed
         console.log(data.message);
         if (data.token) {
           setCookie("player_uuid", data.token);
         }
         this.$router.push({
           name: "WaitingRoom",
-          params: { sessionId: data.sessionId },
+          params: {
+          playerName: this.playerName,
+          sessionId: data.sessionId
+          },
+          query: {
+            playerId: data.token
+          }
         });
       });
     },
