@@ -64,14 +64,6 @@ export default {
       if (error) console.error(error);
     });
 
-    // Optionally, you might want to emit an event to get the current players
-    // userSocket.emit('getPlayers', { session_id: this.session_id }, (response) => {
-    //   if (response.success) {
-    //     this.joinedPlayers = response.players;
-    //   } else {
-    //     this.responseMessage = response.message;
-    //   }
-    // });
   },
   computed: {
     messageFromServer() {
@@ -94,6 +86,11 @@ export default {
       });
 
     },
+    beforeUnmount() {
+      userSocket.off('newPlayer');
+      userSocket.off('sendQuestion');
+      userSocket.off('startGame');
+    }
     /* async loadQuiz() {
       try {
         const response = await API.get(`${this.userToDisplay}/${this.quiz_id}`);

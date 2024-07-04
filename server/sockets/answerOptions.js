@@ -8,12 +8,12 @@ module.exports = (socket, playerNamespace) => {
       let session = await Session.findById(sessionId);
       const timestamp = Date.now();
 
-      session.AnswerTime = timestamp;
-
       if (!session) {
         socket.emit("error", { message: "Session not found" });
         return;
       }
+
+      session.AnswerTime = timestamp;
 
       const quizId = session.Quiz;
       const quiz = await Quiz.findById(quizId);
