@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <div class="button-container">
+    <div class="button-container font-krabby">
     <button class="Roundbutton" @click="showPopupPlayquiz"> Play Quiz</button>
     <Register :rvisible="Popup_visible" @close="closePopupPlayquiz"></Register>
     <router-link to="/create">

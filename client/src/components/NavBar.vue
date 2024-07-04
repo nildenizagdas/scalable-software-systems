@@ -109,8 +109,9 @@ body {
 
 .navbar {
   overflow: hidden;
-  background-color: #3700b3;
+  background-color: rgba(0, 0, 0, 0.3) !important;
   user-select: none;
+  z-index: 1000;
 }
 
 .navbar .pagetitle {
@@ -132,7 +133,7 @@ body {
 }
 
 .navbar a:hover:not(.pagetitle) {
-  background-color: #3700b3;
+  background-color: rgba(0, 0, 0, 0.6);
 }
 
 .dropdown {
