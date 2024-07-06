@@ -43,9 +43,9 @@ var QRCode = require("qrcode");
 
 export default {
   name: "QuizLobby",
+  props: ['username'],
   data() {
     return {
-      quiz_id: this.$route.params.quiz_id,
       pin: this.$route.query.pin,
       userId: this.$route.query.token,
       session_id: this.$route.query.session_id,
@@ -79,8 +79,8 @@ export default {
         if (response.success) {
           console.log(response.message);
           this.$router.push({
-            path: "/host/" + this.session_id,
-            query: {  userId: this.userId },
+            path: "/host/" + this.username,
+            query: {  userId: this.userId,sessionId:this.session_id },
           });
         } else {
           console.error(response.message);
