@@ -4,46 +4,44 @@
 
     <RouterLink to="/join">Join Quiz</RouterLink>
 
-    <div v-if="user.loggedIn">
-      <RouterLink to="/mine">My Quizzes</RouterLink>
+    <div class="user-menu">
+      <div class="dropdown" @mouseover="showDropdown" @mouseleave="hideDropdown" :class="{ 'logged-out': !user.loggedIn }">
+        <button class="dropbtn">Menu 
+          <i class="fa fa-caret-down"></i>
+        </button>
+        <div class="dropdown-content" v-if="dropdownVisible">
+          <div v-if="user.loggedIn">
+            <RouterLink to="/mine">My Quizzes</RouterLink>
+            <RouterLink to="/create">Create Quiz</RouterLink>
+            <RouterLink to="/play">Play Quiz</RouterLink>
+            <a @click="logout">Logout</a>
+          </div>
+          <div v-else>
+            <a @click="showRegister">Register</a>
+            <Register :rvisible="register_visible" @close="closeRegister"></Register>
 
-      <RouterLink to="/create">Create Quiz</RouterLink>
+            <a @click="showLogin">Login</a>
+            <Login :lvisible="login_visible" @close="closeLogin"></Login>
 
-      <a class="user_management" @click="logout">Logout</a>
-
-      <RouterLink to="/mine" class="user_management">
-        <u>{{ user.name }}</u>
-      </RouterLink>
-    </div>
-    <div v-else>
-      <a class="user_management" @click="showRegister">Register</a>
-      <Register :rvisible="register_visible" @close="closeRegister"></Register>
-
-      <a class="user_management" @click="showLogin">Login</a>
-      <Login :lvisible="login_visible" @close="closeLogin"></Login>
-    </div>
-
-    <!-- 
-    <div class="dropdown" @mouseover="showDropdown" @mouseleave="hideDropdown">
-      <button class="dropbtn">Menu 
-        <i class="fa fa-caret-down"></i>
-      </button>
-      <div class="dropdown-content" v-if="dropdownVisible">
-        <a href="#link1">Link 1</a>
-        <a href="#link2">Link 2</a>
-        <a href="#link3">Link 3</a>
+            <RouterLink to="/create">Create Quiz</RouterLink>
+            <RouterLink to="/play">Play Quiz</RouterLink>
+          </div>
+        </div>
       </div>
-    </div>  
-    -->
+  
+      <div class="user-info" v-if="user.loggedIn">
+        <span class="username">{{ user.name }}</span>
+      </div>
+    </div>
   </div>
 </template>
 
 <script>
-import Register from "./RegisterField.vue";
-import Login from "./LoginField.vue";
-import { deleteCookie } from "../helpers.js";
-import API from "../api";
-import { userStorage as user } from "../globalStorage.js";
+import axios from 'axios';
+import Register from './RegisterField.vue';
+import Login from './LoginField.vue';
+import { getCookie, deleteCookie } from '../helpers.js';
+import { userStorage as user } from '../globalStorage.js';
 
 export default {
   components: {
@@ -63,19 +61,20 @@ export default {
   methods: {
     async logout() {
       try {
-        const res = await API.post("/logout");
-        console.log("Respose received:", res.data);
+        const res = await axios.get('/api/logout', {
+          headers: { 'authorization': `Bearer ${getCookie('token')}` }
+        });
+        console.log('Response received:', res.data);
 
-        if (res.status == 200) {
-          deleteCookie("token");
-          deleteCookie("refreshToken");
-          deleteCookie("username");
+        if (res.status === 200) {
+          deleteCookie('token');
+          deleteCookie('username');
           user.setLoggedOut();
           /* // Redirect to home page
-          this.$router.push({name: 'HomePage'}) */
+          this.$router.push({ name: 'HomePage' }); */
         }
       } catch (error) {
-        console.error(error.response?.data);
+        console.error(error.response.data);
       }
     },
     showRegister() {
@@ -111,21 +110,31 @@ body {
   overflow: hidden;
   background-color: rgba(0, 0, 0, 0.3) !important;
   user-select: none;
-  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
 }
 
 .navbar .pagetitle {
   font-weight: bold;
+  padding: 14px 20px;
+  margin: 0;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
 }
 
 .navbar a {
-  float: left;
-  display: block;
   color: white;
   text-align: center;
   padding: 14px 20px;
   text-decoration: none;
   cursor: pointer;
+  display: block;
 }
 
 .navbar .user_management {
@@ -137,8 +146,11 @@ body {
 }
 
 .dropdown {
-  float: left;
   overflow: hidden;
+}
+
+.dropdown.logged-out {
+  margin-left: -30px; /* Adjusted to ensure full visibility of "Create a Quiz" */
 }
 
 .dropdown .dropbtn {
@@ -154,7 +166,7 @@ body {
 }
 
 .dropdown-content {
-  display: block;
+  display: none;
   position: absolute;
   background-color: #f9f9f9;
   min-width: 160px;
@@ -175,7 +187,21 @@ body {
   background-color: #ddd;
 }
 
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
 .dropdown:hover .dropbtn {
   background-color: #3700b3;
+}
+
+.user-info {
+  margin-left: 10px; /* Adjusted for spacing */
+}
+
+.username {
+  color: white;
+  font-weight: bold;
+  padding: 14px 20px;
 }
 </style>
