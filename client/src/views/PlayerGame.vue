@@ -74,6 +74,11 @@ export default {
       this.timeLeft = data.answer_time;
       this.startTimer();
     });
+    playerSocket.on('sessionEnded',(data)=>{
+      console.log(data.message);
+      this.$router.push('/join/');
+      
+    })
 
     playerSocket.on('Result', (data) => {
       this.currentStage = 'result';

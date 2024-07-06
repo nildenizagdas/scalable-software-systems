@@ -44,10 +44,11 @@
 
   export default {
     name: 'HostGame',
-    props: ['sessionId'],
+    props: ['username'],
     data() {
       return {
         userId: this.$route.query.userId,
+        sessionId:this.$route.query.sessionId,
         question: [],
         answer_options:{},
         timeLeft: 0,
@@ -86,6 +87,10 @@
         console.log(data.message);
         userSocket.emit("deleteSession", {
           sessionId: this.sessionId,
+        });
+        this.$router.push({
+          path:"/user/"+this.usname,
+          
         });
       });
 
