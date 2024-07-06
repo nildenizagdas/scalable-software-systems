@@ -1,12 +1,12 @@
 <template>
-    <UserScore/>
+    <ScoreBoard/>
     
 </template>
   
   
 <script>
-import UserScore from "../components/UserScore.vue";
-//import ScoreBoard from "../components/ScoreBoard.vue";
+//import UserScore from "../components/UserScore.vue";
+import ScoreBoard from "../components/ScoreBoard.vue";
 
 export default {
   data() {
@@ -14,8 +14,8 @@ export default {
     };
   },
   components: {
-    UserScore,
-    //ScoreBoard,
+    //UserScore,
+    ScoreBoard,
   },
   methods: {
     

@@ -3,6 +3,9 @@ module.exports = {
   darkMode: "media", // already correctly set to 'media'
   theme: {
     extend: {
+      colors: {
+        'custom-color': '#fff6e9',
+      },
       fontFamily: {
         krabby: ["KrabbyPatty", "sans-serif"],
       },

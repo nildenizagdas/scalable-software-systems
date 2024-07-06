@@ -1,8 +1,8 @@
 <template>
   <header class="bg-custom">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <NavBar></NavBar>
   </header>
-
   <body class="bg-custom min-h-screen flex items-center justify-center">
     <!-- HERE THE SUBPAGES ARE EMBEDDED -->
     <RouterView />
