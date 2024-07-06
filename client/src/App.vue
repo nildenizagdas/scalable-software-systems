@@ -65,6 +65,10 @@ export default {
   padding: 20px;
 }
 
+.custom-shadow {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5); /* Example custom shadow */
+}
+
 /* global Button styling */
 .default-btn {
   background-color: #ffa500;

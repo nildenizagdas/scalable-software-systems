@@ -1,5 +1,5 @@
 <template>
-  <div class="main-body flex flex-col items-center justify-center w-[90%] sm:w-3/4 md:w-1/2 lg:w-1/2">
+  <div class="main-body flex flex-col items-center justify-center w-[90%] sm:w-3/4 md:w-1/2 lg:w-1/2 custom-shadow">
     <div class="relative flex items-baseline justify-center">
       <p class="text-2xl lg:text-3xl xl:text-4xl font-bold font-krabby">Your Score: &nbsp;</p>
       <p class="text-2xl lg:text-3xl xl:text-4xl font-bold text-blue-900"> {{ displayScore }} </p>
@@ -37,7 +37,7 @@ export default {
       return this.post_score - this.previous_score;
     },
     scoreChangeClass() {
-      return this.showScoreAnimation === true ? 'text-green-500' : 'text-red-500';
+      return this.showScoreAnimation === true ? 'text-green-600' : 'text-red-600';
     },
   },
   mounted() {
@@ -115,13 +115,5 @@ export default {
     opacity: 0;
     transform: translateX(-40px);
   }
-}
-
-.text-green-500 {
-  color: green;
-}
-
-.text-red-500 {
-  color: red;
 }
 </style>

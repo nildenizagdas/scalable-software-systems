@@ -1,11 +1,14 @@
 <template>
-    <ScoreBoard/>
+    <div class="grid grid-col-1 w-full place-items-center">
+        <UserScore/>
+        <ScoreBoard/>
+    </div>
     
 </template>
   
   
 <script>
-//import UserScore from "../components/UserScore.vue";
+import UserScore from "../components/UserScore.vue";
 import ScoreBoard from "../components/ScoreBoard.vue";
 
 export default {
@@ -14,7 +17,7 @@ export default {
     };
   },
   components: {
-    //UserScore,
+    UserScore,
     ScoreBoard,
   },
   methods: {
