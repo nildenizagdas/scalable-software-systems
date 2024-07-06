@@ -1,4 +1,12 @@
 const Result = require("../models/Quiz_Result");
+const leaderboard = require("../models/leaderboard");
+const Leaderboard = require("../models/leaderboard");
+
+const getLeaderboard = async (req, res) => {
+  const { sessionId } = req.body;
+  const leaderboard = await Leaderboard.findById(sessionId);
+  return res.status(200).json(leaderboard);
+};
 
 const getQuizResult = async (req, res) => {
   const { session_id, question_id } = req.body;
@@ -18,7 +26,7 @@ const getQuizResult = async (req, res) => {
       return res.status(404).json({ message: "No such Session found" });
     }
 
-    return res.sttus(200).json(result);
+    return res.status(200).json(result);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -27,4 +35,5 @@ const getQuizResult = async (req, res) => {
 
 module.exports = {
   getQuizResult,
+  getLeaderboard,
 };

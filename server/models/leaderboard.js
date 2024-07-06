@@ -1,3 +1,5 @@
+const mongoose = require("mongoose");
+
 const leaderboardSchema = new Schema({
   sessionId: {
     type: mongoose.Schema.Types.ObjectId,
@@ -6,10 +8,10 @@ const leaderboardSchema = new Schema({
   },
   ranks: [
     {
-      name: { type: String, required: true },
+      nickname: { type: String, required: true },
       score: { type: Number, required: true },
     },
   ],
 });
-const leaderboard = mongoose.model("leaderboard", leaderboardSchemaSchema);
-module.exports = leaderboard;
+const Leaderboard = mongoose.model("Leaderboard", leaderboardSchema);
+module.exports = Leaderboard;

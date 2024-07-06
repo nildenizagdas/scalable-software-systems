@@ -3,6 +3,7 @@ const Player = require("../models/Player");
 const Result = require("../models/Quiz_Result");
 const Quiz = require("../models/Quiz");
 const Question = require("../models/Question");
+const Leaderboard = require("../models/leaderboard");
 module.exports = (socket, playerNamespace) => {
   socket.on("showResult", async (data) => {
     // incre
@@ -42,6 +43,17 @@ module.exports = (socket, playerNamespace) => {
         })
       );
       leaderboard.sort((a, b) => b.score - a.score);
+      //if there are no questions anymore we save the leaderboard
+
+      index = session.questionIndex;
+
+      if (index >= quiz.questions.length) {
+        const newLeaderboard = new Leaderboard({
+          sessionId: session._id,
+          ranks: leaderboard,
+        });
+        await newLeaderboard.save();
+      }
 
       await session.save();
 
