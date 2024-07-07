@@ -14,6 +14,9 @@ module.exports = {
         '16': '4rem',
         '20': '5rem',
       },
+      spacing: {
+        'custom_timer' : '13rem',
+      },
     },
   },
   variants: {

@@ -1,5 +1,11 @@
 <template>
   <div class="Quiz-container">
+    <div class="Topbar text-center">
+        <h1>(?/??)</h1>
+    </div>
+    <div class="Timer absolute top-30 right-custom_timer text-center font-krabby">
+        <h2> 30 </h2>
+    </div>
     <div class="Question">
         <h6> Quiz Question </h6>
     </div>
@@ -27,17 +33,41 @@
 .Quiz-container {
   display: flex;
   flex-direction: column;
+}
+
+.Topbar {
+  width: 80px;
+  background-color: rgba(97, 176, 97, 0.909);
+  border-top-right-radius: 10px;
+  border-top-left-radius: 10px;
+  font-size: 20px;
+}
+
+.Timer {
+  height: 100px;
+  width: 100px;
+  background-color: #c6bebe;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  margin-left: 20px;
+  font-size: 30px;
   align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 16px 0 rgba(0, 0, 0, 0.272), 0 17px 50px 0 rgba(0,0,0,0.19);
 }
 
 .Question {
+    align-items: center;
     width: 1000px;
     height: 200px;
     padding: 15px;
     background-color: white;
-    border-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
     text-align: justify;
     margin-bottom: 30px;
+    box-shadow: 5px 8px #888888;
 }
 
 .Answer_button {
@@ -52,11 +82,12 @@
 .Answer_button button {
   width: 100%; /* with this width and margin 0 auto in above will locate the buttons centered */
   height: 150px;
-  border-radius: 20px;
+  border-radius: 10px;
   border: none;
   cursor: pointer;
   font-size: 16px;
   transition: background-color 0.3s;
+  box-shadow: 0 12px 16px 0 rgba(0, 0, 0, 0.272), 0 17px 50px 0 rgba(0,0,0,0.19);
 }
 
 /* Different button colors */
