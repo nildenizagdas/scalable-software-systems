@@ -7,7 +7,7 @@
         <p
           v-if="showScoreAnimation !== null"
           :key="scoreChangeKey"
-          class="absolute left-full ml-4 sm:ml-6 text-2xl lg:text-3xl xl:text-4xl font-bold"
+          class="absolute left-full sm:ml-6 text-2xl lg:text-3xl xl:text-4xl font-bold"
           :class="scoreChangeClass"
           style="width: 50px;"
         >

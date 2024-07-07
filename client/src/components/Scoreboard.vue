@@ -8,7 +8,6 @@
       <div class="absolute right-1 mr-5 font-bold text-blue-900"> {{ player.score }} </div>
     </div>
     </TransitionGroup>
-    <button @click="add" class="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Add Item</button>
   </div>
   
   </template>
@@ -28,15 +27,6 @@
       };
     },
     methods: {
-      add() {
-        const newItem = {
-        name: 'New Player',
-        pos: this.nextPos,
-        score: 0,
-        };
-        this.playerListLocal.push(newItem);
-        this.nextPos++;
-      },
       fillList(player) {
         const newItem = {
         name: player.name,

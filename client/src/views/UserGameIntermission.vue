@@ -1,9 +1,11 @@
 <template>
+  <div></div>
+  <div class="flex items-center justify-center h-screen w-full">
     <div class="grid grid-col-1 w-full place-items-center">
         <UserScore/>
         <ScoreBoard/>
     </div>
-    
+  </div>
 </template>
   
   
