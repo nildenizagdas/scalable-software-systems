@@ -157,21 +157,26 @@ export default {
         "/user/" + this.userToDisplay + "/" + this.quiz_id + "/edit"
       );
     },
-    hostQuiz() {
-      userSocket.emit("startSession", { quiz_id: this.quiz_id }, (response) => {
-        if (response.success) {
-          console.log("Received response from server:", response);
-
-          localStorage.setItem("joinPIN", JSON.stringify(response.pin));
-          this.$router.push({
-            name: "HostLobby",
-            params: { sessionId: response.session_id },
-          });
-        } else {
-          this.errorMessage = response.message;
-          console.error("Error from server:", response);
+    playQuiz() {
+      userSocket.emit(
+        "startSession",
+        {
+          quiz_id: this.quiz_id,
+          socketId: userSocket.id,
+        },
+        (response) => {
+          if (response.success) {
+            console.log("Received response from server:", response);
+            this.$router.push({
+              path: "/lobby/" + this.quiz_id,
+              query: { pin: response.pin, session_id: response.session_id },
+            });
+          } else {
+            this.errorMessage = response.message;
+            console.error("Error from server:", response);
+          }
         }
-      });
+      );
       userSocket.on("error", (error) => {
         console.error("Error from server:", error);
         this.errorMessage = error.message;
@@ -204,6 +209,10 @@ export default {
     showResults() {
       alert("This feature is not implemented yet.");
     },
+  },
+  beforeUnmount() {
+    userSocket.off("startSession");
+    userSocket.off("error");
   },
 };
 </script>

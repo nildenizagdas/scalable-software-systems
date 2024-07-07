@@ -60,15 +60,15 @@ const routes = [
     component: () => import("./views/PlayerLobby.vue"),
   },
   {
-    path: "/lobby/:sessionId/host",
-    name: "HostLobby",
+    path: "/lobby/:username",
+    name: "Lobby",
     props: true,
     component: () => import("./views/HostLobby.vue"),
   },
 
   /* GAME */
   {
-    path: "/host/:sessionId",
+    path: "/host/:username",
     name: "HostGame",
     props: true,
     component: () => import("./views/HostGame.vue"),

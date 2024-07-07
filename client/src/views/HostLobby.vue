@@ -39,13 +39,12 @@ var QRCode = require("qrcode");
 
 export default {
   name: "QuizLobby",
-  props: {
-    sessionId: String,
-  },
+  props: ["username"],
   data() {
     return {
-      pin: localStorage.getItem("joinPIN"),
-
+      pin: this.$route.query.pin,
+      userId: this.$route.query.token,
+      session_id: this.$route.query.session_id,
       joinedPlayers: [],
       responseMessage: "",
       clientMessage: "",
@@ -68,18 +67,23 @@ export default {
       if (error) console.error(error);
     });
   },
+  computed: {
+    messageFromServer() {
+      return this.$route.query.message || "";
+    },
+  },
   methods: {
-    startHostingGame() {
-      userSocket.emit("sendQuestion", { sessionId: this.sessionId });
+    startGame() {
+      userSocket.emit("sendQuestion", { sessionId: this.session_id });
       userSocket.emit(
         "startGame",
-        { sessionId: this.sessionId },
+        { session_id: this.session_id },
         (response) => {
           if (response.success) {
             console.log(response.message);
             this.$router.push({
-              name: "HostGame",
-              params: { sessionId: this.sessionId },
+              path: "/host/" + this.username,
+              query: { userId: this.userId, sessionId: this.session_id },
             });
           } else {
             console.error(response.message);
@@ -87,15 +91,35 @@ export default {
         }
       );
     },
+    beforeUnmount() {
+      userSocket.off("newPlayer");
+      userSocket.off("sendQuestion");
+      userSocket.off("startGame");
+    },
+    /* async loadQuiz() {
+      try {
+        const response = await API.get(`${this.userToDisplay}/${this.quiz_id}`);
+        this.quiz = response.data;
+      } catch (error) {
+        console.error("Failed to fetch quiz:", error);
+        if (
+          error.response &&
+          error.response.data.message === "Quiz not found"
+        ) {
+          console.log("Quiz not found. Redirecting...");
+          this.$router.push({ name: "404NotFound" });
+        }
+      }
+    }, */
   },
-  beforeRouteLeave(to, from, next) {
-    const answer = window.confirm("Do you really want to exit the game?");
-    if (answer) {
-      next();
-    } else {
-      next(false);
-    }
-  },
+  // beforeRouteLeave(to, from, next) {
+  //   const answer = window.confirm("Do you really want to exit the game?");
+  //   if (answer) {
+  //     next();
+  //   } else {
+  //     next(false);
+  //   }
+  // },
 };
 </script>
 

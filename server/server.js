@@ -1,13 +1,14 @@
+require('dotenv').config();
 const express = require("express");
 const http = require("http");
 const cors = require("cors");
 const { Server } = require("socket.io");
 const { instrument } = require("@socket.io/admin-ui"); // Import the instrument function
 const mongoose = require("mongoose");
+const User = require("./models/User.js");
 const bodyParser = require("body-parser");
 
 const {
-  authenticateToken,
   authenticateSocket,
 } = require("./middleware/authenticate");
 
@@ -32,8 +33,7 @@ app.use(cors()); // to allow cross origin requests
 
 app.use(bodyParser.json()); // to convert the request into JSON
 
-let mongoUrl =
-  "mongodb+srv://3sprojectpp:Kah00t1stTeuer%21@test-cluster.vujnbgr.mongodb.net/?retryWrites=true&w=majority&appName=test-cluster";
+let mongoUrl = process.env.MONGODB_URL || "mongodb+srv://3sprojectpp:Kah00t1stTeuer%21@test-cluster.vujnbgr.mongodb.net/?retryWrites=true&w=majority&appName=test-cluster";;
 
 mongoose
   .connect(mongoUrl)
@@ -43,18 +43,22 @@ mongoose
 app.use("/api/", userRouter);
 app.use("/api/", authRouter);
 app.use("/api/", quizRouter);
-app.use(authenticateToken);
 app.use("/api/", resultRouter);
 
 const server = http.createServer(app);
 
-let PORT = 3000;
+let PORT = process.env.SERVER_PORT || 3000;
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Server and Socket.IO running at http://localhost:${PORT}`);
 });
 
 const io = new Server(server, {
-  connectionStateRecovery: {},
+  connectionStateRecovery: {
+    // The default values below are meant to be changed
+    maxDisconnectionDuration: 2 * 60 * 1000, // 2 minutes
+    skipMiddlewares: true, // when the transport is upgraded during a reconnection, the middlewares will not be called again
+  },
+
   cors: {
     origin: [
       "http://localhost:8080",
@@ -103,8 +107,12 @@ userNamespace.use((socket, next) => {
 });
 
 userNamespace.on("connection", (socket) => {
-  //reconnectPlayerHandler(socket);
-  //disconnectHandler(socket);
+  const { user_id } = socket.decoded;
+  console.log("new", user_id, socket.data);
+  if (socket.recovered) {
+    const { user_id } = socket.decoded;
+    console.log("ding dong", user_id);
+  }
   startSessionHandler(socket);
   startGameHandler(socket, playerNamespace);
   deleteSessionHandler(socket, playerNamespace);
@@ -118,7 +126,15 @@ userNamespace.on("connection", (socket) => {
     playerToUser.set(playerId, socket.id);
   });
 
-  socket.on("disconnect", () => {
+  // socket.on("room joined", (attemptNumber) => {
+  //   console.log(`Client reconnected: ${socket.id}, attempt: ${attemptNumber}`);
+  // });
+
+  socket.on("disconnect", async () => {
+    // const { user_id } = socket.decoded;
+    // const user = await User.findById(user_id);
+    // user.isConnected = false;
+    //await user.save();
     const playerId = userToPlayer.get(socket.id);
     userToPlayer.delete(socket.id);
     playerToUser.delete(playerId);
