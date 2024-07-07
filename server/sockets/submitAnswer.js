@@ -42,7 +42,7 @@ module.exports = (socket, userNamespace) => {
     });
 
     userNamespace
-      .to(session.Host)
+      .to(`${session.Host}-user`)
       .emit("answerSubmit", { message: "user submitted answer" });
   });
 };

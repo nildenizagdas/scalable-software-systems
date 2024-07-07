@@ -67,7 +67,7 @@ module.exports = (socket, userNamespace) => {
 
       // Usage example
       if (isSocketConnected(userNamespace, user.hostSocket)) {
-        userNamespace.to(user.hostSocket).emit("newPlayer", { nickname });
+        userNamespace.to(`${user._id}-user`).emit("newPlayer", { nickname });
       } else {
         console.log("Host socket not connected");
         socket.emit("error", { message: "Host not currently connected" });
