@@ -119,7 +119,7 @@ export default {
         this.$router.push({
           name: "PlayerLobby",
           params: {
-            sessionId: data.sessionId,
+            session_id: data.sessionId,
           },
         });
       });

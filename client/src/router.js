@@ -54,27 +54,27 @@ const routes = [
 
   /* LOBBY */
   {
-    path: "/lobby/:sessionId/player",
+    path: "/lobby/:session_id/host",
+    name: "HostLobby",
+    props: true,
+    component: () => import("./views/HostLobby.vue"),
+  },
+  {
+    path: "/lobby/:session_id",
     name: "PlayerLobby",
     props: true,
     component: () => import("./views/PlayerLobby.vue"),
   },
-  {
-    path: "/lobby/:username",
-    name: "Lobby",
-    props: true,
-    component: () => import("./views/HostLobby.vue"),
-  },
 
   /* GAME */
   {
-    path: "/host/:username",
+    path: "/host/:session_id",
     name: "HostGame",
     props: true,
     component: () => import("./views/HostGame.vue"),
   },
   {
-    path: "/play/:sessionId/:playerName",
+    path: "/play/:session_id/",
     name: "PlayGame",
     props: true,
     component: () => import("./views/PlayGame.vue"),

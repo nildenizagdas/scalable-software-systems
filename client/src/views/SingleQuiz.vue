@@ -67,7 +67,7 @@
     <button
       class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-8 rounded"
       @click="hostQuiz()">
-      Host Quiz
+      Host Live
     </button>
     &nbsp;
 
@@ -157,7 +157,7 @@ export default {
         "/user/" + this.userToDisplay + "/" + this.quiz_id + "/edit"
       );
     },
-    playQuiz() {
+    hostQuiz() {
       userSocket.emit(
         "startSession",
         {
@@ -167,9 +167,11 @@ export default {
         (response) => {
           if (response.success) {
             console.log("Received response from server:", response);
+
+            localStorage.setItem("pin", response.pin);
+
             this.$router.push({
-              path: "/lobby/" + this.quiz_id,
-              query: { pin: response.pin, session_id: response.session_id },
+              path: "/lobby/" + response.session_id + "/host",
             });
           } else {
             this.errorMessage = response.message;

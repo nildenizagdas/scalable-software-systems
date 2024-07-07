@@ -39,12 +39,12 @@ var QRCode = require("qrcode");
 
 export default {
   name: "QuizLobby",
-  props: ["username"],
+  props: {
+    session_id: String,
+  },
   data() {
     return {
-      pin: this.$route.query.pin,
-      userId: this.$route.query.token,
-      session_id: this.$route.query.session_id,
+      pin: localStorage.getItem("pin"),
       joinedPlayers: [],
       responseMessage: "",
       clientMessage: "",
@@ -73,7 +73,7 @@ export default {
     },
   },
   methods: {
-    startGame() {
+    startHostingGame() {
       userSocket.emit("sendQuestion", { sessionId: this.session_id });
       userSocket.emit(
         "startGame",
@@ -82,8 +82,7 @@ export default {
           if (response.success) {
             console.log(response.message);
             this.$router.push({
-              path: "/host/" + this.username,
-              query: { userId: this.userId, sessionId: this.session_id },
+              path: "/host/" + this.session_id,
             });
           } else {
             console.error(response.message);
@@ -96,30 +95,15 @@ export default {
       userSocket.off("sendQuestion");
       userSocket.off("startGame");
     },
-    /* async loadQuiz() {
-      try {
-        const response = await API.get(`${this.userToDisplay}/${this.quiz_id}`);
-        this.quiz = response.data;
-      } catch (error) {
-        console.error("Failed to fetch quiz:", error);
-        if (
-          error.response &&
-          error.response.data.message === "Quiz not found"
-        ) {
-          console.log("Quiz not found. Redirecting...");
-          this.$router.push({ name: "404NotFound" });
-        }
-      }
-    }, */
   },
-  // beforeRouteLeave(to, from, next) {
-  //   const answer = window.confirm("Do you really want to exit the game?");
-  //   if (answer) {
-  //     next();
-  //   } else {
-  //     next(false);
-  //   }
-  // },
+  beforeRouteLeave(to, from, next) {
+    const answer = window.confirm("Do you really want to exit the game?");
+    if (answer) {
+      next();
+    } else {
+      next(false);
+    }
+  },
 };
 </script>
 

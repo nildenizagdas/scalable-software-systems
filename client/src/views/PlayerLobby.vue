@@ -16,7 +16,9 @@ import { playerSocket } from "../socket";
 
 export default {
   name: "WaitingRoom",
-  props: ["sessionId"],
+  props: {
+    session_id: String,
+  },
   data() {
     return {
       playerName: localStorage.getItem("playerName"),
@@ -32,7 +34,7 @@ export default {
         console.log(data.message);
         this.$router.push({
           name: "PlayGame",
-          params: { sessionId: this.sessionId },
+          params: { session_id: this.session_id },
         });
       });
 

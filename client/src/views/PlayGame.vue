@@ -49,7 +49,9 @@ import { userSocket } from "../socket";
 
 export default {
   name: "PlayerGame",
-  props: ["sessionId"],
+  props: {
+    session_id: String,
+  },
   data() {
     return {
       playerId: localStorage.getItem("playerId"),
@@ -107,7 +109,7 @@ export default {
     submitAnswer(index) {
       this.answerSubmitted = true; // Prevent further submissions
       userSocket.emit("submit_answer", {
-        sessionId: this.sessionId,
+        sessionId: this.session_id,
         selected: index,
         token: this.playerId,
       });

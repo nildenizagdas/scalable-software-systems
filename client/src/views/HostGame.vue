@@ -36,20 +36,23 @@
       </ul>
       <button @click="nextQuestion">Next Question</button>
     </div>
-    Hosting Game {{ sessionId }}
+    Hosting Game {{ session_id }}
   </div>
 </template>
 
 <script>
 import { userSocket } from "../socket";
+import { getCookie } from "../helpers";
 
 export default {
   name: "HostGame",
-  props: ["username"],
+  props: {
+    session_id: String,
+  },
   data() {
     return {
-      userId: this.$route.query.userId,
-      sessionId: this.$route.query.sessionId,
+      userId: getCookie("token"),
+
       question: [],
       answer_options: {},
       timeLeft: 0,
@@ -61,6 +64,12 @@ export default {
     };
   },
   mounted() {
+    if (!this.userId) {
+      console.error("Missing user ID");
+      alert("You need to log in to host a game");
+      return;
+    }
+
     this.initializeGameState();
     this.setupSocketListeners();
   },
@@ -107,8 +116,8 @@ export default {
 
       userSocket.on("finishedPlaying", (data) => {
         console.log(data.message);
-        userSocket.emit("deleteSession", { sessionId: this.sessionId });
-        this.$router.push({ path: "/user/" + this.usname });
+        userSocket.emit("deleteSession", { sessionId: this.session_id });
+        this.$router.push("/");
       });
 
       userSocket.on("error", (error) => {
@@ -117,7 +126,7 @@ export default {
       });
     },
     nextQuestion() {
-      userSocket.emit("sendQuestion", { sessionId: this.sessionId });
+      userSocket.emit("sendQuestion", { sessionId: this.session_id });
       this.currentStage = "waiting"; // Optionally show a loading or waiting message
     },
     startTimer() {
@@ -129,9 +138,11 @@ export default {
         } else {
           clearInterval(this.timer);
           if (this.currentStage === "question") {
-            userSocket.emit("showAnswerOptions", { sessionId: this.sessionId });
+            userSocket.emit("showAnswerOptions", {
+              sessionId: this.session_id,
+            });
           } else if (this.currentStage === "answer") {
-            userSocket.emit("showResult", { sessionId: this.sessionId });
+            userSocket.emit("showResult", { sessionId: this.session_id });
           }
         }
       }, 1000);
