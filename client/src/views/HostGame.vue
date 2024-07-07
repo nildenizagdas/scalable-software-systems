@@ -95,6 +95,14 @@ export default {
         this.startTimer();
       });
 
+      userSocket.on('answerSubmit', (data) => {
+        console.log(data.message);
+      });
+
+      userSocket.on('answerSubmit', (data) => {
+        console.log(data.message);
+      });
+
       userSocket.on("answerSubmit", (data) => {
         console.log(data.message);
       });

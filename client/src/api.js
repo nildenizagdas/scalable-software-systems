@@ -9,7 +9,7 @@ API.interceptors.request.use(
   async (config) => {
     const refresh = getCookie("refreshToken");
     const token = getCookie("token");
-    if (refresh && isTokenExpired(token)) {
+    if (!token && refresh && isTokenExpired(token)) {
       const res = await axios.post("http://localhost:3000/api/token", {
         refreshToken: refresh,
       });
@@ -30,3 +30,4 @@ API.interceptors.request.use(
   }
 );
 
+export default API;

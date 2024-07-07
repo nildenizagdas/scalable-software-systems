@@ -43,7 +43,7 @@ module.exports = (socket) => {
         playerSocket: [],
       });
       await session.save();
-      socket.join(user_id);
+      socket.join(`${user_id}-user`);
 
       callback({
         success: true,
