@@ -20,6 +20,12 @@ const routes = [
   },
 
   {
+    path: "/quizplay",
+    name: "Play",
+    component: () => import("./views/QuizPlay.vue"),
+  },
+
+  {
     path: "/user/:user_name",
     props: true,
     component: () => import("./views/UserQuizzes.vue"),
