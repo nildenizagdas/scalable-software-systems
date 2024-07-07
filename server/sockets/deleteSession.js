@@ -2,7 +2,7 @@ const Session = require("../models/Session");
 const User = require("../models/User");
 module.exports = (socket, playerNamespace) => {
   socket.on("deleteSession", async (data) => {
-    const { sessionId, userID } = data;
+    const { sessionId } = data;
     try {
       const session = await Session.findById(sessionId);
       if (!session) {

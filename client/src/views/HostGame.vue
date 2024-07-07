@@ -85,7 +85,7 @@
       userSocket.on('finishedPlaying', (data) => {
         console.log(data.message);
         userSocket.emit("deleteSession", {
-          sessionId: this.sessionId, userID: this.userId
+          sessionId: this.sessionId,
         });
       });
 
@@ -117,6 +117,11 @@
     },
     beforeUnmount() {
       if (this.timer) clearInterval(this.timer);
+      userSocket.off('newQuestion');
+      userSocket.off('newAnswers');
+      userSocket.off('Result');
+      userSocket.off('finishedPlaying');
+      userSocket.off('error');
     }
   };
   </script>

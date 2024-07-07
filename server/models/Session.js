@@ -1,6 +1,5 @@
 const mongoose = require("mongoose");
 const crypto = require("crypto");
-const { type } = require("os");
 
 function generatePIN() {
   const pinLength = 6;

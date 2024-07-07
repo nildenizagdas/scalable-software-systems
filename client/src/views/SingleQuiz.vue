@@ -161,6 +161,7 @@ export default {
         "startSession",
         {
           quiz_id: this.quiz_id,
+          socketId: userSocket.id
         },
         (response) => {
           if (response.success) {
@@ -205,6 +206,10 @@ export default {
       }
     },
   },
+  beforeUnmount() {
+    userSocket.off('startSession');
+    userSocket.off('error');
+  }
 };
 </script>
 
