@@ -49,7 +49,7 @@ const routes = [
     path: "/join/:pin?", // ? makes the parameter optional
     name: "JoinQuiz",
     props: true,
-    component: () => import("./views/JoinQuiz.vue"),
+    component: () => import("./views/JoinQuizView.vue"),
   },
 
   {

@@ -1,5 +1,5 @@
 <template>
-  <div class="main-body">
+  <div class="main-body w-1/3">
     <h1 class="text-4xl text-center mb-4 font-krabby">Join a quiz</h1>
     <div v-if="!pin && !pinEntered">
       Enter Game PIN:

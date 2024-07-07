@@ -6,6 +6,10 @@ module.exports = {
       fontFamily: {
         krabby: ["KrabbyPatty", "sans-serif"],
       },
+      spacing: {
+        'custom1': '5.63rem', // Dropdown menu spacing mediumscreen
+        'custom2': '0.63rem', // Dropdown menu spacing below mediumscreen
+      },
     },
   },
   variants: {

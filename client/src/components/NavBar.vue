@@ -1,19 +1,20 @@
 <template>
   <div class="navbar">
-    <RouterLink to="/" class="pagetitle">Quiz Qualle</RouterLink>
-
-    <RouterLink to="/join">Join Quiz</RouterLink>
-
+    <RouterLink to="/" class="pagetitle font-krabby text-white text-2xl md:text-3xl ml-0 md:ml-20">Quiz Qualle</RouterLink>
     <div class="user-menu">
-      <div class="dropdown" @mouseover="showDropdown" @mouseleave="hideDropdown" :class="{ 'logged-out': !user.loggedIn }">
-        <button class="dropbtn">Menu 
-          <i class="fa fa-caret-down"></i>
+      <div class="user-info" v-if="user.loggedIn">
+        <span class="username flex text-gray-300">logged in as <RouterLink to="/mine" class="underline ml-2 text-white font-bold">{{ user.name }}</RouterLink></span>
+      </div>
+      <div class="dropdown mr-0 md:mr-20" @click="toggleDropdown" :class="{ 'logged-out': !user.loggedIn }" ref="dropdown">
+        <button class="dropbtn"> 
+          <font-awesome-icon :icon="['fas', 'bars']" class="text-2xl"/>
         </button>
-        <div class="dropdown-content" v-if="dropdownVisible">
+        <div class="z-10 py-2 dropdown-content absolute right-custom2 md:right-custom1" v-if="dropdownVisible">
           <div v-if="user.loggedIn">
-            <RouterLink to="/mine">My Quizzes</RouterLink>
-            <RouterLink to="/create">Create Quiz</RouterLink>
-            <RouterLink to="/play">Play Quiz</RouterLink>
+            <RouterLink to="/mine" class="border-b-2 border-gray-100">My Quizzes</RouterLink>
+            <RouterLink to="/join" class="border-b-2 border-gray-100">Join Quiz</RouterLink>
+            <RouterLink to="/create" class="border-b-2 border-gray-100">Create Quiz</RouterLink>
+            <RouterLink to="/browse" class="border-b-2 border-gray-100">Browse for Quiz</RouterLink>
             <a @click="logout">Logout</a>
           </div>
           <div v-else>
@@ -27,10 +28,6 @@
             <RouterLink to="/play">Play Quiz</RouterLink>
           </div>
         </div>
-      </div>
-  
-      <div class="user-info" v-if="user.loggedIn">
-        <span class="username">{{ user.name }}</span>
       </div>
     </div>
   </div>
@@ -89,12 +86,20 @@ export default {
     closeLogin() {
       this.login_visible = false;
     },
-    showDropdown() {
-      this.dropdownVisible = true;
+    toggleDropdown() {
+      this.dropdownVisible = !this.dropdownVisible;
     },
-    hideDropdown() {
-      this.dropdownVisible = false;
+    handleClickOutside(event) {
+      if (this.dropdownVisible && !this.$refs.dropdown.contains(event.target)) {
+        this.dropdownVisible = false;
+      }
     },
+  },
+  mounted() {
+    document.addEventListener('click', this.handleClickOutside);
+  },
+  beforeUnmount() {
+    document.removeEventListener('click', this.handleClickOutside);
   },
 };
 </script>
@@ -117,9 +122,7 @@ body {
 }
 
 .navbar .pagetitle {
-  font-weight: bold;
   padding: 14px 20px;
-  margin: 0;
 }
 
 .user-menu {
@@ -128,21 +131,8 @@ body {
   margin-left: auto;
 }
 
-.navbar a {
-  color: white;
-  text-align: center;
-  padding: 14px 20px;
-  text-decoration: none;
-  cursor: pointer;
-  display: block;
-}
-
 .navbar .user_management {
   float: right !important;
-}
-
-.navbar a:hover:not(.pagetitle) {
-  background-color: rgba(0, 0, 0, 0.6);
 }
 
 .dropdown {
@@ -150,7 +140,7 @@ body {
 }
 
 .dropdown.logged-out {
-  margin-left: -30px; /* Adjusted to ensure full visibility of "Create a Quiz" */
+  margin-left: -30px;
 }
 
 .dropdown .dropbtn {
@@ -166,21 +156,18 @@ body {
 }
 
 .dropdown-content {
-  display: none;
-  position: absolute;
-  background-color: #f9f9f9;
-  min-width: 160px;
+  /*background-color: #f9f9f9;*/
+  background-color: white;
+  min-width: 120px;
   box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-  z-index: 1;
+  border-radius: 5px;
 }
 
 .dropdown-content a {
   float: none;
-  color: black;
   padding: 12px 16px;
   text-decoration: none;
   display: block;
-  text-align: left;
 }
 
 .dropdown-content a:hover {
@@ -191,8 +178,9 @@ body {
   display: block;
 }
 
-.dropdown:hover .dropbtn {
-  background-color: #3700b3;
+.dropbtn:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 5px;
 }
 
 .user-info {
@@ -200,7 +188,6 @@ body {
 }
 
 .username {
-  color: white;
   font-weight: bold;
   padding: 14px 20px;
 }
