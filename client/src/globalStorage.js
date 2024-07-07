@@ -1,5 +1,8 @@
 import { reactive } from "vue";
 
+let default_read_time_global = 5;
+let default_answer_time_global = 15;
+
 const userStorage = reactive({
   name: "",
   loggedIn: false,
@@ -22,8 +25,8 @@ const quizstore = reactive({
     creator_name: "",
     questions: [],
   },
-  read_time_global: 15,
-  answer_time_global: 30,
+  read_time_global: default_read_time_global,
+  answer_time_global: default_answer_time_global,
   published: true,
 
   updateReadTime() {
@@ -123,8 +126,8 @@ const quizstore = reactive({
   },
 
   resetQuiz() {
-    this.read_time_global = 15;
-    this.answer_time_global = 30;
+    this.read_time_global = default_read_time_global;
+    this.answer_time_global = default_answer_time_global;
     this.quiz = {
       title: "",
       description: "",

@@ -12,11 +12,10 @@
       <div class="question-text">{{ question.text }}</div>
       <ul class="answers-list">
         <li v-for="(answer, index) in answer_options" :key="index">
-
-          {{ answer }} <!-- Directly bind the string value -->
-
+          {{ answer }}
         </li>
       </ul>
+      <button @click="toResult">Skip to Result</button>
       <div class="timer">Time left to answer: {{ timeLeft }} seconds</div>
     </div>
 
@@ -24,8 +23,12 @@
     <div v-if="currentStage === 'result'" class="result-section">
       <h2>Results</h2>
       <ul class="answers-list">
-        <li v-for="(answer, index) in correctAnswers" :key="index" :class="{'correct-answer': answer.isCorrect}">
-          {{ answer.text }} - Selected by {{ answerDistribution[index] }} players
+        <li
+          v-for="(answer, index) in correctAnswers"
+          :key="index"
+          :class="{ 'correct-answer': answer.isCorrect }">
+          {{ answer.text }} - Selected by
+          {{ answerDistribution[index] }} players
         </li>
       </ul>
       <ul>
@@ -38,55 +41,87 @@
   </div>
 </template>
 
+<script>
+import { userSocket } from "../socket";
+import { getCookie } from "../helpers";
 
-  <script>
-  import { userSocket } from "../socket";
+export default {
+  name: "HostGame",
+  props: {
+    session_id: String,
+  },
+  data() {
+    return {
+      userId: getCookie("token"),
+      question: [],
+      answer_options: {},
+      timeLeft: 0,
+      answerDistribution: [],
+      correctAnswers: [],
+      leaderboard: [],
+      currentStage: "question",
+      timer: null,
+    };
+  },
+  mounted() {
+    if (!this.userId) {
+      console.error("Missing user ID");
+      alert("You need to log in to host a game");
+      return;
+    }
 
-  export default {
-    name: 'HostGame',
-    props: ['sessionId'],
-    data() {
-      return {
-        userId: this.$route.query.userId,
-        question: [],
-        answer_options:{},
-        timeLeft: 0,
-        answerDistribution: [],
-        correctAnswers: [],
-        leaderboard: [],
-        currentStage: 'question',  
-      };
+    this.initializeGameState();
+    this.setupSocketListeners();
+  },
+  methods: {
+    initializeGameState() {
+      const savedState = localStorage.getItem("gameState");
+      if (savedState) {
+        const { currentStage, question, answer_options, timeLeft } =
+          JSON.parse(savedState);
+        this.currentStage = currentStage;
+        this.question = question;
+        this.answer_options = answer_options;
+        this.timeLeft = timeLeft;
+        this.startTimer();
+      }
     },
-    mounted() {
-      userSocket.on('newQuestion', (data) => {
+    setupSocketListeners() {
+      userSocket.on("newQuestion", (data) => {
         this.question = { text: data.question_text };
         this.timeLeft = data.read_time;
-        this.currentStage = 'question';
+        this.currentStage = "question";
+        this.saveGameState();
         this.startTimer();
       });
 
-      userSocket.on('newAnswers', (data) => {
-        this.currentStage = 'answer';
-        this.timeLeft = data.answer_time;
-        if(this.timeLeft<10){
-          this.timeLeft+=10;
-        }
-        this.answer_options =data.answerText
-        this.startTimer();
-      });
-
-      userSocket.on('Result', (data) => {
-        this.currentStage = 'result';
-        this.leaderboard=data.leaderboard
-        this.answerDistribution=data.answerDistribution
-        this.correctAnswers = data.correct_answers;
-      });
-
-      userSocket.on('finishedPlaying', (data) => {
+      userSocket.on("answerSubmit", (data) => {
         console.log(data.message);
-        userSocket.emit("deleteSession", {
-          sessionId: this.sessionId,
-        });
+      });
+
+      userSocket.on("newAnswers", (data) => {
+        this.currentStage = "answer";
+        this.timeLeft = data.answer_time;
+        if (this.timeLeft < 10) {
+          this.timeLeft += 10;
+        }
+        this.answer_options = data.answerText;
+        this.saveGameState();
+        this.startTimer();
+      });
+
+      userSocket.on("Result", (data) => {
+        this.currentStage = "result";
+        this.leaderboard = data.leaderboard;
+        this.answerDistribution = data.answerDistribution;
+        this.correctAnswers = data.correct_answers;
+        this.saveGameState();
+      });
+
+      userSocket.on("finishedPlaying", (data) => {
+        console.log(data.message);
+        userSocket.emit("deleteSession", { sessionId: this.session_id });
+        this.$router.push({ path: "/user/" + this.usname });
       });
 
       userSocket.on("error", (error) => {
@@ -94,46 +129,63 @@
         alert(error.message);
       });
     },
-    methods: {
-      nextQuestion() {
-        userSocket.emit('sendQuestion', { sessionId: this.sessionId });
-        this.currentStage = 'waiting'; // Optionally show a loading or waiting message
-      },
-      startTimer() {
-        if (this.timer) clearInterval(this.timer);
-        this.timer = setInterval(() => {
-          if (this.timeLeft > 0) {
-            this.timeLeft -= 1;
-          } else {
-            clearInterval(this.timer);
-            if (this.currentStage === 'question') {
-              userSocket.emit('showAnswerOptions', { sessionId: this.sessionId });
-            } else if (this.currentStage === 'answer') {
-              userSocket.emit('showResult', { sessionId: this.sessionId });
-            }
-          }
-        }, 1000);
-      }
+    nextQuestion() {
+      userSocket.emit("sendQuestion", { sessionId: this.session_id });
+      this.currentStage = "waiting"; // Optionally show a loading or waiting message
     },
-    beforeUnmount() {
+    toResult() {
+      clearInterval(this.timer);
+      userSocket.emit("showResult", { sessionId: this.session_id });
+    },
+    startTimer() {
       if (this.timer) clearInterval(this.timer);
-      userSocket.off('newQuestion');
-      userSocket.off('newAnswers');
-      userSocket.off('Result');
-      userSocket.off('finishedPlaying');
-      userSocket.off('error');
-    }
-  };
-  </script>
-
+      this.timer = setInterval(() => {
+        if (this.timeLeft > 0) {
+          this.timeLeft -= 1;
+          this.saveGameState();
+        } else {
+          clearInterval(this.timer);
+          if (this.currentStage === "question") {
+            userSocket.emit("showAnswerOptions", {
+              sessionId: this.session_id,
+            });
+          } else if (this.currentStage === "answer") {
+            userSocket.emit("showResult", { sessionId: this.session_id });
+          }
+        }
+      }, 1000);
+    },
+    saveGameState() {
+      const gameState = {
+        currentStage: this.currentStage,
+        question: this.question,
+        answer_options: this.answer_options,
+        timeLeft: this.timeLeft,
+      };
+      localStorage.setItem("gameState", JSON.stringify(gameState));
+    },
+  },
+  beforeUnmount() {
+    if (this.timer) clearInterval(this.timer);
+    userSocket.off("newQuestion");
+    userSocket.off("newAnswers");
+    userSocket.off("Result");
+    userSocket.off("finishedPlaying");
+    userSocket.off("error");
+    localStorage.removeItem("gameState");
+  },
+};
+</script>
 
 <style scoped>
 .game-container {
-  font-family: 'Arial', sans-serif;
+  font-family: "Arial", sans-serif;
   text-align: center;
 }
 
-.question-section, .answer-section, .result-section {
+.question-section,
+.answer-section,
+.result-section {
   margin: 20px;
   padding: 10px;
   border-radius: 8px;
@@ -176,7 +228,7 @@ button {
   padding: 10px 20px;
   border: none;
   border-radius: 5px;
-  background-color: #4CAF50;
+  background-color: #4caf50;
   color: white;
   cursor: pointer;
   margin-top: 20px;
@@ -186,31 +238,3 @@ button:hover {
   background-color: #45a049;
 }
 </style>
-    <!-- <script>
-    import { userSocket } from "../socket";
-    export default {
-      name: 'HostGame',
-      props: ['sessionId'],
-      data() {
-        return {        
-          userId:this.$route.query.userId,
-          question: {}
-        };
-      },
-      mounted() {
-        userSocket.on('newQuestion', (data) => {
-        this.question.text = data.question_text; // Adjust according to data structure
-        console.log("Received question:", this.question.text);
-        console.log(data)
-        });
-
-        userSocket.on("error", (error) => {
-          console.error("Received error from server:", error);
-          alert(error.message);
-        });
-        userSocket.emit('sendQuestion', { sessionId: this.sessionId });
-      },
-      
-    };
-    </script> -->
-    

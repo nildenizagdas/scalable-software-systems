@@ -1,5 +1,6 @@
 const {Router} = require('express')
 const router = Router()
+const { authenticateToken } = require("../middleware/authenticate");
 
 const {
   registerUser,
@@ -12,6 +13,6 @@ router
   .post('/register', registerUser)
   .post('/login', loginUser)
   .post('/logout', logoutUser)
-  .delete('/deleteUser', deleteUser)
+  .delete('/deleteUser', authenticateToken, deleteUser)
 
 module.exports = router

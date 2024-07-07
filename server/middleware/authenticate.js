@@ -1,4 +1,4 @@
-// require ("dotenv").config() // TODO: create .env
+require("dotenv").config();
 const jwt = require("jsonwebtoken");
 let refreshTokens = [];
 const ACCESS_TOKEN_SECRET =
@@ -77,4 +77,3 @@ module.exports = {
   genRefreshToken,
   removeRefreshToken,
 };
-
