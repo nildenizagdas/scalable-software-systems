@@ -32,6 +32,12 @@ const routes = [
   },
 
   {
+    path: "/Scoreboardtest",
+    props: false,
+    component: () => import("./views/UserGameIntermission.vue"),
+  },
+
+  {
     path: "/user/:user_name/:quiz_id",
     name: "SingleQuiz",
     props: true,
