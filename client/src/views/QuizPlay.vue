@@ -23,6 +23,13 @@
     <div v-if="answerSubmitted">Waiting for results...</div>
 
     <div v-if="currentStage === 'result'" class="result-section">
+      <div class="flex justify-center h-screen w-full">
+        <div class="grid grid-col-1 w-full place-items-center">
+          <UserScore :username="playerId" :score="score" :total_score="totalScore" :pos="rank"/>
+          <ScoreBoard :leaderboard="leaderboard"/>
+        </div>
+      </div>
+
   <h2>Results</h2>
   <!-- Display player's score and total score -->
   <div class="score-display">
@@ -38,10 +45,16 @@
 
 <script>
 import { playerSocket } from "../socket";
+import UserScore from "../components/UserScore.vue";
+import ScoreBoard from "../components/ScoreBoard.vue";
 
 export default {
   name: 'QuizPlay',
   props: ['sessionId', 'playerName'],
+  components: {
+    UserScore,
+    ScoreBoard,
+  },
   data() {
     return {
       playerId: this.$route.query.playerId,

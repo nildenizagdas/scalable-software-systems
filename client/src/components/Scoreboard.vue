@@ -1,7 +1,7 @@
 <template>
   <div class="grid grid-cols-1 gap-3 place-items-center w-full mt-6">
     <TransitionGroup name="list">
-    <div v-for="player in playerListLocal" :key="player.pos"
+    <div v-for="player in leaderboardLocal" :key="player.pos"
       class="relative bg-custom-color w-[90%] sm:w-3/4 md:w-1/2 p-2 rounded-md custom-shadow flex text-lg sm:text-xl md:text-2xl lg:text-3xl">
       <div class="w-2 sm:w-4 md:w-6 font-krabby">{{ player.pos }}.</div>
       <div class="ml-4 font-krabby">{{ player.name }}</div>
@@ -15,6 +15,7 @@
   <script>
   
   export default {
+    props: [ 'leaderboard' ],
     data () {
       return {
         playerListDatabase: [
@@ -22,18 +23,18 @@
           { name: 'britz', pos: 2, score: 720, gained: 200 },
           { name: 'buckow', pos: 3, score: 680, gained: 250},
         ],
-        playerListLocal: [],
+        leaderboardLocal: [],
         nextPos: 1, 
       };
     },
     methods: {
       fillList(player) {
         const newItem = {
-        name: player.name,
-        pos: player.pos,
+        name: player.nickname,
+        pos: this.nextPos,
         score: player.score,
         };
-        this.playerListLocal.push(newItem);
+        this.leaderboardLocal.push(newItem);
         this.nextPos++;
       }
     },
@@ -41,9 +42,9 @@
       const delay = 500; // Delay in milliseconds
 
       const asyncAdd = async () => {
-        for (let i = 0; i < this.playerListDatabase.length; i++) {
+        for (let i = 0; i < this.leaderboard.length; i++) {
           await new Promise(resolve => setTimeout(resolve, delay));
-          this.fillList(this.playerListDatabase[i]);
+          this.fillList(this.leaderboard[i]);
         }
       }
       asyncAdd(); // Start the async loop
