@@ -35,10 +35,9 @@
 </template>
 
 <script>
-import axios from 'axios';
 import Register from './RegisterField.vue';
 import Login from './LoginField.vue';
-import { getCookie, deleteCookie } from '../helpers.js';
+import { deleteCookie } from '../helpers.js';
 import { userStorage as user } from '../globalStorage.js';
 
 export default {
@@ -58,22 +57,9 @@ export default {
   },
   methods: {
     async logout() {
-      try {
-        const res = await axios.get('/api/logout', {
-          headers: { 'authorization': `Bearer ${getCookie('token')}` }
-        });
-        console.log('Response received:', res.data);
-
-        if (res.status === 200) {
-          deleteCookie('token');
-          deleteCookie('username');
-          user.setLoggedOut();
-          /* // Redirect to home page
-          this.$router.push({ name: 'HomePage' }); */
-        }
-      } catch (error) {
-        console.error(error.response.data);
-      }
+      deleteCookie('token');
+      deleteCookie('username');
+      user.setLoggedOut();
     },
     showRegister() {
       this.register_visible = true;
