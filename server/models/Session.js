@@ -37,7 +37,6 @@ const SessionSchema = new mongoose.Schema({
   },
   pin: {
     type: Number,
-    default: generatePIN(),
     unique: true,
   },
   AnswerTime: {
@@ -51,9 +50,10 @@ const SessionSchema = new mongoose.Schema({
     },
   ],
 });
+
 SessionSchema.pre("save", function (next) {
   if (!this.pin) {
-    this.pin = generateRandomPin();
+    this.pin = generatePIN();
   }
   next();
 });

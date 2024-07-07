@@ -1,12 +1,8 @@
 const { Router } = require("express");
 const router = Router();
 
-const {
-  getQuestionResult,
-  getLeaderboard,
-} = require("../controllers/resultController.js");
+const { getQuizResult } = require("../controllers/resultController.js");
 
-router.get("/quizzes/getQuizResult", getQuestionResult);
-router.get("/quizzes/leaderboard", getLeaderboard);
+router.get("/quizzes/getQuizResult", getQuizResult);
 
 module.exports = router;
