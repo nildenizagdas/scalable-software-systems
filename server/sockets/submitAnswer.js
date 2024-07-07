@@ -3,7 +3,7 @@ const Player = require("../models/Player");
 const Result = require("../models/Quiz_Result");
 const Quiz = require("../models/Quiz");
 const { calculateScore } = require("../controllers/Utils");
-module.exports = (socket) => {
+module.exports = (socket, userNamespace) => {
   socket.on("submit_answer", async (data) => {
     const { sessionId, answer, token } = data;
     const session = await Session.findById(sessionId);
@@ -21,7 +21,6 @@ module.exports = (socket) => {
     const submission_time = Date.now();
     const responseStartTime = session.AnswerTime;
     const time = (submission_time - responseStartTime) / 1000;
-    //
     const quiz = await Quiz.findById(session.Quiz);
     const question = quiz.questions[session.questionIndex];
     console.log("id answer time", question._id, answer, time);
@@ -41,5 +40,9 @@ module.exports = (socket) => {
     socket.emit("AnswerSubmitted", {
       message: "Your answer has been submitted",
     });
+
+    userNamespace
+      .to(session.Host)
+      .emit("answerSubmit", { message: "user submitted answer" });
   });
 };

@@ -81,6 +81,10 @@ export default {
         this.startTimer();
       });
 
+      userSocket.on('answerSubmit', (data) => {
+        console.log(data.message);
+      });
+
       userSocket.on('newAnswers', (data) => {
         this.currentStage = 'answer';
         this.timeLeft = data.answer_time;
