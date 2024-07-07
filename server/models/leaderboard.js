@@ -7,6 +7,10 @@ const leaderboardSchema = new Schema({
     ref: "Session",
     required: true,
   },
+  been_played: {
+    type: Date,
+    default: Date.now,
+  },
   ranks: [
     {
       nickname: { type: String, required: true },
