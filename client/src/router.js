@@ -85,9 +85,9 @@ const routes = [
   },
   {
     path: "/player/:playerName/:sessionId",
-    name: "PlayerGame",
+    name: "QuizPlay",
     props: true,
-    component: () => import("./views/PlayerGame.vue"),
+    component: () => import("./views/QuizPlay.vue"),
   },
 
   // Catch all 404

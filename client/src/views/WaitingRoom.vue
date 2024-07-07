@@ -32,7 +32,7 @@ export default {
         console.log("the playerID:", this.playerId);
         console.log(data.message);
         this.$router.push({
-          name: "PlayerGame",
+          name: "QuizPlay",
           params: { playerName: this.playerName, sessionId: this.sessionId },
           query: { playerId: this.playerId },
         });
