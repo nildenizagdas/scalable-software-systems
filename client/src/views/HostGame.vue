@@ -1,5 +1,6 @@
 <template>
-  <div class="main-body">
+  <div class="game-container">
+    <h1>Current Question</h1>
     <!-- Question Stage -->
     <div v-if="currentStage === 'question'" class="question-section">
       <div class="question-text">{{ question.text }}</div>
@@ -14,6 +15,7 @@
           {{ answer }}
         </li>
       </ul>
+      <button @click="toResult">Skip to Result</button>
       <div class="timer">Time left to answer: {{ timeLeft }} seconds</div>
     </div>
 
@@ -36,7 +38,6 @@
       </ul>
       <button @click="nextQuestion">Next Question</button>
     </div>
-    Hosting Game {{ session_id }}
   </div>
 </template>
 
@@ -52,7 +53,6 @@ export default {
   data() {
     return {
       userId: getCookie("token"),
-
       question: [],
       answer_options: {},
       timeLeft: 0,
@@ -95,6 +95,10 @@ export default {
         this.startTimer();
       });
 
+      userSocket.on("answerSubmit", (data) => {
+        console.log(data.message);
+      });
+
       userSocket.on("newAnswers", (data) => {
         this.currentStage = "answer";
         this.timeLeft = data.answer_time;
@@ -117,7 +121,7 @@ export default {
       userSocket.on("finishedPlaying", (data) => {
         console.log(data.message);
         userSocket.emit("deleteSession", { sessionId: this.session_id });
-        this.$router.push("/");
+        this.$router.push({ path: "/user/" + this.usname });
       });
 
       userSocket.on("error", (error) => {
@@ -128,6 +132,10 @@ export default {
     nextQuestion() {
       userSocket.emit("sendQuestion", { sessionId: this.session_id });
       this.currentStage = "waiting"; // Optionally show a loading or waiting message
+    },
+    toResult() {
+      clearInterval(this.timer);
+      userSocket.emit("showResult", { sessionId: this.session_id });
     },
     startTimer() {
       if (this.timer) clearInterval(this.timer);
@@ -170,12 +178,18 @@ export default {
 </script>
 
 <style scoped>
+.game-container {
+  font-family: "Arial", sans-serif;
+  text-align: center;
+}
+
 .question-section,
 .answer-section,
 .result-section {
   margin: 20px;
   padding: 10px;
   border-radius: 8px;
+  background-color: #f4f4f8;
 }
 
 .question-text {
