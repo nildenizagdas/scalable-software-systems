@@ -1,9 +1,9 @@
 <template>
-  <div class="Quiz-container">
+  <div class="Quiz-container relative">
     <div class="Topbar text-center">
         <h1>(?/??)</h1>
     </div>
-    <div class="Timer absolute top-30 right-custom_timer text-center font-krabby">
+    <div class="Timer absolute top-30 -right-12 text-center font-krabby">
         <h2> 30 </h2>
     </div>
     <div class="Question">
