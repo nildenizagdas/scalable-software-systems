@@ -15,6 +15,7 @@
           {{ answer }}
         </li>
       </ul>
+      <button @click="toResult">Skip to Result</button>
       <div class="timer">Time left to answer: {{ timeLeft }} seconds</div>
     </div>
 
@@ -118,6 +119,10 @@ export default {
     nextQuestion() {
       userSocket.emit('sendQuestion', { sessionId: this.sessionId });
       this.currentStage = 'waiting'; // Optionally show a loading or waiting message
+    },
+    toResult(){
+      clearInterval(this.timer);
+      userSocket.emit('showResult', { sessionId: this.sessionId });
     },
     startTimer() {
       if (this.timer) clearInterval(this.timer);
