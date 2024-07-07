@@ -4,6 +4,7 @@ const cors = require("cors");
 const { Server } = require("socket.io");
 const { instrument } = require("@socket.io/admin-ui"); // Import the instrument function
 const mongoose = require("mongoose");
+const User = require("./models/User.js");
 const bodyParser = require("body-parser");
 
 const {
@@ -54,7 +55,12 @@ server.listen(PORT, "0.0.0.0", () => {
 });
 
 const io = new Server(server, {
-  connectionStateRecovery: {},
+  connectionStateRecovery: {
+    // The default values below are meant to be changed
+    maxDisconnectionDuration: 2 * 60 * 1000, // 2 minutes
+    skipMiddlewares: true, // when the transport is upgraded during a reconnection, the middlewares will not be called again
+  },
+
   cors: {
     origin: [
       "http://localhost:8080",
@@ -103,8 +109,12 @@ userNamespace.use((socket, next) => {
 });
 
 userNamespace.on("connection", (socket) => {
-  //reconnectPlayerHandler(socket);
-  //disconnectHandler(socket);
+  const { user_id } = socket.decoded;
+  console.log("new", user_id, socket.data);
+  if (socket.recovered) {
+    const { user_id } = socket.decoded;
+    console.log("ding dong", user_id);
+  }
   startSessionHandler(socket);
   startGameHandler(socket, playerNamespace);
   deleteSessionHandler(socket, playerNamespace);
@@ -118,7 +128,15 @@ userNamespace.on("connection", (socket) => {
     playerToUser.set(playerId, socket.id);
   });
 
-  socket.on("disconnect", () => {
+  // socket.on("room joined", (attemptNumber) => {
+  //   console.log(`Client reconnected: ${socket.id}, attempt: ${attemptNumber}`);
+  // });
+
+  socket.on("disconnect", async () => {
+    // const { user_id } = socket.decoded;
+    // const user = await User.findById(user_id);
+    // user.isConnected = false;
+    //await user.save();
     const playerId = userToPlayer.get(socket.id);
     userToPlayer.delete(socket.id);
     playerToUser.delete(playerId);

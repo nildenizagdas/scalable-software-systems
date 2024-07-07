@@ -5,6 +5,9 @@ const Question = require("../models/Question");
 const getLeaderboard = async (req, res) => {
   const { sessionId } = req.body;
   const leaderboard = await Leaderboard.findById(sessionId);
+  if (!leaderboard) {
+    res.status(404).send("No such Session exists");
+  }
   return res.status(200).json(leaderboard);
 };
 
