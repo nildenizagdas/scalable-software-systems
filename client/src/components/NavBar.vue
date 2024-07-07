@@ -3,10 +3,10 @@
     <RouterLink to="/" class="pagetitle font-krabby text-white text-2xl md:text-3xl ml-0 md:ml-20">Quiz Qualle</RouterLink>
     <div class="user-menu">
       <div class="user-info" v-if="user.loggedIn">
-        <span class="username flex text-gray-300">logged in as <RouterLink to="/mine" class="underline ml-2 text-white font-bold">{{ user.name }}</RouterLink></span>
+        <span class="username flex text-gray-300">logged in as <RouterLink to="/mine" class="underline ml-2 text-white font-krabby">{{ user.name }}</RouterLink></span>
       </div>
-      <div class="dropdown mr-0 md:mr-20" @click="toggleDropdown" :class="{ 'logged-out': !user.loggedIn }" ref="dropdown">
-        <button class="dropbtn"> 
+      <div class="dropdown mr-0 md:mr-20" :class="{ 'logged-out': !user.loggedIn }" ref="dropdown">
+        <button class="dropbtn" @click="toggleDropdown"> 
           <font-awesome-icon :icon="['fas', 'bars']" class="text-2xl"/>
         </button>
         <div class="z-10 py-2 dropdown-content absolute right-custom2 md:right-custom1" v-if="dropdownVisible">
@@ -18,14 +18,15 @@
             <a @click="logout">Logout</a>
           </div>
           <div v-else>
-            <a @click="showRegister">Register</a>
+            <a @click.prevent="showRegister" >Register</a>
             <Register :rvisible="register_visible" @close="closeRegister"></Register>
 
-            <a @click="showLogin">Login</a>
+            <a @click.prevent="showLogin">Login</a>
             <Login :lvisible="login_visible" @close="closeLogin"></Login>
 
-            <RouterLink to="/create">Create Quiz</RouterLink>
-            <RouterLink to="/play">Play Quiz</RouterLink>
+            <RouterLink to="/join" class="border-b-2 border-gray-100">Join Quiz</RouterLink>
+            <RouterLink to="/create" class="border-b-2 border-gray-100">Create Quiz</RouterLink>
+            <RouterLink to="/browse">Browse for Quiz</RouterLink>
           </div>
         </div>
       </div>
@@ -91,6 +92,8 @@ export default {
     },
     handleClickOutside(event) {
       if (this.dropdownVisible && !this.$refs.dropdown.contains(event.target)) {
+        this.closeLogin();
+        this.closeRegister();
         this.dropdownVisible = false;
       }
     },
