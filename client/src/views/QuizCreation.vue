@@ -79,25 +79,24 @@
           </button>
         </div>
 
-        <label
-          for="published"
-          class="block mt-4 mt-4 text-lg w-48 font-bold py-2 px-4 self-end"
-        >
-          Published:</label
-        >
-        <input
-          type="checkbox"
-          v-model="quizstore.published"
-          id="published"
-          class="self-end"
-        />
-
-        <button
-          class="mt-4 text-lg w-48 bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-4 rounded self-end"
-          type="submit"
-        >
-          {{ this.edit_mode ? "Save Changes" : "Submit Quiz" }}
-        </button>
+        <div class="flex justify-end items-center space-x-4 mt-4">
+          <label for="published" class="text-lg font-bold flex items-center space-x-2 cursor-pointer select-none">
+            <span>Publish Quiz:</span>
+            <input
+              type="checkbox"
+              v-model="quizstore.published"
+              id="published"
+              class="w-6 h-6"
+            />
+          </label>
+  
+          <button
+            class="text-lg w-48 bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-4 rounded"
+            type="submit"
+          >
+            {{ this.edit_mode ? "Save Changes" : "Submit Quiz" }}
+          </button>
+        </div>
 
         <!-- Error message box -->
         <div v-if="error_message" :key="error_message_key" class="error-msg">

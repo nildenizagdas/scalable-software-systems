@@ -1,6 +1,6 @@
 <template>
   <div class="modal-overlay" v-if="rvisible">
-    <div class="modal">
+    <div class="modal bg-custom-color">
       <button class="close-button" @click="close">X</button>
       <h3>Register</h3>
       <div class="form">

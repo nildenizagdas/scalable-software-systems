@@ -55,7 +55,7 @@
   position: relative;
   background: #fff6e9;
   padding: 20px;
-  border-radius: 5px;
+  border-radius: 20px;
   width: 400px;
   max-width: 90%;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);

@@ -1,8 +1,8 @@
 <template>
-  <header>
+  <header class="bg-custom">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <NavBar></NavBar>
   </header>
-
   <body class="bg-custom min-h-screen flex items-center justify-center">
     <!-- HERE THE SUBPAGES ARE EMBEDDED -->
     <RouterView />
@@ -63,6 +63,10 @@ export default {
   border-radius: 0.5rem;
   margin-top: 10px;
   padding: 20px;
+}
+
+.custom-shadow {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5); /* Example custom shadow */
 }
 
 /* global Button styling */

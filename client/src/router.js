@@ -20,6 +20,12 @@ const routes = [
   },
 
   {
+    path: "/quizplay",
+    name: "Play",
+    component: () => import("./views/QuizPlay.vue"),
+  },
+
+  {
     path: "/user/:user_name",
     props: true,
     component: () => import("./views/UserQuizzes.vue"),
@@ -29,6 +35,12 @@ const routes = [
     path: "/browse",
     props: false,
     component: () => import("./views/BrowseQuizzes.vue"),
+  },
+
+  {
+    path: "/Scoreboardtest",
+    props: false,
+    component: () => import("./views/UserGameIntermission.vue"),
   },
 
   {
@@ -49,7 +61,7 @@ const routes = [
     path: "/join/:pin?", // '?' makes the parameter optional
     name: "JoinQuiz",
     props: true,
-    component: () => import("./views/JoinQuiz.vue"),
+    component: () => import("./views/JoinQuizView.vue"),
   },
 
   /* LOBBY */
@@ -75,9 +87,9 @@ const routes = [
   },
   {
     path: "/play/:session_id/",
-    name: "PlayGame",
+    name: "QuizPlay",
     props: true,
-    component: () => import("./views/PlayGame.vue"),
+    component: () => import("./views/QuizPlay.vue"),
   },
 
   // Catch all 404

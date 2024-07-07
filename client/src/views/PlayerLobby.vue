@@ -33,8 +33,9 @@ export default {
       playerSocket.on("GameStarted", (data) => {
         console.log(data.message);
         this.$router.push({
-          name: "PlayGame",
-          params: { session_id: this.session_id },
+          name: "QuizPlay",
+          params: { playerName: this.playerName, sessionId: this.sessionId },
+          query: { playerId: this.playerId },
         });
       });
 
