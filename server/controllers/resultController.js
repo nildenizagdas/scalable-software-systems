@@ -1,32 +1,48 @@
 const Result = require("../models/Quiz_Result");
-const leaderboard = require("../models/leaderboard");
 const Leaderboard = require("../models/leaderboard");
-
+const Quiz = require("../models/Quiz");
+const Question = require("../models/Question");
 const getLeaderboard = async (req, res) => {
   const { sessionId } = req.body;
   const leaderboard = await Leaderboard.findById(sessionId);
   return res.status(200).json(leaderboard);
 };
 
-const getQuizResult = async (req, res) => {
-  const { session_id, question_id } = req.body;
+const getQuestionResult = async (req, res) => {
+  const { session_id, quizid, questionIndex } = req.body;
   try {
-    if (!mongoose.Types.ObjectId.isValid(question_id)) {
+    if (!mongoose.Types.ObjectId.isValid(quizid)) {
       return res.status(404).send("No such Question exists");
     } else if (!mongoose.Types.ObjectId.isValid(session_id)) {
       return res.status(404).send("No such Session exists");
     }
-
-    const result = await Result.find({
-      questionId: question_id,
+    const quiz = await Quiz.findById(quizid);
+    const question = await Question.findById(quiz.questions[questionIndex]);
+    const leaderboard = await Leaderboard.findById(session_id);
+    const results = await Result.find({
+      questionId: question._id,
       sessionId: session_id,
-    });
+    }).populate("Player", "nickname"); // Populate the Player field with the name
 
-    if (!result) {
+    if (!results.length) {
       return res.status(404).json({ message: "No such Session found" });
     }
 
-    return res.status(200).json(result);
+    const formattedResults = results.map((result) => ({
+      playerName: result.Player.nickname,
+      score: result.score,
+      time: result.time,
+      selectedAnswer: result.selectedAnswer,
+    }));
+
+    const response = {
+      results: formattedResults,
+      questionTitle: question.title,
+      questionAnswer: question.answers,
+      date: leaderboard.been_played,
+    };
+
+    return res.status(200).json(response);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -34,6 +50,6 @@ const getQuizResult = async (req, res) => {
 //need leaderboard
 
 module.exports = {
-  getQuizResult,
+  getQuestionResult,
   getLeaderboard,
 };

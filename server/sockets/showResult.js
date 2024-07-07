@@ -6,7 +6,6 @@ const Question = require("../models/Question");
 const Leaderboard = require("../models/leaderboard");
 module.exports = (socket, playerNamespace) => {
   socket.on("showResult", async (data) => {
-    // incre
     const { sessionId } = data;
     try {
       const session = await Session.findById(sessionId);
@@ -32,6 +31,7 @@ module.exports = (socket, playerNamespace) => {
       // a array that represents how often the i question was selected by players
       const answerDistribution = new Array(answer_num).fill(0);
       session.questionIndex = question_index + 1;
+      await session.save();
 
       let leaderboard = await Promise.all(
         session.Players.map(async (playerId) => {
@@ -46,16 +46,16 @@ module.exports = (socket, playerNamespace) => {
       //if there are no questions anymore we save the leaderboard
 
       index = session.questionIndex;
+      console.log("leaderboard created", index, quiz.questions.length);
 
       if (index >= quiz.questions.length) {
+        console.log("hi");
         const newLeaderboard = new Leaderboard({
           sessionId: session._id,
           ranks: leaderboard,
         });
         await newLeaderboard.save();
       }
-
-      await session.save();
 
       for (const player_id of session.Players) {
         correct = false;
