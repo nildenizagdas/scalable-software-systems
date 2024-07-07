@@ -1,18 +1,19 @@
 const Session = require("../models/Session");
 const Quiz = require("../models/Quiz");
-module.exports = (socket) => {
+const Question = require("../models/Question");
+module.exports = (socket, playerNamespace) => {
   socket.on("showAnswerOptions", async (data) => {
     const { sessionId } = data;
     try {
-      const session = await Session.findById(sessionId);
+      let session = await Session.findById(sessionId);
       const timestamp = Date.now();
-
-      session.AnswerTime = timestamp;
 
       if (!session) {
         socket.emit("error", { message: "Session not found" });
         return;
       }
+
+      session.AnswerTime = timestamp;
 
       const quizId = session.Quiz;
       const quiz = await Quiz.findById(quizId);
@@ -20,29 +21,31 @@ module.exports = (socket) => {
         socket.emit("error", { message: "Quiz not found" });
         return;
       }
-      question_index = session.questionIndex;
+      const question_index = session.questionIndex;
 
       if (question_index >= quiz.questions.length) {
-        socket.emit("error", { message: "there are no questions anymore" });
+        socket.emit("finishedPlaying", { message: "there are no questions anymore" });
         return;
       }
 
       const questionID = quiz.questions[question_index];
-      question = await Question.findById(questionID);
-      const answer_text = question.answer_text;
+      let question = await Question.findById(questionID);
+      console.log(question);
+      const answerText = question.answers.map((item) => item.text);
+
       const answer_time = question.answer_time;
       await session.save();
-
-      io.emit("newAnswers", {
+      console.log("sending Answers");
+      socket.emit("newAnswers", {
         message: "Answers",
-        answer_text,
+        answerText,
         answer_time,
       });
-      // io.to(`${sessionId}-player`).emit("Answer_time", {
-      //   message: "the answer time has started, select a answer",
-      //   answer_time,
-      //   answer_text,
-      // });
+      playerNamespace.to(`${sessionId}-player`).emit("Answer_time", {
+        message: "the answer time has started, select a answer",
+        answer_time,
+        answerText,
+      });
     } catch (error) {
       console.error("Error sending answers:", error);
       socket.emit("error", {

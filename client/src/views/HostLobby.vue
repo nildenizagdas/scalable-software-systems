@@ -1,17 +1,20 @@
 <template>
   <div class="quiz-lobby">
-    <h1 class="quiz-title">Welcome to the Quiz Lobby</h1>
+    <h1 class="text-4xl text-center mb-4 font-krabby">
+      Join the Game with your Phone!
+    </h1>
 
     <div class="quiz-details">
       <div>
         <h1>
-          PIN: <span class="pin">{{ pin }}</span>
+          PIN:
+          <span class="pin">{{ pin }}</span>
         </h1>
       </div>
       <canvas id="qr_code">Loading QR code...</canvas>
     </div>
 
-    <button class="btn start-btn" @click="startGame">Start Game</button>
+    <button class="btn start-btn" @click="startHostingGame">Start Game</button>
 
     <div class="joined-players">
       <h2>Players Joined:</h2>
@@ -31,46 +34,38 @@
 
 <script>
 import { userSocket } from "../socket";
-// import API from "../api";
 
 var QRCode = require("qrcode");
 
 export default {
   name: "QuizLobby",
+  props: {
+    session_id: String,
+  },
   data() {
     return {
-      quiz_id: this.$route.params.quiz_id,
-      pin: this.$route.query.pin,
-      userId:this.$route.query.token,
-      session_id: this.$route.query.session_id,
+      pin: localStorage.getItem("pin"),
       joinedPlayers: [],
       responseMessage: "",
+      clientMessage: "",
     };
   },
   mounted() {
-    // Create QR Code
-    var joinUrl = `http://localhost:8080/join/${this.pin}`;
-    var canvas = document.getElementById("qr_code");
-    console.log("pls god")
     userSocket.on("newPlayer", (data) => {
       this.joinedPlayers.push(data.nickname);
       console.log("New player joined:", data.nickname);
     });
 
+    // Create QR Code
+    var joinUrl = `http://localhost:8080/join/${this.pin}`;
+    var canvas = document.getElementById("qr_code");
+    if (!canvas) {
+      console.error("Canvas element not found");
+      return;
+    }
     QRCode.toCanvas(canvas, joinUrl, function (error) {
       if (error) console.error(error);
     });
-
-
-
-    // Optionally, you might want to emit an event to get the current players
-    // userSocket.emit('getPlayers', { session_id: this.session_id }, (response) => {
-    //   if (response.success) {
-    //     this.joinedPlayers = response.players;
-    //   } else {
-    //     this.responseMessage = response.message;
-    //   }
-    // });
   },
   computed: {
     messageFromServer() {
@@ -78,29 +73,28 @@ export default {
     },
   },
   methods: {
-    startGame() {
-      userSocket.emit('sendQuestion', { sessionId: this.session_id });
-      //event to tell the player tge gane ist starting
-      this.$router.push({
+    startHostingGame() {
+      userSocket.emit("sendQuestion", { sessionId: this.session_id });
+      userSocket.emit(
+        "startGame",
+        { session_id: this.session_id },
+        (response) => {
+          if (response.success) {
+            console.log(response.message);
+            this.$router.push({
               path: "/host/" + this.session_id,
-              query: {  userId: this.userId },
             });
-    },
-    /* async loadQuiz() {
-      try {
-        const response = await API.get(`${this.userToDisplay}/${this.quiz_id}`);
-        this.quiz = response.data;
-      } catch (error) {
-        console.error("Failed to fetch quiz:", error);
-        if (
-          error.response &&
-          error.response.data.message === "Quiz not found"
-        ) {
-          console.log("Quiz not found. Redirecting...");
-          this.$router.push({ name: "404NotFound" });
+          } else {
+            console.error(response.message);
+          }
         }
-      }
-    }, */
+      );
+    },
+    beforeUnmount() {
+      userSocket.off("newPlayer");
+      userSocket.off("sendQuestion");
+      userSocket.off("startGame");
+    },
   },
   beforeRouteLeave(to, from, next) {
     const answer = window.confirm("Do you really want to exit the game?");

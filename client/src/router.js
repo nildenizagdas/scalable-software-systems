@@ -20,9 +20,27 @@ const routes = [
   },
 
   {
+    path: "/quizplay",
+    name: "Play",
+    component: () => import("./views/QuizPlay.vue"),
+  },
+
+  {
     path: "/user/:user_name",
     props: true,
     component: () => import("./views/UserQuizzes.vue"),
+  },
+
+  {
+    path: "/browse",
+    props: false,
+    component: () => import("./views/BrowseQuizzes.vue"),
+  },
+
+  {
+    path: "/Scoreboardtest",
+    props: false,
+    component: () => import("./views/UserGameIntermission.vue"),
   },
 
   {
@@ -40,30 +58,38 @@ const routes = [
 
   // PLAYING QUIZ
   {
-    path: "/join/:pin?", // ? makes the parameter optional
+    path: "/join/:pin?", // '?' makes the parameter optional
     name: "JoinQuiz",
     props: true,
-    component: () => import("./views/JoinQuiz.vue"),
+    component: () => import("./views/JoinQuizView.vue"),
   },
 
+  /* LOBBY */
   {
-    path: "/session/:sessionId",
-    name: "WaitingRoom",
+    path: "/lobby/:session_id/host",
+    name: "HostLobby",
     props: true,
-    component: () => import("./views/WaitingRoom.vue"),
+    component: () => import("./views/HostLobby.vue"),
+  },
+  {
+    path: "/lobby/:session_id",
+    name: "PlayerLobby",
+    props: true,
+    component: () => import("./views/PlayerLobby.vue"),
   },
 
+  /* GAME */
   {
-    path: "/lobby/:quiz_id",
-    name: "Lobby",
-    props: true,
-    component: () => import("./views/QuizLobby.vue"),
-  },
-  {
-    path: "/host/:sessionId",
+    path: "/host/:session_id",
     name: "HostGame",
     props: true,
     component: () => import("./views/HostGame.vue"),
+  },
+  {
+    path: "/play/:session_id/",
+    name: "QuizPlay",
+    props: true,
+    component: () => import("./views/QuizPlay.vue"),
   },
 
   // Catch all 404

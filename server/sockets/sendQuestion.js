@@ -1,9 +1,8 @@
 const Session = require("../models/Session");
 const Quiz = require("../models/Quiz");
 const Question = require("../models/Question");
-module.exports = (socket) => {
+module.exports = (socket, playerNamespace) => {
   socket.on("sendQuestion", async (data) => {
-    console.log("here we go");
     const { sessionId } = data;
     try {
       //todo check if request is from Host
@@ -22,16 +21,19 @@ module.exports = (socket) => {
       index = session.questionIndex;
 
       if (index >= quiz.questions.length) {
-        socket.emit("error", { message: "there are no questions anymore" });
+        console.log(index);
+        socket.emit("finishedPlaying", {
+          message: "there are no questions anymore",
+        });
         return;
       }
 
-      questionID = quiz.questions[index];
-      question = await Question.findById(questionID);
+      let questionID = quiz.questions[index];
+      const question = await Question.findById(questionID);
       if (!question) {
         console.log("fuck me");
       }
-      console.log(question);
+      //console.log(question);
       const question_text = question.question;
       const read_time = question.read_time;
 
@@ -40,10 +42,12 @@ module.exports = (socket) => {
         question_text,
         read_time,
       });
-      // io.to(`${sessionId}-player`).emit("reading_Time", {
-      //   message: "Time for reading the question",
-      //   read_time,
-      // });
+
+      playerNamespace.to(`${sessionId}-player`).emit("readTime", {
+        message: "Time for reading the question",
+        read_time,
+        question_text,
+      });
     } catch (error) {
       console.error("Error sending question:", error);
       socket.emit("error", {

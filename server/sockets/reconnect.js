@@ -2,8 +2,7 @@ const User = require("../models/User");
 const Player = require("../models/Player");
 
 module.exports = (socket) => {
-  console.log("really bad");
-  console.log("Reconnect event received", data);
+  // console.log("Reconnect event received", data);
   socket.on("reconnectPlayer", async (data) => {
     const { token } = data;
     try {
@@ -24,7 +23,6 @@ module.exports = (socket) => {
         socket.join(`${player.sessionId}-player`);
         socket.emit("reconnected", { message: "Reconnected successfully" });
       } else {
-        console.log("really bad");
         socket.emit("error", { message: "Player not found" });
       }
     } catch (error) {

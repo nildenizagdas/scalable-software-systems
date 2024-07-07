@@ -6,6 +6,7 @@ import { faCheck } from '@fortawesome/free-solid-svg-icons';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { faEllipsisVertical } from '@fortawesome/free-solid-svg-icons';
 import { faCirclePlus } from '@fortawesome/free-solid-svg-icons';
+import { faBars } from '@fortawesome/free-solid-svg-icons';
 
 import { checkTokenExpiry } from "./auth";
 import router from './router'
@@ -17,6 +18,7 @@ library.add(faCheck);
 library.add(faXmark);
 library.add(faEllipsisVertical);
 library.add(faCirclePlus);
+library.add(faBars);
 
 const checkInterval = 30 * 60 * 1000; // Check every 30 min
 setInterval(checkTokenExpiry, checkInterval);

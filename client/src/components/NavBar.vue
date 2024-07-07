@@ -1,49 +1,44 @@
 <template>
   <div class="navbar">
-    <RouterLink to="/" class="pagetitle">Quiz Qualle</RouterLink>
-
-    <RouterLink to="/join">Join Quiz</RouterLink>
-
-    <div v-if="user.loggedIn">
-      <RouterLink to="/mine">My Quizzes</RouterLink>
-
-      <RouterLink to="/create">Create Quiz</RouterLink>
-
-      <a class="user_management" @click="logout">Logout</a>
-
-      <RouterLink to="/mine" class="user_management">
-        <u>{{ user.name }}</u>
-      </RouterLink>
-    </div>
-    <div v-else>
-      <a class="user_management" @click="showRegister">Register</a>
-      <Register :rvisible="register_visible" @close="closeRegister"></Register>
-
-      <a class="user_management" @click="showLogin">Login</a>
-      <Login :lvisible="login_visible" @close="closeLogin"></Login>
-    </div>
-
-    <!-- 
-    <div class="dropdown" @mouseover="showDropdown" @mouseleave="hideDropdown">
-      <button class="dropbtn">Menu 
-        <i class="fa fa-caret-down"></i>
-      </button>
-      <div class="dropdown-content" v-if="dropdownVisible">
-        <a href="#link1">Link 1</a>
-        <a href="#link2">Link 2</a>
-        <a href="#link3">Link 3</a>
+    <RouterLink to="/" class="pagetitle font-krabby text-white text-2xl md:text-3xl ml-0 md:ml-20">Quiz Qualle</RouterLink>
+    <div class="user-menu">
+      <div class="user-info" v-if="user.loggedIn">
+        <span class="username flex text-gray-300">logged in as <RouterLink to="/mine" class="underline ml-2 text-white font-krabby">{{ user.name }}</RouterLink></span>
       </div>
-    </div>  
-    -->
+      <div class="dropdown mr-0 md:mr-20" :class="{ 'logged-out': !user.loggedIn }" ref="dropdown">
+        <button class="dropbtn" @click="toggleDropdown"> 
+          <font-awesome-icon :icon="['fas', 'bars']" class="text-2xl"/>
+        </button>
+        <div class="z-10 py-2 dropdown-content absolute right-custom2 md:right-custom1" v-if="dropdownVisible">
+          <div v-if="user.loggedIn">
+            <RouterLink to="/mine" class="border-b-2 border-gray-100">My Quizzes</RouterLink>
+            <RouterLink to="/join" class="border-b-2 border-gray-100">Join Quiz</RouterLink>
+            <RouterLink to="/create" class="border-b-2 border-gray-100">Create Quiz</RouterLink>
+            <RouterLink to="/browse" class="border-b-2 border-gray-100">Browse for Quiz</RouterLink>
+            <a @click="logout">Logout</a>
+          </div>
+          <div v-else>
+            <a @click.prevent="showRegister" >Register</a>
+            <Register :rvisible="register_visible" @close="closeRegister"></Register>
+
+            <a @click.prevent="showLogin">Login</a>
+            <Login :lvisible="login_visible" @close="closeLogin"></Login>
+
+            <RouterLink to="/join" class="border-b-2 border-gray-100">Join Quiz</RouterLink>
+            <RouterLink to="/create" class="border-b-2 border-gray-100">Create Quiz</RouterLink>
+            <RouterLink to="/browse">Browse for Quiz</RouterLink>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script>
-import Register from "./RegisterField.vue";
-import Login from "./LoginField.vue";
-import { deleteCookie } from "../helpers.js";
-import API from "../api";
-import { userStorage as user } from "../globalStorage.js";
+import Register from './RegisterField.vue';
+import Login from './LoginField.vue';
+import { deleteCookie } from '../helpers.js';
+import { userStorage as user } from '../globalStorage.js';
 
 export default {
   components: {
@@ -62,21 +57,9 @@ export default {
   },
   methods: {
     async logout() {
-      try {
-        const res = await API.post("/logout");
-        console.log("Respose received:", res.data);
-
-        if (res.status == 200) {
-          deleteCookie("token");
-          deleteCookie("refreshToken");
-          deleteCookie("username");
-          user.setLoggedOut();
-          /* // Redirect to home page
-          this.$router.push({name: 'HomePage'}) */
-        }
-      } catch (error) {
-        console.error(error.response?.data);
-      }
+      deleteCookie('token');
+      deleteCookie('username');
+      user.setLoggedOut();
     },
     showRegister() {
       this.register_visible = true;
@@ -90,12 +73,22 @@ export default {
     closeLogin() {
       this.login_visible = false;
     },
-    showDropdown() {
-      this.dropdownVisible = true;
+    toggleDropdown() {
+      this.dropdownVisible = !this.dropdownVisible;
     },
-    hideDropdown() {
-      this.dropdownVisible = false;
+    handleClickOutside(event) {
+      if (this.dropdownVisible && !this.$refs.dropdown.contains(event.target)) {
+        this.closeLogin();
+        this.closeRegister();
+        this.dropdownVisible = false;
+      }
     },
+  },
+  mounted() {
+    document.addEventListener('click', this.handleClickOutside);
+  },
+  beforeUnmount() {
+    document.removeEventListener('click', this.handleClickOutside);
   },
 };
 </script>
@@ -109,35 +102,34 @@ body {
 
 .navbar {
   overflow: hidden;
-  background-color: #3700b3;
+  background-color: rgba(0, 0, 0, 0.3) !important;
   user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
 }
 
 .navbar .pagetitle {
-  font-weight: bold;
+  padding: 14px 20px;
 }
 
-.navbar a {
-  float: left;
-  display: block;
-  color: white;
-  text-align: center;
-  padding: 14px 20px;
-  text-decoration: none;
-  cursor: pointer;
+.user-menu {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
 }
 
 .navbar .user_management {
   float: right !important;
 }
 
-.navbar a:hover:not(.pagetitle) {
-  background-color: #3700b3;
+.dropdown {
+  overflow: hidden;
 }
 
-.dropdown {
-  float: left;
-  overflow: hidden;
+.dropdown.logged-out {
+  margin-left: -30px;
 }
 
 .dropdown .dropbtn {
@@ -153,28 +145,39 @@ body {
 }
 
 .dropdown-content {
-  display: block;
-  position: absolute;
-  background-color: #f9f9f9;
-  min-width: 160px;
+  /*background-color: #f9f9f9;*/
+  background-color: white;
+  min-width: 120px;
   box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-  z-index: 1;
+  border-radius: 5px;
 }
 
 .dropdown-content a {
   float: none;
-  color: black;
   padding: 12px 16px;
   text-decoration: none;
   display: block;
-  text-align: left;
 }
 
 .dropdown-content a:hover {
   background-color: #ddd;
 }
 
-.dropdown:hover .dropbtn {
-  background-color: #3700b3;
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropbtn:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 5px;
+}
+
+.user-info {
+  margin-left: 10px; /* Adjusted for spacing */
+}
+
+.username {
+  font-weight: bold;
+  padding: 14px 20px;
 }
 </style>
