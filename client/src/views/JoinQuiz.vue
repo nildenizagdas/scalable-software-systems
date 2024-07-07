@@ -11,20 +11,18 @@
         placeholder="Game PIN"
         class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
 
-      <span v-if="!validPinLength">
-        <button
-          class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
-          title="Enter a valid PIN">
-          Continue
-        </button>
-      </span>
-      <span v-else>
-        <button
-          class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
-          @click="enterPin()">
-          Continue
-        </button>
-      </span>
+      <button
+        v-if="!validPinLength"
+        class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
+        title="Enter a valid PIN">
+        Continue
+      </button>
+      <button
+        v-else
+        class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
+        @click="enterPin()">
+        Continue
+      </button>
     </div>
 
     <!-- CHOOSE NAME -->
@@ -56,11 +54,7 @@
 
 <script>
 import { playerSocket } from "../socket"; // Import the socket instance
-import { setCookie } from "../helpers";
-import {
-  userStorage as user,
-  playerStorage as player,
-} from "../globalStorage.js";
+import { userStorage as user } from "../globalStorage.js";
 
 export default {
   name: "JoinQuiz",
@@ -95,9 +89,8 @@ export default {
         (response) => {
           if (response.success) {
             this.pinEntered = true;
-            localStorage.setItem("pin", JSON.stringify(this.accessPin));
           } else {
-            alert("Game PIN could not be recognized!");
+            alert("Invalid PIN!");
           }
         }
       );
@@ -120,19 +113,13 @@ export default {
 
       playerSocket.on("joinedSession", (data) => {
         console.log(data.message);
-        if (data.token) {
-          setCookie("player_uuid", data.token);
-        }
-        player.setName(this.playerName);
 
+        localStorage.setItem("playerName", JSON.stringify(this.playerName));
+        localStorage.setItem("playerId", JSON.stringify(data.token));
         this.$router.push({
-          name: "WaitingRoom",
+          name: "PlayerLobby",
           params: {
-            playerName: this.playerName,
             sessionId: data.sessionId,
-          },
-          query: {
-            playerId: data.token,
           },
         });
       });

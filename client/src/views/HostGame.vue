@@ -43,13 +43,15 @@
 
 <script>
 import { userSocket } from "../socket";
+import { getCookie } from "../helpers";
 
 export default {
   name: "HostGame",
   props: ["sessionId"],
   data() {
     return {
-      userId: this.$route.query.userId,
+      /* Token for authentication */
+      userId: getCookie("token"),
       question: [],
       answer_options: {},
       timeLeft: 0,
@@ -60,6 +62,12 @@ export default {
     };
   },
   mounted() {
+    if (!this.userId) {
+      console.error("Missing user ID");
+      alert("You need to log in to play the game");
+      return;
+    }
+
     userSocket.on("newQuestion", (data) => {
       this.question = { text: data.question_text };
       this.timeLeft = data.read_time;

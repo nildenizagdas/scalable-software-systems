@@ -3,36 +3,14 @@ import { reactive } from "vue";
 const userStorage = reactive({
   name: "",
   loggedIn: false,
-  host: {
-    isHost: false,
-    pin: "",
-  },
 
   setLoggedIn(username) {
     this.loggedIn = true;
     this.name = username;
-    this.unsetHost();
   },
   setLoggedOut() {
     this.name = "";
     this.loggedIn = false;
-    this.unsetHost();
-  },
-  setHost(pin) {
-    this.host.isHost = true;
-    this.host.pin = pin;
-  },
-  unsetHost() {
-    this.host.isHost = false;
-    this.host.pin = "";
-  },
-});
-
-const playerStorage = reactive({
-  name: "",
-
-  setName(name) {
-    this.name = name;
   },
 });
 
@@ -156,4 +134,4 @@ const quizstore = reactive({
   },
 });
 
-export { userStorage, playerStorage, quizstore };
+export { userStorage, quizstore };

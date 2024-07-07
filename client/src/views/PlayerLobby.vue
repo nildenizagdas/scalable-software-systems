@@ -1,8 +1,8 @@
 <template>
   <div class="main-body">
     <h1 class="text-4xl text-center mb-8 font-krabby">Quiz Time!</h1>
-
     <div class="quiz-session">
+      <p>Joined as {{ playerName }}</p>
       <!-- Show waiting message if no questions have been received yet -->
       <p v-if="!message">Waiting for the host to start the game...</p>
       <!-- Display additional messages (like reading time) -->
@@ -16,11 +16,11 @@ import { playerSocket } from "../socket";
 
 export default {
   name: "WaitingRoom",
-  props: ["sessionId", "playerName"],
+  props: ["sessionId"],
   data() {
     return {
+      playerName: localStorage.getItem("playerName"),
       message: "",
-      playerId: this.$route.query.playerId,
     };
   },
   created() {
@@ -29,12 +29,10 @@ export default {
   methods: {
     listenToQuestions() {
       playerSocket.on("GameStarted", (data) => {
-        console.log("the playerID:", this.playerId);
         console.log(data.message);
         this.$router.push({
           name: "PlayGame",
-          params: { playerName: this.playerName, sessionId: this.sessionId },
-          query: { playerId: this.playerId },
+          params: { sessionId: this.sessionId },
         });
       });
 
@@ -48,6 +46,14 @@ export default {
     playerSocket.off("startGame");
     playerSocket.off("error");
   },
+  beforeRouteLeave(to, from, next) {
+    const answer = window.confirm("Do you really want to exit the game?");
+    if (answer) {
+      next();
+    } else {
+      next(false);
+    }
+  },
 };
 </script>
 
@@ -55,6 +61,6 @@ export default {
 /* Your styles here */
 .quiz-session {
   text-align: center;
-  padding: 20px;
+  padding: 5px;
 }
 </style>

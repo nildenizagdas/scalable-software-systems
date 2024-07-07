@@ -3,23 +3,27 @@
     <h1 class="text-4xl text-center mb-8 font-krabby">
       {{ quiz.title }}
     </h1>
+    <h2 v-if="!quiz.published" class="text-2xl font-bold text-red-500">
+      This quiz is not published yet.
+    </h2>
 
-    <div class="mb-6 p-4 pb-0 border border-gray-300 rounded-lg bg-gray-100">
-      <h2 class="text-2xl font-bold">Owner:</h2>
-      <p class="text-xl text-blue-500">
-        <RouterLink :to="'/user/' + user_name" class="hover:underline">
-          {{ isOwner ? "Yourself" : user_name }}
-        </RouterLink>
-      </p>
+    <h2 class="text-2xl font-bold">
+      By:&nbsp;
+      <RouterLink
+        :to="'/user/' + user_name"
+        class="underline text-blue-800 hover:text-blue-600 font-krabby">
+        {{ isOwner ? "Yourself" : user_name }}
+      </RouterLink>
+    </h2>
+    <br />
+
+    <div class="text-l font-bold">Description:</div>
+    <div class="mb-6 p-4 border border-gray-300 rounded-lg bg-gray-100 text-lg">
+      {{ quiz.description }}
     </div>
 
-    <div class="mb-6 p-4 pb-0 border border-gray-300 rounded-lg bg-gray-100">
-      <h2 class="text-2xl font-bold">Description:</h2>
-      <p class="text-lg">{{ quiz.description }}</p>
-    </div>
-
+    <h2 class="text-2xl font-bold">Questions:</h2>
     <div class="mb-6 p-4 pb-2 border border-gray-300 rounded-lg bg-gray-100">
-      <h2 class="text-2xl font-bold">Questions:</h2>
       <div class="question-list">
         <ul>
           <li v-for="question in quiz.questions" :key="question._id">
@@ -60,28 +64,33 @@
       </div>
     </div>
 
-    <div v-if="isOwner">
-      <button
-        class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-8 rounded"
-        @click="hostQuiz()">
-        Host Quiz
-      </button>
-      &nbsp;
+    <button
+      class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-8 rounded"
+      @click="hostQuiz()">
+      Host Quiz
+    </button>
+    &nbsp;
 
-      <span v-if="!quiz.played">
-        <button
-          class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-8 rounded"
-          @click="editQuiz()">
-          Edit Quiz
-        </button>
-      </span>
-      <span v-else>
-        <button
-          class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-8 rounded cursor-default"
-          title="Quiz has been played and cannot be edited">
-          Edit Quiz
-        </button>
-      </span>
+    <button
+      class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-8 rounded"
+      @click="showResults()">
+      Your Results
+    </button>
+    &nbsp;
+
+    <span v-if="isOwner">
+      <button
+        v-if="!quiz.played"
+        class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-8 rounded"
+        @click="editQuiz()">
+        Edit Quiz
+      </button>
+      <button
+        v-else
+        class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-8 rounded cursor-default"
+        title="Quiz has been played and cannot be edited">
+        Edit Quiz
+      </button>
       &nbsp;
 
       <button
@@ -89,7 +98,7 @@
         @click="deleteQuiz()">
         Delete Quiz
       </button>
-    </div>
+    </span>
 
     <div v-if="responseMessage" class="response-message text-green-500 mt-2">
       {{ responseMessage }}
@@ -118,6 +127,7 @@ export default {
       userToDisplay: this.user_name || user.name, // user.name is currently logged in user
       errorMessage: "",
       responseMessage: "",
+      userHasPlayedQuiz: false,
     };
   },
   setup() {
@@ -151,8 +161,12 @@ export default {
       userSocket.emit("startSession", { quiz_id: this.quiz_id }, (response) => {
         if (response.success) {
           console.log("Received response from server:", response);
-          user.setHost(response.pin);
-          this.$router.push("/lobby/" + response.session_id);
+
+          localStorage.setItem("joinPIN", JSON.stringify(response.pin));
+          this.$router.push({
+            name: "HostLobby",
+            params: { sessionId: response.session_id },
+          });
         } else {
           this.errorMessage = response.message;
           console.error("Error from server:", response);
@@ -186,6 +200,9 @@ export default {
           );
         }
       }
+    },
+    showResults() {
+      alert("This feature is not implemented yet.");
     },
   },
 };

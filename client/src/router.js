@@ -46,25 +46,27 @@ const routes = [
 
   // PLAYING QUIZ
   {
-    path: "/join/:pin?", // ? makes the parameter optional
+    path: "/join/:pin?", // '?' makes the parameter optional
     name: "JoinQuiz",
     props: true,
     component: () => import("./views/JoinQuiz.vue"),
   },
 
+  /* LOBBY */
   {
-    path: "/session/:playerName/:sessionId",
-    name: "WaitingRoom",
+    path: "/lobby/:sessionId/player",
+    name: "PlayerLobby",
     props: true,
-    component: () => import("./views/WaitingRoom.vue"),
+    component: () => import("./views/PlayerLobby.vue"),
+  },
+  {
+    path: "/lobby/:sessionId/host",
+    name: "HostLobby",
+    props: true,
+    component: () => import("./views/HostLobby.vue"),
   },
 
-  {
-    path: "/lobby/:session_id",
-    name: "Lobby",
-    props: true,
-    component: () => import("./views/QuizLobby.vue"),
-  },
+  /* GAME */
   {
     path: "/host/:sessionId",
     name: "HostGame",
@@ -72,8 +74,8 @@ const routes = [
     component: () => import("./views/HostGame.vue"),
   },
   {
-    path: "/play/:playerName/:sessionId",
-    name: "PlayerGame",
+    path: "/play/:sessionId/:playerName",
+    name: "PlayGame",
     props: true,
     component: () => import("./views/PlayGame.vue"),
   },
