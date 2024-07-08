@@ -139,10 +139,10 @@ export default {
   },
   props: {
     user_name: String,
-    quiz_id: String,
+    quizId: String,
   },
   mounted() {
-    if (this.quiz_id && this.user_name) {
+    if (this.quizId && this.user_name) {
       this.edit_mode = true;
       this.loadQuiz();
     } else {
@@ -182,7 +182,7 @@ export default {
         // Redirect to the quizzes page
         this.$router.push({
           name: "SingleQuiz",
-          params: { user_name: user.name, quiz_id: res.data._id },
+          params: { user_name: user.name, quizId: res.data._id },
         });
       } catch (error) {
         console.error("Error submitting quiz:", error);
@@ -192,7 +192,7 @@ export default {
     },
     async loadQuiz() {
       try {
-        const response = await API.get(this.user_name + "/" + this.quiz_id);
+        const response = await API.get(this.user_name + "/" + this.quizId);
         console.log(response);
         quizstore.quiz = response.data;
       } catch (error) {
@@ -205,7 +205,7 @@ export default {
     async editQuiz() {
       try {
         const res = await API.post(
-          user.name + "/" + this.quiz_id + "/edit",
+          user.name + "/" + this.quizId + "/edit",
           quizstore.quiz
         );
 
@@ -216,7 +216,7 @@ export default {
         this.error_message = ""; //resetting error message
         // Redirect to the quiz page in 1s
         setTimeout(() => {
-          this.$router.push(`/user/${user.name}/${this.quiz_id}`);
+          this.$router.push(`/user/${user.name}/${this.quizId}`);
         }, 1000);
       } catch (error) {
         console.error("Error submitting changes:", error);

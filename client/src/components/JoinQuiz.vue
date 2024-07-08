@@ -1,53 +1,49 @@
 <template>
   <div class="main-body w-full mt-10">
     <h1 class="text-4xl text-center mb-4 font-krabby">Join a quiz</h1>
+
+    <!-- ENTER PIN -->
     <div v-if="!pin && !pinEntered">
       <input
         v-model="accessPin"
         type="text"
         placeholder="Game PIN"
-        class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full"
-      />
+        class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
 
-      <span v-if="!validPinLength">
-        <button
-          class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
-          title="Enter a valid PIN"
-        >
-          Continue
-        </button>
-      </span>
-      <span v-else>
-        <button
-          class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
-          @click="enterPin()"
-        >
-          Continue
-        </button>
-      </span>
+      <button
+        v-if="!validPinLength"
+        class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
+        title="Enter a valid PIN">
+        Continue
+      </button>
+      <button
+        v-else
+        class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
+        @click="enterPin()">
+        Continue
+      </button>
     </div>
+
+    <!-- CHOOSE NAME -->
     <div v-else>
       Choose a Name:
       <input
         v-model="playerName"
         type="text"
         placeholder="Player Name"
-        class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full"
-      />
+        class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
 
       <span v-if="playerName == ''">
         <button
           class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
-          title="Enter a username"
-        >
+          title="Enter a username">
           Join!
         </button>
       </span>
       <span v-else>
         <button
           class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
-          @click="emitJoinSession()"
-        >
+          @click="emitJoinSession()">
           Join!
         </button>
       </span>
@@ -57,7 +53,8 @@
 
 <script>
 import { playerSocket } from "../socket"; // Import the socket instance
-import { setCookie } from "../helpers";
+import { userStorage as user } from "../globalStorage.js";
+import { setCookie } from '../helpers'
 
 export default {
   name: "JoinQuiz",
@@ -68,7 +65,7 @@ export default {
     return {
       pinEntered: false,
       accessPin: "",
-      playerName: "",
+      playerName: user.name,
     };
   },
   mounted() {
@@ -92,9 +89,8 @@ export default {
         (response) => {
           if (response.success) {
             this.pinEntered = true;
-            localStorage.setItem("pin", JSON.stringify(this.accessPin));
           } else {
-            alert("Game PIN could not be recognized!");
+            alert("Invalid PIN!");
           }
         }
       );
@@ -105,30 +101,26 @@ export default {
         return;
       }
       playerSocket.emit("joinSession", {
-        pin: this.accessPin, // JSON.parse(localStorage.getItem('pin')),
+        pin: this.accessPin, // JSON.stringify(localStorage.getItem('pin')),
         nickname: this.playerName,
         socketId: playerSocket.id,
       });
 
       playerSocket.on("error", (error) => {
         console.error("Received error from server:", error);
-        alert("Maybe an error (wip): " + error.message);
+        alert("Maybe an error (wip): \n" + error.message);
       });
 
       playerSocket.on("joinedSession", (data) => {
-        //fucking int feed
         console.log(data.message);
-        if (data.token) {
-          setCookie("player_uuid", data.token);
-        }
+
+        localStorage.setItem("playerName", JSON.stringify(this.playerName));
+        localStorage.setItem("playerId", JSON.stringify(data.token));
+        setCookie("playertoken", data.token);
         this.$router.push({
-          name: "WaitingRoom",
+          name: "PlayerLobby",
           params: {
-            playerName: this.playerName,
             sessionId: data.sessionId,
-          },
-          query: {
-            playerId: data.token,
           },
         });
       });

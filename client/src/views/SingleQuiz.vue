@@ -3,58 +3,57 @@
     <h1 class="text-4xl text-center mb-8 font-krabby">
       {{ quiz.title }}
     </h1>
+    <h2 v-if="!quiz.published" class="text-2xl font-bold text-red-500">
+      This quiz is not published yet.
+    </h2>
 
-    <div class="mb-6 p-4 pb-0 border border-gray-300 rounded-lg bg-gray-100">
-      <h2 class="text-2xl font-bold">Owner:</h2>
-      <p class="text-xl text-blue-500">
-        <RouterLink :to="'/user/' + user_name" class="hover:underline">
-          {{ isOwner ? "Yourself" : user_name }}
-        </RouterLink>
-      </p>
+    <h2 class="text-2xl font-bold">
+      By:&nbsp;
+      <RouterLink
+        :to="'/user/' + user_name"
+        class="underline text-blue-800 hover:text-blue-600 font-krabby">
+        {{ isOwner ? "Yourself" : user_name }}
+      </RouterLink>
+    </h2>
+    <br />
+
+    <div class="text-l font-bold">Description:</div>
+    <div class="mb-6 p-4 border border-gray-300 rounded-lg bg-gray-100 text-lg">
+      {{ quiz.description }}
     </div>
 
-    <div class="mb-6 p-4 pb-0 border border-gray-300 rounded-lg bg-gray-100">
-      <h2 class="text-2xl font-bold">Description:</h2>
-      <p class="text-lg">{{ quiz.description }}</p>
-    </div>
-
+    <h2 class="text-2xl font-bold">Questions:</h2>
     <div class="mb-6 p-4 pb-2 border border-gray-300 rounded-lg bg-gray-100">
-      <h2 class="text-2xl font-bold">Questions:</h2>
       <div class="question-list">
         <ul>
           <li v-for="question in quiz.questions" :key="question._id">
             <div class="question mb-1 p-1.5 rounded-lg bg-blue-400">
               <button
                 class="question-btn rounded-lg bg-blue-200 border-none p-2 w-full text-left cursor-pointer hover:bg-blue-100"
-                @click="toggleAnswers(question)"
-              >
+                @click="toggleAnswers(question)">
                 <b>{{ question.question }}</b>
               </button>
               <ul v-if="question.showAnswers" class="answer-list mt-2">
                 <li
                   v-for="answer in question.answers"
                   :key="answer._id"
-                  class="flex items-center"
-                >
+                  class="flex items-center">
                   <div
                     class="mb-1 w-6 h-6 flex items-center justify-center rounded-full mr-2"
                     :class="{
                       'bg-green-500': answer.isCorrect,
                       'bg-red-500': !answer.isCorrect,
-                    }"
-                  >
+                    }">
                     <!-- Custom SVG icon for checkmark -->
                     <font-awesome-icon
                       v-if="answer.isCorrect"
                       :icon="['fas', 'check']"
-                      class="w-4 h-4 text-white"
-                    />
+                      class="w-4 h-4 text-white" />
                     <!-- Custom SVG icon for cross -->
                     <font-awesome-icon
                       v-else
                       :icon="['fas', 'xmark']"
-                      class="w-4 h-4 text-white"
-                    />
+                      class="w-4 h-4 text-white" />
                   </div>
                   <span>{{ answer.text }}</span>
                 </li>
@@ -65,40 +64,41 @@
       </div>
     </div>
 
-    <div v-if="isOwner">
-      <button
-        class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-8 rounded"
-        @click="playQuiz()"
-      >
-        Play Quiz
-      </button>
-      &nbsp;
+    <button
+      class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-8 rounded"
+      @click="hostQuiz()">
+      Host Live
+    </button>
+    &nbsp;
 
-      <span v-if="!quiz.played">
-        <button
-          class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-8 rounded"
-          @click="editQuiz()"
-        >
-          Edit Quiz
-        </button>
-      </span>
-      <span v-else>
-        <button
-          class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-8 rounded cursor-default"
-          title="Quiz has been played and cannot be edited"
-        >
-          Edit Quiz
-        </button>
-      </span>
+    <button
+      class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-8 rounded"
+      @click="showResults()">
+      Your Results
+    </button>
+    &nbsp;
+
+    <span v-if="isOwner">
+      <button
+        v-if="!quiz.played"
+        class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-8 rounded"
+        @click="editQuiz()">
+        Edit Quiz
+      </button>
+      <button
+        v-else
+        class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-8 rounded cursor-default"
+        title="Quiz has been played and cannot be edited">
+        Edit Quiz
+      </button>
       &nbsp;
 
       <button
         class="mt-4 text-lg bg-red-400 text-gray-600 hover:bg-red-500 font-bold py-2 px-2 rounded"
-        @click="deleteQuiz()"
-      >
+        @click="deleteQuiz()">
         Delete Quiz
       </button>
-    </div>
+    </span>
 
     <div v-if="responseMessage" class="response-message text-green-500 mt-2">
       {{ responseMessage }}
@@ -118,7 +118,7 @@ export default {
   name: "SingleQuiz",
   props: {
     user_name: String,
-    quiz_id: String,
+    quizId: String,
   },
   data() {
     return {
@@ -127,6 +127,7 @@ export default {
       userToDisplay: this.user_name || user.name, // user.name is currently logged in user
       errorMessage: "",
       responseMessage: "",
+      userHasPlayedQuiz: false,
     };
   },
   setup() {
@@ -134,7 +135,7 @@ export default {
   },
   async mounted() {
     try {
-      const response = await API.get(this.userToDisplay + "/" + this.quiz_id);
+      const response = await API.get(this.userToDisplay + "/" + this.quizId);
       console.log(response);
       this.quiz = response.data;
     } catch (error) {
@@ -153,22 +154,24 @@ export default {
     },
     editQuiz() {
       this.$router.push(
-        "/user/" + this.userToDisplay + "/" + this.quiz_id + "/edit"
+        "/user/" + this.userToDisplay + "/" + this.quizId + "/edit"
       );
     },
-    playQuiz() {
+    hostQuiz() {
       userSocket.emit(
         "startSession",
         {
-          quiz_id: this.quiz_id,
-          socketId: userSocket.id
+          quizId: this.quizId,
+          socketId: userSocket.id,
         },
         (response) => {
           if (response.success) {
             console.log("Received response from server:", response);
+
+            localStorage.setItem("pin", response.pin);
+
             this.$router.push({
-              path: "/lobby/" + this.quiz_id,
-              query: { pin: response.pin, session_id: response.session_id },
+              path: "/lobby/" + response.sessionId + "/host",
             });
           } else {
             this.errorMessage = response.message;
@@ -187,7 +190,7 @@ export default {
       // Only if prompted 'yes' and logged in as the user who created the quiz
       if (answer && this.userToDisplay == user.name) {
         try {
-          const res = await API.delete(user.name + "/" + this.quiz_id);
+          const res = await API.delete(user.name + "/" + this.quizId);
           console.log("Response received:", res.data);
 
           if (res.status == 200) {
@@ -205,11 +208,14 @@ export default {
         }
       }
     },
+    showResults() {
+      alert("This feature is not implemented yet.");
+    },
   },
   beforeUnmount() {
-    userSocket.off('startSession');
-    userSocket.off('error');
-  }
+    userSocket.off("startSession");
+    userSocket.off("error");
+  },
 };
 </script>
 

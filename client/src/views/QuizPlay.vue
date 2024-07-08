@@ -20,17 +20,15 @@
         <button v-if="answer_options.length > 3" class="button-4 relative h-24 w-full sm:h-48 sm:w-full" @click="submitAnswer(3)">
             <img src="../assets/Plankton.png" alt="Plankton" class="absolute left-1 bottom-1 button-image h-10 w-10 sm:h-16 sm:w-16 pl-2"> {{answer_options[3]}} </button>
     </div>
-    <div v-if="answerSubmitted">Waiting for results...</div>
-
-    <div v-if="currentStage === 'result'" class="result-section">
-  <h2>Results</h2>
-  <!-- Display player's score and total score -->
-  <div class="score-display">
-          <p>Your Score for This Question: <strong>{{ score }}</strong></p>
-      <p>Your Total Score: <strong>{{ totalScore }}</strong></p>
-        <p v-if="score > 0" class="correct-answer">You answered correctly!</p>
-        <p v-else class="incorrect-answer">Incorrect answer.</p>
+    <div class="flex justify-center" v-if="answerSubmitted && currentStage === 'answer'">
+      <div class="main-body flex flex-col justify-center w-[90%] sm:w-3/4 md:w-1/2 lg:w-1/2 custom-shadow">
+        <p class="font-krabby text-black font-bold text-2xl lg:text-3xl xl:text-4xl" >Waiting for results...</p>
       </div>
+    </div>
+
+    <div v-if="currentStage === 'result'" class="flex justify-center">
+
+      <UserScore :score="this.score" :totalScore="this.totalScore" :rank="this.rank"></UserScore>
     </div>
   </div>
 </template>
@@ -38,13 +36,17 @@
 
 <script>
 import { playerSocket } from "../socket";
+import UserScore from "../components/UserScore.vue"; 
 
 export default {
   name: 'QuizPlay',
   props: ['sessionId', 'playerName'],
+  components: {
+    UserScore,
+  },
   data() {
     return {
-      playerId: this.$route.query.playerId,
+      playerId: JSON.parse(localStorage.getItem('playerId')),
       question: {},
       answer_options: [],
       timeLeft: 0,
@@ -87,6 +89,11 @@ export default {
       this.score = data.score; // Used to display if the answer was correct
       this.rank = data.rank;
       this.totalScore = data.total_score;
+    });
+
+    playerSocket.on("finishedPlaying", (data) => {
+      console.log(data.message);
+      this.$router.push({ path: "/browse/"}); //DOES NOT WORK YET
     });
 
     playerSocket.on("error", (error) => {

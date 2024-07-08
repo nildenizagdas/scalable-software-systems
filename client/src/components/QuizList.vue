@@ -68,9 +68,9 @@ export default {
     }, 3000);
   },
   methods: {
-    openQuiz(quiz_id, creator_name) {
+    openQuiz(quizId, creator_name) {
       // Redirect to quiz page
-      this.$router.push(`/user/${creator_name}/${quiz_id}`);
+      this.$router.push(`/user/${creator_name}/${quizId}`);
     },
     goToUserPage(creator_name) {
       // Redirect to user's page

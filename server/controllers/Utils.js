@@ -31,9 +31,9 @@ function passwordErrors(password) {
   return errors;
 }
 
-const calculateScore = async (question_id, answers_number, time) => {
+const calculateScore = async (questionId, answers_number, time) => {
   try {
-    const question = await Question.findById(question_id);
+    const question = await Question.findById(questionId);
 
     if (!question) {
       throw new Error("Question is not defined");

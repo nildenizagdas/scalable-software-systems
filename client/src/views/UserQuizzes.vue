@@ -5,8 +5,8 @@
         Your created quizzes
       </span>
       <span v-else>
-        <u>{{ user_name }}</u
-        >'s created quizzes
+        <u>{{ user_name }}</u>
+        's created quizzes
       </span>
     </h1>
 
@@ -18,10 +18,11 @@
     <div v-if="quizzes.length == 0">
       <!-- shown on /mine if no quiz was created yet -->
       <div v-if="!user_name || user_name == user.name">
-        <b
-          >... None. <RouterLink to="/create">Create</RouterLink> a quiz
-          first!</b
-        >
+        <b>
+          ... None.
+          <RouterLink to="/create">Create</RouterLink>
+          a quiz first!
+        </b>
       </div>
       <div v-else>
         <b>... None created yet</b>
@@ -56,7 +57,13 @@ export default {
   },
   async mounted() {
     try {
-      const response = await API.get(this.userToDisplay + "/quizzes");
+      var quizzesEndpoint = this.userToDisplay + "/publicQuizzes";
+      // If logged in user is viewing their own quizzes show all
+      console.log(this.userToDisplay, user.name);
+      if (this.userToDisplay == user.name) {
+        quizzesEndpoint = this.userToDisplay + "/quizzes";
+      }
+      const response = await API.get(quizzesEndpoint);
       console.log(response);
       if (response && response.data) {
         this.quizzes = response.data;
