@@ -82,7 +82,7 @@ const playerToUser = new Map();
 // Player Namespace
 playerNamespace.on("connection", (socket) => {
   joinSessionHandler(socket, userNamespace);
-  submitAnswerHandler(socket);
+  submitAnswerHandler(socket, userNamespace);
 
   socket.on("linkToUser", (userId) => {
     const userSocketId = userToPlayer.get(userId);

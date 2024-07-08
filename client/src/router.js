@@ -66,13 +66,13 @@ const routes = [
 
   /* LOBBY */
   {
-    path: "/lobby/:session_id/host",
+    path: "/lobby/:sessionId/host",
     name: "HostLobby",
     props: true,
     component: () => import("./views/HostLobby.vue"),
   },
   {
-    path: "/lobby/:session_id",
+    path: "/lobby/:sessionId",
     name: "PlayerLobby",
     props: true,
     component: () => import("./views/PlayerLobby.vue"),
@@ -80,13 +80,13 @@ const routes = [
 
   /* GAME */
   {
-    path: "/host/:session_id",
+    path: "/host/:sessionId",
     name: "HostGame",
     props: true,
     component: () => import("./views/HostGame.vue"),
   },
   {
-    path: "/play/:session_id/",
+    path: "/play/:sessionId/",
     name: "QuizPlay",
     props: true,
     component: () => import("./views/QuizPlay.vue"),

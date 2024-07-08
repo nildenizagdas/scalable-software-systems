@@ -93,7 +93,7 @@ export default {
         (response) => {
           if (response.success) {
             this.pinEntered = true;
-            localStorage.setItem("pin", JSON.stringify(this.accessPin));
+            localStorage.setItem("pin", JSON.parse(this.accessPin));
           } else {
             alert("Game PIN could not be recognized!");
           }

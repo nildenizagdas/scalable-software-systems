@@ -173,16 +173,18 @@ const quizzesFromUser = async (req, res) => {
 };
 
 const publishedQuizzesFromUser = async (req, res) => {
-  const { user_id } = req.body;
+  const { user_name } = req.params;
   try {
-    if (!mongoose.Types.ObjectId.isValid(user_id)) {
-      return res.status(404).send("No such User exists");
-    }
-    const user = await User.findById(user_id);
+    const user = await User.findOne({ username: user_name });
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({ message: "User not found!" });
     }
-    const quizzes = await Quiz.find({ creator: user, published: true });
+    const quizzes = await Quiz.find({ creator_name: user_name, published: true });
+
+    if (!quizzes) {
+      return res.status(404).json({ message: "No quizzes found!" });
+    }
+
     return res.status(200).json(quizzes);
   } catch (error) {
     res.status(500).json({ message: error.message });

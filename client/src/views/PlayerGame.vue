@@ -149,7 +149,7 @@ export default {
         score: this.score,
         totalScore: this.totalScore
       };
-      localStorage.setItem('gameState', JSON.stringify(gameState));
+      localStorage.setItem('gameState', JSON.parse(gameState));
     }
   },
   beforeUnmount() {

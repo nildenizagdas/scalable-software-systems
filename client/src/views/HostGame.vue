@@ -48,7 +48,7 @@ import { getCookie } from "../helpers";
 export default {
   name: "HostGame",
   props: {
-    session_id: String,
+    sessionId: String,
   },
   data() {
     return {
@@ -75,10 +75,10 @@ export default {
   },
   methods: {
     initializeGameState() {
-      const savedState = localStorage.getItem("gameState");
+      const savedState = JSON.parse(localStorage.getItem("gameState"));
       if (savedState) {
         const { currentStage, question, answer_options, timeLeft } =
-          JSON.parse(savedState);
+          JSON.stringify(savedState);
         this.currentStage = currentStage;
         this.question = question;
         this.answer_options = answer_options;
@@ -93,6 +93,14 @@ export default {
         this.currentStage = "question";
         this.saveGameState();
         this.startTimer();
+      });
+
+      userSocket.on('answerSubmit', (data) => {
+        console.log(data.message);
+      });
+
+      userSocket.on('answerSubmit', (data) => {
+        console.log(data.message);
       });
 
       userSocket.on("answerSubmit", (data) => {
@@ -120,7 +128,7 @@ export default {
 
       userSocket.on("finishedPlaying", (data) => {
         console.log(data.message);
-        userSocket.emit("deleteSession", { sessionId: this.session_id });
+        userSocket.emit("deleteSession", { sessionId: this.sessionId });
         this.$router.push({ path: "/user/" + this.usname });
       });
 
@@ -130,12 +138,12 @@ export default {
       });
     },
     nextQuestion() {
-      userSocket.emit("sendQuestion", { sessionId: this.session_id });
+      userSocket.emit("sendQuestion", { sessionId: this.sessionId });
       this.currentStage = "waiting"; // Optionally show a loading or waiting message
     },
     toResult() {
       clearInterval(this.timer);
-      userSocket.emit("showResult", { sessionId: this.session_id });
+      userSocket.emit("showResult", { sessionId: this.sessionId });
     },
     startTimer() {
       if (this.timer) clearInterval(this.timer);
@@ -147,10 +155,10 @@ export default {
           clearInterval(this.timer);
           if (this.currentStage === "question") {
             userSocket.emit("showAnswerOptions", {
-              sessionId: this.session_id,
+              sessionId: this.sessionId,
             });
           } else if (this.currentStage === "answer") {
-            userSocket.emit("showResult", { sessionId: this.session_id });
+            userSocket.emit("showResult", { sessionId: this.sessionId });
           }
         }
       }, 1000);
