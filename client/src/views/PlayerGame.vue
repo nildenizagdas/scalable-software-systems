@@ -66,7 +66,7 @@ export default {
     initializeGameState() {
       const savedState = localStorage.getItem('gameState');
       if (savedState) {
-        const { currentStage, question, answer_options, timeLeft, answerSubmitted, score, totalScore } = JSON.parse(savedState);
+        const { currentStage, question, answer_options, timeLeft, answerSubmitted, score, totalScore } = JSON.stringify(savedState);
         this.currentStage = currentStage;
         this.question = question;
         this.answer_options = answer_options;
@@ -149,7 +149,7 @@ export default {
         score: this.score,
         totalScore: this.totalScore
       };
-      localStorage.setItem('gameState', JSON.parse(gameState));
+      localStorage.setItem('gameState', JSON.stringify(gameState));
     }
   },
   beforeUnmount() {

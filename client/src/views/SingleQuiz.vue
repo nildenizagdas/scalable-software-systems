@@ -118,7 +118,7 @@ export default {
   name: "SingleQuiz",
   props: {
     user_name: String,
-    quiz_id: String,
+    quizId: String,
   },
   data() {
     return {
@@ -135,7 +135,7 @@ export default {
   },
   async mounted() {
     try {
-      const response = await API.get(this.userToDisplay + "/" + this.quiz_id);
+      const response = await API.get(this.userToDisplay + "/" + this.quizId);
       console.log(response);
       this.quiz = response.data;
     } catch (error) {
@@ -154,14 +154,14 @@ export default {
     },
     editQuiz() {
       this.$router.push(
-        "/user/" + this.userToDisplay + "/" + this.quiz_id + "/edit"
+        "/user/" + this.userToDisplay + "/" + this.quizId + "/edit"
       );
     },
     hostQuiz() {
       userSocket.emit(
         "startSession",
         {
-          quiz_id: this.quiz_id,
+          quizId: this.quizId,
           socketId: userSocket.id,
         },
         (response) => {
@@ -190,7 +190,7 @@ export default {
       // Only if prompted 'yes' and logged in as the user who created the quiz
       if (answer && this.userToDisplay == user.name) {
         try {
-          const res = await API.delete(user.name + "/" + this.quiz_id);
+          const res = await API.delete(user.name + "/" + this.quizId);
           console.log("Response received:", res.data);
 
           if (res.status == 200) {

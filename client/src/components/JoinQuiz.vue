@@ -54,6 +54,7 @@
 <script>
 import { playerSocket } from "../socket"; // Import the socket instance
 import { userStorage as user } from "../globalStorage.js";
+import { setCookie } from '../helpers'
 
 export default {
   name: "JoinQuiz",
@@ -115,6 +116,7 @@ export default {
 
         localStorage.setItem("playerName", JSON.stringify(this.playerName));
         localStorage.setItem("playerId", JSON.stringify(data.token));
+        setCookie("playertoken", data.token);
         this.$router.push({
           name: "PlayerLobby",
           params: {

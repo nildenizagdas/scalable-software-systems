@@ -44,14 +44,14 @@ const routes = [
   },
 
   {
-    path: "/user/:user_name/:quiz_id",
+    path: "/user/:user_name/:quizId",
     name: "SingleQuiz",
     props: true,
     component: () => import("./views/SingleQuiz.vue"),
   },
 
   {
-    path: "/user/:user_name/:quiz_id/edit",
+    path: "/user/:user_name/:quizId/edit",
     props: true,
     component: () => import("./views/QuizCreation.vue"),
   },

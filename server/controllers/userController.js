@@ -68,9 +68,9 @@ const loginUser = async (req, res) => {
     const isMatch = await foundUser.comparePassword(password);
 
     if (isMatch) {
-      const user_id = foundUser._id;
-      const accessToken = genAccessToken(username, user_id);
-      const refreshToken = genRefreshToken(username, user_id);
+      const userId = foundUser._id;
+      const accessToken = genAccessToken(username, userId);
+      const refreshToken = genRefreshToken(username, userId);
 
       return res.status(200).json({
         message: "User Login Successful!",
@@ -94,9 +94,9 @@ const logoutUser = async (req, res) => {
 
 const deleteUser = async (req, res) => {
   try {
-    const { user_id } = req.body;
+    const { userId } = req.body;
 
-    const isDeleted = await User.findByIdAndDelete(user_id);
+    const isDeleted = await User.findByIdAndDelete(userId);
 
     if (isDeleted) {
       return res.status(200).json({

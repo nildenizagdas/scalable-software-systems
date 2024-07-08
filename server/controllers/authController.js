@@ -13,7 +13,7 @@ const handleRefreshTokens = async (req, res) => {
       if (err) {
         return res.status(403).json({ message: "RefreshToken invalid" });
       }
-      const accessToken = genAccessToken(user.username, user.user_id);
+      const accessToken = genAccessToken(user.username, user.userId);
       res.json({ accessToken });
     });
   } catch (error) {

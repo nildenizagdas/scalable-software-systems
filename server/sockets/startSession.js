@@ -5,28 +5,28 @@ const mongoose = require("mongoose");
 
 module.exports = (socket) => {
   socket.on("startSession", async (data, callback) => {
-    const { quiz_id, socketId } = data;
-    const { user_id } = socket.decoded;
+    const { quizId, socketId } = data;
+    const { userId } = socket.decoded;
 
     try {
-      if (!mongoose.Types.ObjectId.isValid(user_id)) {
+      if (!mongoose.Types.ObjectId.isValid(userId)) {
         callback({
           success: false,
-          message: "Invalid user_id",
-          user_id: user_id,
+          message: "Invalid userId",
+          userId: userId,
         });
         return;
       }
-      if (!mongoose.Types.ObjectId.isValid(quiz_id)) {
+      if (!mongoose.Types.ObjectId.isValid(quizId)) {
         callback({
           success: false,
-          message: "Invalid quiz_id",
-          quiz_id: quiz_id,
+          message: "Invalid quizId",
+          quizId: quizId,
         });
         return;
       }
 
-      const user = await User.findById(user_id);
+      const user = await User.findById(userId);
       if (!user) {
         callback({ success: false, message: "User not found" });
         return;
@@ -37,18 +37,18 @@ module.exports = (socket) => {
       await user.save();
 
       const session = new Session({
-        Host: user_id,
-        Quiz: quiz_id,
+        Host: userId,
+        Quiz: quizId,
         Players: [],
         playerSocket: [],
       });
       await session.save();
-      socket.join(`${user_id}-user`);
+      socket.join(`${userId}-user`);
 
       callback({
         success: true,
         message: "Game has started!",
-        token: user_id,
+        token: userId,
         sessionId: session._id,
         pin: session.pin,
       });

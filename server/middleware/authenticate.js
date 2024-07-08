@@ -8,15 +8,15 @@ const REFRESH_TOKEN_SECRET =
   process.env.REFRESH_TOKEN_SECRET ||
   "4d15a204af45310f44e21e7717a342514c712cd2adfe456ae9797322191a85a6";
 
-const genAccessToken = (username, user_id) => {
-  const payload = { username, user_id };
+const genAccessToken = (username, userId) => {
+  const payload = { username, userId };
   return jwt.sign(payload, ACCESS_TOKEN_SECRET, {
     expiresIn: "1h",
   });
 };
 
-const genRefreshToken = (username, user_id) => {
-  const payload = { username, user_id };
+const genRefreshToken = (username, userId) => {
+  const payload = { username, userId };
   const refreshToken = jwt.sign(payload, REFRESH_TOKEN_SECRET, {
     expiresIn: "90d",
   });
