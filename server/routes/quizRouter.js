@@ -9,7 +9,7 @@ const {
   publishedQuizzesFromUser,
   getAllQuizzes,
   deleteQuiz,
-  //editQuestion,
+  aiQuiz,
   addQuestion,
 } = require("../controllers/quizController");
 
