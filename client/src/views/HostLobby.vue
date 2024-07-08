@@ -48,6 +48,7 @@ export default {
       joinedPlayers: [],
       responseMessage: "",
       clientMessage: "",
+      isNavigatingToHost: false,
     };
   },
   mounted() {
@@ -81,6 +82,7 @@ export default {
         (response) => {
           if (response.success) {
             console.log(response.message);
+            this.isNavigatingToHost = true; // set to disable beforeRouteLeave when going to host
             this.$router.push({
               path: "/host/" + this.session_id,
             });
@@ -97,11 +99,16 @@ export default {
     },
   },
   beforeRouteLeave(to, from, next) {
-    const answer = window.confirm("Do you really want to exit the game?");
-    if (answer) {
-      next();
+    if (this.isNavigatingToHost) {
+      this.isNavigatingToHost = false;
+      next();  
     } else {
-      next(false);
+      const answer = window.confirm("Do you really want to exit the game?");
+      if (answer) {
+        next();
+      } else {
+        next(false);
+      }
     }
   },
 };

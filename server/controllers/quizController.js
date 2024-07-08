@@ -173,13 +173,18 @@ const quizzesFromUser = async (req, res) => {
 };
 
 const publishedQuizzesFromUser = async (req, res) => {
-  const { username } = req.params;
+  const { user_name } = req.params;
   try {
-    const user = await User.findOne({ username });
+    const user = await User.findOne({ username: user_name });
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({ message: "User not found!" });
     }
-    const quizzes = await Quiz.find({ creator_name: user, published: true });
+    const quizzes = await Quiz.find({ creator_name: user_name, published: true });
+
+    if (!quizzes) {
+      return res.status(404).json({ message: "No quizzes found!" });
+    }
+
     return res.status(200).json(quizzes);
   } catch (error) {
     res.status(500).json({ message: error.message });
