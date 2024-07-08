@@ -1,13 +1,13 @@
 <template>
-  <div class="Quiz-container relative w-[90%] sm:w-[80%] md:w-[70] lg:w-1/2">
+  <div class="Quiz-container relative w-[90%] sm:w-[80%] md:w-[70] lg:w-2/3">
     <div class="Topbar text-center">
         <h1>(?/??)</h1>
     </div>
-    <div class="Timer absolute top-30 -right-4 text-center font-krabby w-14 h-14 sm:w-20 sm:h-20">
+    <div class="Timer absolute top-30 -right-4 text-center font-krabby w-14 h-14 sm:w-20 sm:h-20" :style="{ color: timerColor }">
         <h2> {{ timeLeft }} </h2>
     </div>
-    <div class="Question text-xl">
-        <h6> {{ question.text }} </h6>
+    <div class="Question text-xl text-center">
+        <h6>{{ question.text }}</h6>
     </div>
     <div v-if="currentStage === 'answer' && !answerSubmitted" class="Answer_button grid grid-cols-2 gap-3 sm:gap-5 text-lg">
       
@@ -58,6 +58,11 @@ export default {
       answerSubmitted: false,
     };
   },
+  computed: {
+    timerColor() {  // Change color to red if time left is less than 5 seconds
+      return this.timeLeft < 6 ? 'red' : 'black';
+    }
+  },
   mounted() {
     playerSocket.on('readTime', (data) => {
       this.currentStage = 'question';
@@ -88,7 +93,7 @@ export default {
       console.error("Received error from server:", error);
       alert(error.message);
     });
-  },  
+  },
   methods: {
     submitAnswer(index) {
       if (!this.answerSubmitted) {
@@ -142,7 +147,6 @@ export default {
   background-color: #c6bebe;
   border-radius: 50%;
   display: flex;
-  justify-content: center;
   margin-left: 20px;
   font-size: 30px;
   align-items: center;
@@ -151,16 +155,15 @@ export default {
 }
 
 .Question {
-    align-items: center;
-    width: 100%;
-    height: 200px;
-    padding: 15px;
-    background-color: white;
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
-    text-align: justify;
-    margin-bottom: 30px;
-    box-shadow: 5px 8px #888888;
+  width: 100%;
+  height: 200px;
+  padding: 15px;
+  background-color: white;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  margin-bottom: 30px;
+  box-shadow: 5px 8px #888888;
+  font-size: 40px;
 }
 
 .Answer_button button {  
