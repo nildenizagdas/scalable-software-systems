@@ -117,10 +117,9 @@ export default {
       });
 
       playerSocket.on("joinedSession", (data) => {
-        //fucking int feed
         console.log(data.message);
         if (data.token) {
-          setCookie("player_uuid", data.token);
+          setCookie("playertoken", data.token);
         }
         this.$router.push({
           name: "WaitingRoom",

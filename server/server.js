@@ -5,8 +5,8 @@ const cors = require("cors");
 const { Server } = require("socket.io");
 const { instrument } = require("@socket.io/admin-ui"); // Import the instrument function
 const mongoose = require("mongoose");
-const User = require("./models/User.js");
 const bodyParser = require("body-parser");
+const Player = require("./models/Player");
 
 const {
   authenticateSocket,
@@ -80,7 +80,19 @@ const userToPlayer = new Map();
 const playerToUser = new Map();
 
 // Player Namespace
-playerNamespace.on("connection", (socket) => {
+playerNamespace.on("connection", async (socket) => {
+  const playertoken = socket.handshake.query.playertoken;
+  if (playertoken) {
+    const player = await Player.findById(playertoken);
+
+    console.log("playertoken", playertoken, "socketId", socket.id);
+    if (player) {
+      player.socketId = socket.id;
+      player.save();
+      console.log("was updated")
+    }
+  }
+ 
   joinSessionHandler(socket, userNamespace);
   submitAnswerHandler(socket, userNamespace);
 
