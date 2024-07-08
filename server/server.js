@@ -1,16 +1,14 @@
-require('dotenv').config();
+require("dotenv").config();
 const express = require("express");
 const http = require("http");
 const cors = require("cors");
 const { Server } = require("socket.io");
 const { instrument } = require("@socket.io/admin-ui"); // Import the instrument function
 const mongoose = require("mongoose");
-const User = require("./models/User.js");
 const bodyParser = require("body-parser");
+const Player = require("./models/Player");
 
-const {
-  authenticateSocket,
-} = require("./middleware/authenticate");
+const { authenticateSocket } = require("./middleware/authenticate");
 
 const userRouter = require("./routes/userRouter.js");
 const quizRouter = require("./routes/quizRouter.js");
@@ -33,7 +31,9 @@ app.use(cors()); // to allow cross origin requests
 
 app.use(bodyParser.json()); // to convert the request into JSON
 
-let mongoUrl = process.env.MONGODB_URL || "mongodb+srv://3sprojectpp:Kah00t1stTeuer%21@test-cluster.vujnbgr.mongodb.net/?retryWrites=true&w=majority&appName=test-cluster";;
+let mongoUrl =
+  process.env.MONGODB_URL ||
+  "mongodb+srv://3sprojectpp:Kah00t1stTeuer%21@test-cluster.vujnbgr.mongodb.net/?retryWrites=true&w=majority&appName=test-cluster";
 
 mongoose
   .connect(mongoUrl)
@@ -80,7 +80,19 @@ const userToPlayer = new Map();
 const playerToUser = new Map();
 
 // Player Namespace
-playerNamespace.on("connection", (socket) => {
+playerNamespace.on("connection", async (socket) => {
+  const playertoken = socket.handshake.query.playertoken;
+  if (playertoken) {
+    const player = await Player.findById(playertoken);
+
+    console.log("playertoken", playertoken, "socketId", socket.id);
+    if (player) {
+      player.socketId = socket.id;
+      player.save();
+      console.log("was updated");
+    }
+  }
+
   joinSessionHandler(socket, userNamespace);
   submitAnswerHandler(socket, userNamespace);
 
@@ -107,11 +119,11 @@ userNamespace.use((socket, next) => {
 });
 
 userNamespace.on("connection", (socket) => {
-  const { user_id } = socket.decoded;
-  console.log("new", user_id, socket.data);
+  const { userId } = socket.decoded;
+  console.log("new", userId, socket.data);
   if (socket.recovered) {
-    const { user_id } = socket.decoded;
-    console.log("ding dong", user_id);
+    const { userId } = socket.decoded;
+    console.log("ding dong", userId);
   }
   startSessionHandler(socket);
   startGameHandler(socket, playerNamespace);
@@ -131,8 +143,8 @@ userNamespace.on("connection", (socket) => {
   // });
 
   socket.on("disconnect", async () => {
-    // const { user_id } = socket.decoded;
-    // const user = await User.findById(user_id);
+    // const { userId } = socket.decoded;
+    // const user = await User.findById(userId);
     // user.isConnected = false;
     //await user.save();
     const playerId = userToPlayer.get(socket.id);
