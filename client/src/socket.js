@@ -2,9 +2,16 @@ import io from "socket.io-client";
 import { getCookie } from "../src/helpers";
 
 const token = getCookie("token");
+const playertoken = getCookie("playertoken");
 
 // Socket for player interactions
-const playerSocket = io("http://localhost:3000/player");
+const playerSocket = playertoken
+  ? io("http://localhost:3000/player", {
+      query: {
+        playertoken: playertoken,
+      },
+    })
+  : io("http://localhost:3000/player");
 
 // Conditional socket for authenticated users
 const userSocket = token
