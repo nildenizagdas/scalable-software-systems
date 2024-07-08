@@ -100,7 +100,7 @@ export default {
         return;
       }
       playerSocket.emit("joinSession", {
-        pin: this.accessPin, // JSON.parse(localStorage.getItem('pin')),
+        pin: this.accessPin, // JSON.stringify(localStorage.getItem('pin')),
         nickname: this.playerName,
         socketId: playerSocket.id,
       });
@@ -118,7 +118,7 @@ export default {
         this.$router.push({
           name: "PlayerLobby",
           params: {
-            session_id: data.sessionId,
+            sessionId: data.sessionId,
           },
         });
       });

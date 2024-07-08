@@ -51,7 +51,7 @@ import { playerSocket } from "../socket";
 export default {
   name: "PlayerGame",
   props: {
-    session_id: String,
+    sessionId: String,
   },
   data() {
     return {
@@ -88,7 +88,7 @@ export default {
           answerSubmitted,
           score,
           totalScore,
-        } = JSON.parse(savedState);
+        } = JSON.stringify(savedState);
         this.currentStage = currentStage;
         this.question = question;
         this.answer_options = answer_options;
@@ -142,7 +142,7 @@ export default {
       if (!this.answerSubmitted) {
         this.answerSubmitted = true;
         playerSocket.emit("submit_answer", {
-          sessionId: this.session_id,
+          sessionId: this.sessionId,
           answer: index,
           token: this.playerId,
         });
@@ -171,7 +171,7 @@ export default {
         score: this.score,
         totalScore: this.totalScore,
       };
-      localStorage.setItem("gameState", JSON.stringify(gameState));
+      localStorage.setItem("gameState", JSON.parse(gameState));
     },
   },
   beforeUnmount() {

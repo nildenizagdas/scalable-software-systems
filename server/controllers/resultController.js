@@ -9,19 +9,19 @@ const getLeaderboard = async (req, res) => {
 };
 
 const getQuestionResult = async (req, res) => {
-  const { session_id, quizid, questionIndex } = req.body;
+  const { sessionId, quizid, questionIndex } = req.body;
   try {
     if (!mongoose.Types.ObjectId.isValid(quizid)) {
       return res.status(404).send("No such Question exists");
-    } else if (!mongoose.Types.ObjectId.isValid(session_id)) {
+    } else if (!mongoose.Types.ObjectId.isValid(sessionId)) {
       return res.status(404).send("No such Session exists");
     }
     const quiz = await Quiz.findById(quizid);
     const question = await Question.findById(quiz.questions[questionIndex]);
-    const leaderboard = await Leaderboard.findById(session_id);
+    const leaderboard = await Leaderboard.findById(sessionId);
     const results = await Result.find({
       questionId: question._id,
-      sessionId: session_id,
+      sessionId: sessionId,
     }).populate("Player", "nickname"); // Populate the Player field with the name
 
     if (!results.length) {

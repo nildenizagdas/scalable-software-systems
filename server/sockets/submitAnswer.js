@@ -3,7 +3,6 @@ const Player = require("../models/Player");
 const Result = require("../models/Quiz_Result");
 const Quiz = require("../models/Quiz");
 const { calculateScore } = require("../controllers/Utils");
-const User = require("../models/User");
 
 module.exports = (socket, userNamespace) => {
   socket.on("submit_answer", async (data) => {
@@ -52,6 +51,7 @@ module.exports = (socket, userNamespace) => {
       userNamespace
         .to(`${session.Host}-user`)
         .emit("answerSubmit", { message: "user submitted answer" });
+
     } catch (error) {
       console.error("Error handling submit_answer:", error);
       socket.emit("error", {

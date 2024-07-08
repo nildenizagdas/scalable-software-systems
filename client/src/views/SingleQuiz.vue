@@ -171,7 +171,7 @@ export default {
             localStorage.setItem("pin", response.pin);
 
             this.$router.push({
-              path: "/lobby/" + response.session_id + "/host",
+              path: "/lobby/" + response.sessionId + "/host",
             });
           } else {
             this.errorMessage = response.message;

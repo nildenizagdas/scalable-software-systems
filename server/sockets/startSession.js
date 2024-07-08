@@ -49,7 +49,7 @@ module.exports = (socket) => {
         success: true,
         message: "Game has started!",
         token: user_id,
-        session_id: session._id,
+        sessionId: session._id,
         pin: session.pin,
       });
     } catch (error) {

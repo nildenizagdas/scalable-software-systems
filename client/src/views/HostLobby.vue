@@ -40,7 +40,7 @@ var QRCode = require("qrcode");
 export default {
   name: "QuizLobby",
   props: {
-    session_id: String,
+    sessionId: String,
   },
   data() {
     return {
@@ -75,16 +75,16 @@ export default {
   },
   methods: {
     startHostingGame() {
-      userSocket.emit("sendQuestion", { sessionId: this.session_id });
+      userSocket.emit("sendQuestion", { sessionId: this.sessionId });
       userSocket.emit(
         "startGame",
-        { session_id: this.session_id },
+        { sessionId: this.sessionId },
         (response) => {
           if (response.success) {
             console.log(response.message);
             this.isNavigatingToHost = true; // set to disable beforeRouteLeave when going to host
             this.$router.push({
-              path: "/host/" + this.session_id,
+              path: "/host/" + this.sessionId,
             });
           } else {
             console.error(response.message);

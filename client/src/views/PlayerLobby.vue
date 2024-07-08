@@ -17,12 +17,13 @@ import { playerSocket } from "../socket";
 export default {
   name: "WaitingRoom",
   props: {
-    session_id: String,
+    sessionId: String,
   },
   data() {
     return {
-      playerName: localStorage.getItem("playerName"),
+      playerName: JSON.parse(localStorage.getItem("playerName")),
       message: "",
+      playerId: JSON.parse(localStorage.getItem("playerId")),
     };
   },
   created() {
@@ -49,14 +50,14 @@ export default {
     playerSocket.off("startGame");
     playerSocket.off("error");
   },
-  beforeRouteLeave(to, from, next) {
-    const answer = window.confirm("Do you really want to exit the game?");
-    if (answer) {
-      next();
-    } else {
-      next(false);
-    }
-  },
+  //beforeRouteLeave(to, from, next) {
+  //  const answer = window.confirm("Do you really want to exit the game?");
+  //  if (answer) {
+  //    next();
+  //  } else {
+  //    next(false);
+  //  }
+  //},
 };
 </script>
 
