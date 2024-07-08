@@ -20,14 +20,14 @@ const addQuestion = async (quiz, body) => {
 
 const createQuiz = async (req, res) => {
   const { title, description, questions, _id } = req.body;
-  const { user_id } = req.user;
+  const { userId } = req.user;
 
-  if (!mongoose.Types.ObjectId.isValid(user_id)) {
+  if (!mongoose.Types.ObjectId.isValid(userId)) {
     return res.status(404).json({ message: "No such user exists" });
   }
 
   try {
-    const foundUser = await User.findById(user_id);
+    const foundUser = await User.findById(userId);
     if (!foundUser) {
       return res.status(404).json({ message: "User not found" });
     }
@@ -56,7 +56,7 @@ const createQuiz = async (req, res) => {
         title,
         description,
         creator_name,
-        creator: user_id,
+        creator: userId,
         questions: [],
       });
     }
@@ -73,14 +73,14 @@ const createQuiz = async (req, res) => {
 };
 
 // const editQuestion = async (req, res) => {
-//   const { question_id } = req.params;
+//   const { questionId } = req.params;
 
 //   try {
-//     if (!mongoose.Types.ObjectId.isValid(question_id)) {
+//     if (!mongoose.Types.ObjectId.isValid(questionId)) {
 //       return res.status(404).send("No such Quiz exists");
 //     }
 
-//     const question = await Question.findByIdAndUpdate(question_id, req.body, {
+//     const question = await Question.findByIdAndUpdate(questionId, req.body, {
 //       new: true,
 //     });
 
@@ -102,14 +102,14 @@ const createQuiz = async (req, res) => {
 //     answer_text,
 //     correct_answers,
 //   } = req.body;
-//   const { quiz_id } = req.params;
+//   const { quizId } = req.params;
 
 //   try {
-//     if (!mongoose.Types.ObjectId.isValid(quiz_id)) {
+//     if (!mongoose.Types.ObjectId.isValid(quizId)) {
 //       return res.status(404).send("No such Quiz exists");
 //     }
 
-//     const quiz = await Quiz.findById(quiz_id);
+//     const quiz = await Quiz.findById(quizId);
 
 //     if (!quiz) {
 //       return res.status(404).json({ message: "No Quiz found" });
@@ -134,13 +134,13 @@ const createQuiz = async (req, res) => {
 // };
 
 const getQuiz = async (req, res) => {
-  const { quiz_id } = req.params;
+  const { quizId } = req.params;
   try {
-    if (!mongoose.Types.ObjectId.isValid(quiz_id)) {
+    if (!mongoose.Types.ObjectId.isValid(quizId)) {
       return res.status(404).send("No such Quiz exists");
     }
 
-    const quiz = await Quiz.findById(quiz_id).populate("questions");
+    const quiz = await Quiz.findById(quizId).populate("questions");
     if (!quiz) {
       return res.status(404).json({ message: "Quiz not found" });
     }
@@ -151,14 +151,14 @@ const getQuiz = async (req, res) => {
 };
 
 const quizzesFromUser = async (req, res) => {
-  const { user_id } = req.user;
+  const { userId } = req.user;
 
   try {
-    if (!mongoose.Types.ObjectId.isValid(user_id)) {
+    if (!mongoose.Types.ObjectId.isValid(userId)) {
       return res.status(404).send("No such User exists");
     }
 
-    const user = await User.findById(user_id);
+    const user = await User.findById(userId);
 
     if (!user) {
       return res.status(404).json({ message: "User not found" });
@@ -201,22 +201,22 @@ const getAllQuizzes = async (_req, res) => {
 };
 
 const deleteQuiz = async (req, res) => {
-  const { quiz_id } = req.params;
-  const { user_id } = req.user;
+  const { quizId } = req.params;
+  const { userId } = req.user;
 
   try {
-    if (!mongoose.Types.ObjectId.isValid(quiz_id)) {
+    if (!mongoose.Types.ObjectId.isValid(quizId)) {
       return res.status(404).send("No such Quiz exists");
     }
 
-    const quiz = await Quiz.findById(quiz_id);
+    const quiz = await Quiz.findById(quizId);
 
     // check for right user
-    if (quiz.creator.toString() !== user_id) {
+    if (quiz.creator.toString() !== userId) {
       return res.status(403).send("No permission to perform this action");
     }
 
-    await Result.deleteMany({ quizId: quiz_id });
+    await Result.deleteMany({ quizId: quizId });
 
     await Question.deleteMany({
       _id: { $in: quiz.questions },
@@ -226,7 +226,7 @@ const deleteQuiz = async (req, res) => {
       return res.status(404).json({ message: "Quiz not found" });
     }
 
-    const deleteQuiz = await Quiz.findByIdAndDelete(quiz_id);
+    const deleteQuiz = await Quiz.findByIdAndDelete(quizId);
 
     if (!deleteQuiz) {
       return res.status(404).json({ message: "Quiz not found" });

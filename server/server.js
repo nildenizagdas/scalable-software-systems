@@ -107,11 +107,11 @@ userNamespace.use((socket, next) => {
 });
 
 userNamespace.on("connection", (socket) => {
-  const { user_id } = socket.decoded;
-  console.log("new", user_id, socket.data);
+  const { userId } = socket.decoded;
+  console.log("new", userId, socket.data);
   if (socket.recovered) {
-    const { user_id } = socket.decoded;
-    console.log("ding dong", user_id);
+    const { userId } = socket.decoded;
+    console.log("ding dong", userId);
   }
   startSessionHandler(socket);
   startGameHandler(socket, playerNamespace);
@@ -131,8 +131,8 @@ userNamespace.on("connection", (socket) => {
   // });
 
   socket.on("disconnect", async () => {
-    // const { user_id } = socket.decoded;
-    // const user = await User.findById(user_id);
+    // const { userId } = socket.decoded;
+    // const user = await User.findById(userId);
     // user.isConnected = false;
     //await user.save();
     const playerId = userToPlayer.get(socket.id);

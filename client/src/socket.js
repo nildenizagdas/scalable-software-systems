@@ -50,8 +50,8 @@ playerSocket.on("playerEvent", (data) => {
 // Handling connection events for userSocket
 userSocket.on("connect", () => {
   if (userSocket.recovered) {
-    const { user_id } = userSocket.decoded;
-    console.log("ding dong", user_id);
+    const { userId } = userSocket.decoded;
+    console.log("ding dong", userId);
   }
   console.log("User socket has connected!");
 });
