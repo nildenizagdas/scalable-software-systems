@@ -58,6 +58,7 @@ export default {
       totalScore: 0,
       currentStage: 'question',
       answerSubmitted: false,
+      timer: null,
     };
   },
   computed: {
@@ -66,42 +67,63 @@ export default {
     }
   },
   mounted() {
-    playerSocket.on('readTime', (data) => {
-      this.currentStage = 'question';
-      this.question = { text: data.question_text };
-      this.timeLeft = data.read_time;
-      this.startTimer();
-      this.answerSubmitted = false; // Allow answering for a new question
-    });
-
-    playerSocket.on('Answer_time', (data) => {
-      this.currentStage = 'answer';
-      this.answer_options = data.answerText;
-      this.timeLeft = data.answer_time;
-      this.startTimer();
-    });
-
-    playerSocket.on('Result', (data) => {
-      this.currentStage = 'result';
-      this.leaderboard = data.leaderboard;
-      this.answerDistribution = data.answerDistribution;
-      this.correctAnswers = data.correct_answers;
-      this.score = data.score; // Used to display if the answer was correct
-      this.rank = data.rank;
-      this.totalScore = data.total_score;
-    });
-
-    playerSocket.on("finishedPlaying", (data) => {
-      console.log(data.message);
-      this.$router.push({ path: "/browse/"}); //DOES NOT WORK YET
-    });
-
-    playerSocket.on("error", (error) => {
-      console.error("Received error from server:", error);
-      alert(error.message);
-    });
+    this.initializeGameState();
+    this.setupSocketListeners();
   },
   methods: {
+    initializeGameState() {
+      const savedState = localStorage.getItem('gameState');
+      if (savedState) {
+        const { currentStage, question, answer_options, timeLeft, answerSubmitted, score, totalScore } = JSON.parse(savedState);
+        this.currentStage = currentStage;
+        this.question = question;
+        this.answer_options = answer_options;
+        this.timeLeft = timeLeft;
+        this.answerSubmitted = answerSubmitted;
+        this.score = score;
+        this.totalScore = totalScore;
+        this.startTimer();
+      }
+    },
+    setupSocketListeners() {
+      playerSocket.on('readTime', (data) => {
+        this.currentStage = 'question';
+        this.question = { text: data.question_text };
+        this.timeLeft = data.read_time;
+        this.answerSubmitted = false;
+        this.saveGameState();
+        this.startTimer();
+      });
+
+      playerSocket.on('Answer_time', (data) => {
+        this.currentStage = 'answer';
+        this.answer_options = data.answerText;
+        this.timeLeft = data.answer_time;
+        this.saveGameState();
+        this.startTimer();
+      });
+
+      playerSocket.on('sessionEnded', (data) => {
+        console.log(data.message);
+        this.$router.push('/join/');
+      });
+
+      playerSocket.on('Result', (data) => {
+        this.currentStage = 'result';
+        this.leaderboard = data.leaderboard;
+        this.answerDistribution = data.answerDistribution;
+        this.correctAnswers = data.correct_answers;
+        this.score = data.score;
+        this.rank = data.rank;
+        this.totalScore = data.total_score;
+        this.saveGameState();
+      });
+
+      playerSocket.on("error", (error) => {
+        console.error("Received error from server:", error);
+        alert(error.message);
+      });
+    },
     submitAnswer(index) {
       if (!this.answerSubmitted) {
         this.answerSubmitted = true;
@@ -110,6 +132,7 @@ export default {
           answer: index,
           token: this.playerId
         });
+        this.saveGameState();
       }
     },
     startTimer() {
@@ -117,19 +140,34 @@ export default {
       this.timer = setInterval(() => {
         if (this.timeLeft > 0) {
           this.timeLeft--;
+          this.saveGameState();
         } else {
           clearInterval(this.timer);
           // No need to change stage manually, let server trigger the next stage
         }
       }, 1000);
     },
+    saveGameState() {
+      const gameState = {
+        currentStage: this.currentStage,
+        question: this.question,
+        answer_options: this.answer_options,
+        timeLeft: this.timeLeft,
+        answerSubmitted: this.answerSubmitted,
+        score: this.score,
+        totalScore: this.totalScore
+      };
+      localStorage.setItem('gameState', JSON.stringify(gameState));
+    }
   },
   beforeUnmount() {
-    playerSocket.off('readTime')
+    playerSocket.off('readTime');
     playerSocket.off('Result');
     playerSocket.off('Answer_time');
+    playerSocket.off('sessionEnded');
 
     if (this.timer) clearInterval(this.timer);
+    localStorage.removeItem('gameState');
   }
 };
 </script>
