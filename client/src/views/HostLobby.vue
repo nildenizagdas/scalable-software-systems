@@ -44,7 +44,7 @@ export default {
   },
   data() {
     return {
-      pin: localStorage.getItem("pin"),
+      pin: JSON.parse(localStorage.getItem("pin")),
       joinedPlayers: [],
       responseMessage: "",
       clientMessage: "",

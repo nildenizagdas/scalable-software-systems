@@ -99,14 +99,6 @@ export default {
         console.log(data.message);
       });
 
-      userSocket.on('answerSubmit', (data) => {
-        console.log(data.message);
-      });
-
-      userSocket.on("answerSubmit", (data) => {
-        console.log(data.message);
-      });
-
       userSocket.on("newAnswers", (data) => {
         this.currentStage = "answer";
         this.timeLeft = data.answer_time;
@@ -129,7 +121,7 @@ export default {
       userSocket.on("finishedPlaying", (data) => {
         console.log(data.message);
         userSocket.emit("deleteSession", { sessionId: this.sessionId });
-        this.$router.push({ path: "/user/" + this.usname });
+        this.$router.push({ path: "/browse/"}); //remove this and implement scoreboard component on this view
       });
 
       userSocket.on("error", (error) => {

@@ -21,9 +21,9 @@ export default {
   },
   data() {
     return {
-      playerName: JSON.parse(localStorage.getItem("playerName")),
+      playerName: JSON.parse(localStorage.getItem('playerName')),
       message: "",
-      playerId: JSON.parse(localStorage.getItem("playerId")),
+      playerId: JSON.parse(localStorage.getItem('playerId')),
     };
   },
   created() {

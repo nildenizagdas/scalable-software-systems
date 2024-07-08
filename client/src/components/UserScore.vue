@@ -1,8 +1,10 @@
 <template>
-  <div class="main-body flex flex-col items-center justify-center w-[90%] sm:w-3/4 md:w-1/2 lg:w-1/2 custom-shadow">
+  <div class="main-body flex flex-col justify-center w-[90%] sm:w-3/4 md:w-1/2 lg:w-1/2 custom-shadow">
+      <p v-if="score > 0" class="font-krabby text-green-600 font-bold text-2xl lg:text-3xl xl:text-4xl">Correct Answer</p>
+      <p v-else class="font-krabby text-red-600 font-bold text-2xl lg:text-3xl xl:text-4xl">Wrong answer</p>
     <div class="relative flex items-baseline justify-center">
       <p class="text-2xl lg:text-3xl xl:text-4xl font-bold font-krabby">Your Score: &nbsp;</p>
-      <p class="text-2xl lg:text-3xl xl:text-4xl font-bold text-blue-900"> {{ total_score - score }} </p>
+      <p class="text-2xl lg:text-3xl xl:text-4xl font-bold text-blue-900"> {{ pre_score }} </p>
       <transition name="score-animation">
         <p
           v-if="showScoreAnimation !== null"
@@ -14,25 +16,25 @@
           {{ showScoreAnimation === true ? `+${score}` : '0' }}
         </p>
       </transition>
-      <p> Your Rank: {{ pos }}</p>
     </div>
   </div>
 </template>
 
 <script>
 export default {
-  props: ['username', 'score', 'total_score', 'pos' ],
+  props: {
+    score: Number,
+    totalScore: Number,
+    rank: Number,
+  },
   data() {
     return {
-      position: 6,
+      pre_score: this.totalScore - this.score,
       showScoreAnimation: null,
       scoreChangeKey: 0,
     };
   },
   computed: {
-    scoreChange() {
-      return this.post_score - this.previous_score;
-    },
     scoreChangeClass() {
       return this.showScoreAnimation === true ? 'text-green-600' : 'text-red-600';
     },
@@ -42,12 +44,10 @@ export default {
   },
   methods: {
     startAnimationSequence() {
-      // Display the previous score
-      this.displayScore = this.previous_score;
 
       // Show the score change indicator after 1 second
       setTimeout(() => {
-        if (this.post_score !== this.previous_score) {
+        if (this.totalScore !== this.pre_score) {
           this.showScoreAnimation = true;
 
           // Delay before starting score increment animation
@@ -67,12 +67,12 @@ export default {
       }, 1000);
     },
     animateScore() {
-      let start = this.previous_score + 1; // Start from previous score + 1
-      const end = this.post_score;
+      let start = this.pre_score + 1; // Start from previous score + 1
+      const end = this.totalScore;
       const stepTime = Math.max(1, Math.floor(1000 / (end - start))); // Animation duration of up to 1 second
 
       const timer = setInterval(() => {
-        this.displayScore = start;
+        this.pre_score = start;
         if (start >= end) {
           clearInterval(timer);
         }
