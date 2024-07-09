@@ -33,7 +33,7 @@ app.use(cors()); // to allow cross origin requests
 
 app.use(bodyParser.json()); // to convert the request into JSON
 
-let mongoUrl = process.env.MONGODB_URL || "mongodb+srv://3sprojectpp:Kah00t1stTeuer%21@test-cluster.vujnbgr.mongodb.net/?retryWrites=true&w=majority&appName=test-cluster";;
+let mongoUrl = process.env.MONGODB_URL;
 
 mongoose
   .connect(mongoUrl)
@@ -47,7 +47,7 @@ app.use("/api/", resultRouter);
 
 const server = http.createServer(app);
 
-let PORT = process.env.SERVER_PORT || 3000;
+let PORT = process.env.SERVER_PORT;
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Server and Socket.IO running at http://localhost:${PORT}`);
 });
