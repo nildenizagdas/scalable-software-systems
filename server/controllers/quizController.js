@@ -3,7 +3,7 @@ const Quiz = require("../models/Quiz");
 const Question = require("../models/Question");
 const User = require("../models/User");
 const Result = require("../models/Quiz_Result");
-const { isOpenAIKeyValid } = require("../controllers/Utils");
+const Session = require("../models/Session");
 const OpenAI = require("openai");
 require("dotenv").config({ path: "../.env" }); // Adjust this path based on the actual location
 
@@ -81,11 +81,11 @@ const createQuiz = async (req, res) => {
 
 const aiQuiz = async (req, res) => {
   try {
-    if (!isOpenAIKeyValid(openai)) {
-      return res
-        .status(500)
-        .json({ message: "This feature is unavailable right now!" });
-    }
+    // if (!isOpenAIKeyValid(openai)) {
+    //   return res
+    //     .status(500)
+    //     .json({ message: "This feature is unavailable right now!" });
+    // }
 
     const { input } = req.body; // topic description
     const { userId } = req.user;
@@ -117,10 +117,10 @@ const aiQuiz = async (req, res) => {
     });
 
     // console.log("the response is", response.choices[0].message);
-    console.log("the quiz is", response.choices[0].message.content);
+    //console.log("the quiz is", response.choices[0].message.content);
     const quizBody = JSON.parse(response.choices[0].message.content);
-    console.log("quiz", quizBody);
-    console.log("the title is", quizBody.title);
+    //console.log("quiz", quizBody);
+    //console.log("the title is", quizBody.title);
     let quiz = new Quiz({
       title: quizBody.title,
       description: quizBody.description,
@@ -131,10 +131,16 @@ const aiQuiz = async (req, res) => {
     for (let question of quizBody.questions) {
       quiz = await addQuestion(quiz, question); // Ensure we await adding each question
     }
+    const session = new Session({
+      Quiz: quiz._id,
+      Host: userId,
+      Players: [],
+      playerSocket: [],
+    });
 
     res
       .status(201)
-      .json({ message: "Quiz created successfully!", quizId: quiz._id });
+      .json({ message: "Quiz created successfully!", sessionId: session._id });
   } catch (error) {
     res
       .status(500)

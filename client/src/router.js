@@ -98,6 +98,11 @@ const routes = [
     name: "404NotFound",
     component: import("./views/404NotFound.vue"),
   },
+  {
+    path: "/generate-ai-quiz",
+    name: "GenerateAIQuiz",
+    component: import("./views/UserGameIntermission.vue"),
+  },
 ];
 
 const router = createRouter({

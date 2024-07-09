@@ -1,6 +1,9 @@
 <template>
   <div id="app">
     <div class="flex md:items-center gap-20 font-krabby">
+    <router-link to="/generate-ai-quiz" class="w-1/2">
+      <button class="Roundbutton">Generate AI Quiz</button>
+    </router-link>
     <router-link to="/browse" class="w-1/2">
     <button class="Roundbutton">Browse for Quiz</button>
     <Register :rvisible="Popup_visible" @close="closePopupPlayquiz"></Register>

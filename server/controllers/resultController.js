@@ -17,9 +17,6 @@ const getSessionsFromQuiz = async (req, res) => {
       "sessionId been_played" // Only select the sessionId and been_played fields
     );
 
-    // If you want to return the populated sessionId details from the Session collection, you can use populate as shown below
-    // .populate('sessionId', 'sessionId')
-
     res.status(200).json(leaderboards);
   } catch (error) {
     res.status(500).json({ error: "Internal Server Error" });

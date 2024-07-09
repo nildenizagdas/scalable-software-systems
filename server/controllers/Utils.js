@@ -1,6 +1,12 @@
 const Question = require("../models/Question");
 const Player = require("../models/Player");
 const Result = require("../models/Quiz_Result");
+const OpenAI = require("openai");
+require("dotenv").config({ path: "../.env" }); // Adjust this path based on the actual location
+
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
 
 // https://stackoverflow.com/questions/19605150/regex-for-password-must-contain-at-least-eight-characters-at-least-one-number-a
 const PasswordRegx =
