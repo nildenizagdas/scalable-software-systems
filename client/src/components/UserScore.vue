@@ -28,6 +28,7 @@ export default {
       pre_score: this.totalScore - this.score,
       showScoreAnimation: null,
       scoreChangeKey: 0,
+      animationIncrement: 11, // Sets the speed of score increase animation
     };
   },
   computed: {
@@ -65,14 +66,18 @@ export default {
     animateScore() {
       let start = this.pre_score + 1; // Start from previous score + 1
       const end = this.totalScore;
-      const stepTime = Math.max(1, Math.floor(1000 / (end - start))); // Animation duration of up to 1 second
+      const stepTime = Math.max(20, Math.floor(1000 / (end - start))); // Animation duration of up to 1 second
 
       const timer = setInterval(() => {
         this.pre_score = start;
         if (start >= end) {
           clearInterval(timer);
         }
-        start++;
+        if (start + this.animationIncrement+1 >= end) {
+          start++
+        } else {
+          start += this.animationIncrement;
+        }
       }, stepTime);
     },
   },
