@@ -7,7 +7,9 @@ const {
   getSessionsFromQuiz,
 } = require("../controllers/resultController.js");
 
-router.get("/quizzes/getQuizResult", getQuestionResult);
-router.get("/quizzes/getQuizResult", getLeaderboard);
-router.get("/quizzes/getSessionFromQuiz", getSessionsFromQuiz);
+router
+  .get("/quizzes/getQuizResult", getQuestionResult)
+  .get("/quizzes/getQuizResult", getLeaderboard)
+  .get("/quizzes/getSessionFromQuiz", getSessionsFromQuiz);
+
 module.exports = router;
