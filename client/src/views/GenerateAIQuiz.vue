@@ -1,0 +1,33 @@
+<template>
+  <div>
+    <h1>Generate AI-Powered Quiz</h1>
+    <input v-model="quizTopic" placeholder="Enter topic for quiz">
+    <button v-if="!quizCreated" @click="generateQuiz">Generate Quiz</button>
+  </div>
+</template>
+
+
+<script>
+import API from "../api"
+import { userStorage as user } from "../globalStorage.js";
+export default {
+  data() {
+    return {
+      quizTopic: '',
+      quizCreated: false
+    };
+  },
+  methods: {
+    async generateQuiz() {
+      try {
+        const response = await API.post(user.name + '/genaiQuiz', { input: this.quizTopic });
+        if (response.data) {
+          this.$router.push({ name: 'HostLobby', params: { sessionId: response.data.sessionId } });
+        }
+      } catch (error) {
+        console.error("Failed to generate quiz:", error);
+      }
+    }
+  }
+};
+</script>

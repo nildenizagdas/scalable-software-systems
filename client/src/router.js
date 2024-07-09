@@ -101,7 +101,7 @@ const routes = [
   {
     path: "/generate-ai-quiz",
     name: "GenerateAIQuiz",
-    component: import("./views/UserGameIntermission.vue"),
+    component: import("./views/GenerateAIQuiz.vue"),
   },
 ];
 
