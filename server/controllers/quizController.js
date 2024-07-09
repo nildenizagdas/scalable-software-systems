@@ -131,16 +131,10 @@ const aiQuiz = async (req, res) => {
     for (let question of quizBody.questions) {
       quiz = await addQuestion(quiz, question); // Ensure we await adding each question
     }
-    const session = new Session({
-      Quiz: quiz._id,
-      Host: userId,
-      Players: [],
-      playerSocket: [],
-    });
 
     res
       .status(201)
-      .json({ message: "Quiz created successfully!", sessionId: session._id });
+      .json({ message: "Quiz created successfully!", quizId: quiz._id });
   } catch (error) {
     res
       .status(500)
