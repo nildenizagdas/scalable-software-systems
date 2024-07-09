@@ -40,7 +40,7 @@ module.exports = (socket, playerNamespace) => {
             nickname: player.nickname,
             score: player.score,
           };
-        })
+        }),
       );
       leaderboard.sort((a, b) => b.score - a.score);
       //if there are no questions anymore we save the leaderboard
