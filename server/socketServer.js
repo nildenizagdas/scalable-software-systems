@@ -1,9 +1,7 @@
 const { Server } = require("socket.io");
 const { instrument } = require("@socket.io/admin-ui"); // Import the instrument function
 const Player = require("./models/Player");
-const {
-  authenticateSocket,
-} = require("./middleware/authenticate");
+const { authenticateSocket } = require("./middleware/authenticate");
 
 const joinSessionHandler = require("./sockets/joinSession");
 const startSessionHandler = require("./sockets/startSession");
@@ -33,7 +31,7 @@ function setupSocketServer(server) {
     },
     allowEIO3: true, // false by default
   });
-  
+
   instrument(io, {
     auth: false, // Consider using 'auth: true' for production
   });

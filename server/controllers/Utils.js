@@ -52,7 +52,7 @@ const calculateScore = async (questionId, answers_number, time) => {
     const points = Math.floor(
       (1 - timeWeight) * 1000 +
         ((timeWeight * (question.answer_time - time)) / question.answer_time) *
-          1000,
+          1000
     );
     return Math.max(0, points);
   } catch (error) {
@@ -60,25 +60,8 @@ const calculateScore = async (questionId, answers_number, time) => {
   }
 };
 
-const isOpenAIKeyValid = async () => {
-  try {
-    const response = await openai.listModels();
-    console.log("OpenAI API key is valid.");
-    return true;
-  } catch (error) {
-    console.error("Error validating OpenAI API key:", error.message);
-    return false;
-  }
-};
-
-// //returns Result for a questio that is being displaced by the host
-// const getResult = async (session, question) => {
-//   const time = question.time;
-// };
-
 module.exports = {
   isValidPassword,
   passwordErrors,
   calculateScore,
-  isOpenAIKeyValid,
 };
