@@ -3,6 +3,7 @@ const Quiz = require("../models/Quiz");
 const Question = require("../models/Question");
 const User = require("../models/User");
 const Result = require("../models/Quiz_Result");
+const { isOpenAIKeyValid } = require("../controllers/Utils");
 const OpenAI = require("openai");
 require("dotenv").config({ path: "../.env" }); // Adjust this path based on the actual location
 
@@ -80,8 +81,14 @@ const createQuiz = async (req, res) => {
 
 const aiQuiz = async (req, res) => {
   try {
-    const { input } = req.body; // The topic description
-    const { userId } = req.params;
+    if (!isOpenAIKeyValid(openai)) {
+      return res
+        .status(500)
+        .json({ message: "This feature is unavailable right now!" });
+    }
+
+    const { input } = req.body; // topic description
+    const { userId } = req.user;
     const prompt = `Generate a JSON object representing a quiz about "${input}". Include a title, a detailed description, and 5 questions. Each question has this format const questionSchema = new Schema({
   question: { type: String, required: true },
   read_time: { type: Number, default: 30 },
@@ -252,4 +259,5 @@ module.exports = {
   deleteQuiz,
   // editQuestion,
   addQuestion,
+  aiQuiz,
 };

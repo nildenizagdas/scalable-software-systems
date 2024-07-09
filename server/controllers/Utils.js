@@ -42,12 +42,24 @@ const calculateScore = async (questionId, answers_number, time) => {
     if (!Correct) {
       return 0;
     }
-    const points =
-      Math.floor(((question.answer_time - time) / question.answer_time) * 1000);
+    const points = Math.floor(
+      ((question.answer_time - time) / question.answer_time) * 1000
+    );
     return Math.max(0, points);
   } catch (error) {
     console.log(error);
     console.log(error);
+  }
+};
+
+const isOpenAIKeyValid = async () => {
+  try {
+    const response = await openai.listModels();
+    console.log("OpenAI API key is valid.");
+    return true;
+  } catch (error) {
+    console.error("Error validating OpenAI API key:", error.message);
+    return false;
   }
 };
 
@@ -56,4 +68,9 @@ const calculateScore = async (questionId, answers_number, time) => {
 //   const time = question.time;
 // };
 
-module.exports = { isValidPassword, passwordErrors, calculateScore };
+module.exports = {
+  isValidPassword,
+  passwordErrors,
+  calculateScore,
+  isOpenAIKeyValid,
+};
