@@ -82,12 +82,6 @@ const createQuiz = async (req, res) => {
 
 const aiQuiz = async (req, res) => {
   try {
-    // if (!isOpenAIKeyValid(openai)) {
-    //   return res
-    //     .status(500)
-    //     .json({ message: "This feature is unavailable right now!" });
-    // }
-
     const { input } = req.body; // topic description
     const { userId } = req.user;
     const prompt = `Generate a JSON object representing a quiz about "${input}". Include a title, a detailed description, and 7-12 questions with 4 answer options. Each question has this format const questionSchema = new Schema({
@@ -117,11 +111,11 @@ const aiQuiz = async (req, res) => {
       temperature: 0.5,
     });
 
-    // console.log("the response is", response.choices[0].message);
-    //console.log("the quiz is", response.choices[0].message.content);
+    console.log(response);
+    // return res.status(500).json({ message: "AI feature not available" });
+
     const quizBody = JSON.parse(response.choices[0].message.content);
-    //console.log("quiz", quizBody);
-    //console.log("the title is", quizBody.title);
+
     let quiz = new Quiz({
       title: quizBody.title,
       description: quizBody.description,

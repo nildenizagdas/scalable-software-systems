@@ -20,12 +20,10 @@
 
 <script>
 import JoinQuiz from '../components/JoinQuiz.vue';
-import Register from '../components/PlayquizPopup.vue'
 
 export default {
   name: "HomePage",
   components: {
-    Register,
     JoinQuiz
   },
   data() {
@@ -66,16 +64,7 @@ export default {
   font-style: normal;
 }
 .Roundbutton {
-  @apply w-full h-20 text-2xl text-white font-bold bg-yellow-400 rounded-full cursor-pointer p-4 flex items-center justify-center;
-  /*width: 256px;
-  height: 80px;
-  font-size: 25px;
-  color: rgb(255, 255, 255);
-  background-color: #e8da15;
-  border: none;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;*/
+  @apply w-full h-20 text-xl sm:text-2xl text-white font-bold bg-yellow-400 rounded-full cursor-pointer p-4 flex items-center justify-center;
 }
 
 .Roundbutton:hover {

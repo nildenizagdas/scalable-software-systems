@@ -4,9 +4,7 @@ const mongoose = require("mongoose");
 const app = require("./app");
 const { setupSocketServer } = require("./socketServer");
 
-let mongoUrl =
-  process.env.MONGODB_URL ||
-  "mongodb+srv://3sprojectpp:Kah00t1stTeuer%21@test-cluster.vujnbgr.mongodb.net/?retryWrites=true&w=majority&appName=test-cluster";
+let mongoUrl = process.env.MONGODB_URL;
 
 mongoose
   .connect(mongoUrl)

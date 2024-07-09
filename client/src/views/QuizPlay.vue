@@ -1,13 +1,14 @@
 <template>
   <div class="Quiz-container relative w-[90%] sm:w-[80%] md:w-[70] lg:w-2/3">
-    <div class="Topbar text-center">
+    <div v-if="currentStage != 'finished'" class="Topbar text-center">
       <h1>(?/??)</h1>
     </div>
-    <div class="Timer absolute top-30 -right-4 text-center font-krabby w-14 h-14 sm:w-20 sm:h-20"
+    <div v-if="currentStage != 'finished'"
+      class="Timer absolute top-30 -right-4 text-center font-krabby w-14 h-14 sm:w-20 sm:h-20"
       :style="{ color: timerColor }">
       <h2> {{ timeLeft }} </h2>
     </div>
-    <div class="Question text-xl text-center">
+    <div v-if="currentStage != 'finished'" class="Question text-xl text-center">
       <h6>{{ question.text }}</h6>
     </div>
     <div v-if="currentStage === 'answer' && !answerSubmitted"
@@ -38,8 +39,10 @@
     </div>
 
     <div v-if="currentStage === 'result'" class="flex justify-center">
-
       <UserScore :score="this.score" :totalScore="this.totalScore" :rank="this.rank"></UserScore>
+    </div>
+    <div v-if="currentStage === 'finished'" class="flex justify-center">
+      <ScoreBoard :leaderboard="this.leaderboard"></ScoreBoard>
     </div>
   </div>
 </template>
@@ -48,13 +51,16 @@
 <script>
 import { playerSocket } from "../socket";
 import UserScore from "../components/UserScore.vue";
-import { getCookie } from "../helpers";
+import ScoreBoard from "../components/ScoreBoard.vue";
+import { getCookie } from "../helpers"
+
 
 export default {
   name: 'QuizPlay',
   props: ['sessionId', 'playerName'],
   components: {
     UserScore,
+    ScoreBoard,
   },
   data() {
     return {
