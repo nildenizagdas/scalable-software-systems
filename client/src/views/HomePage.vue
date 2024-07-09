@@ -1,6 +1,9 @@
 <template>
   <div id="app" class="pt-0 md:pt-40">
     <div class="flex gap-20 font-krabby ">
+      <router-link to="/generate-ai-quiz" class="w-1/2">
+      <button class="Roundbutton">Generate AI Quiz</button>
+      </router-link>
       <router-link to="/browse" class="w-1/2">
       <button class="Roundbutton">Browse for Quiz</button>
       </router-link>

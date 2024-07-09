@@ -32,38 +32,6 @@ if (token) {
     console.error("Connection failed for player socket!", error);
   });
 }
-console.log("hellos");
-
-playerSocket.on("connect", () => {
-  console.log("Player socket connected!");
-});
-
-playerSocket.on("disconnect", (reason) => {
-  console.log("Player socket disconnected:", reason);
-});
-
-// Dummy event handler for playerSocket
-playerSocket.on("playerEvent", (data) => {
-  console.log("Event received on player socket:", data);
-});
-
-// Handling connection events for userSocket
-userSocket.on("connect", () => {
-  if (userSocket.recovered) {
-    const { userId } = userSocket.decoded;
-    console.log("ding dong", userId);
-  }
-  console.log("User socket has connected!");
-});
-
-userSocket.on("disconnect", (reason) => {
-  console.log("User socket disconnected:", reason);
-});
-
-// Dummy event handler for userSocket
-userSocket.on("newPlayer", (data) => {
-  console.log("New player joined:", data);
-});
 
 // Export the socket instances for use in other parts of the application
 export { playerSocket, userSocket };

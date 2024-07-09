@@ -4,21 +4,15 @@
 
     <!-- ENTER PIN -->
     <div v-if="!pin && !pinEntered">
-      <input
-        v-model="accessPin"
-        type="text"
-        placeholder="Game PIN"
+      <input v-model="accessPin" type="text" placeholder="Game PIN"
         class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
 
-      <button
-        v-if="!validPinLength"
+      <button v-if="!validPinLength"
         class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
         title="Enter a valid PIN">
         Continue
       </button>
-      <button
-        v-else
-        class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
+      <button v-else class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
         @click="enterPin()">
         Continue
       </button>
@@ -27,22 +21,17 @@
     <!-- CHOOSE NAME -->
     <div v-else>
       Choose a Name:
-      <input
-        v-model="playerName"
-        type="text"
-        placeholder="Player Name"
+      <input v-model="playerName" type="text" placeholder="Player Name"
         class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
 
       <span v-if="playerName == ''">
-        <button
-          class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
+        <button class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
           title="Enter a username">
           Join!
         </button>
       </span>
       <span v-else>
-        <button
-          class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
+        <button class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
           @click="emitJoinSession()">
           Join!
         </button>
@@ -116,7 +105,9 @@ export default {
 
         localStorage.setItem("playerName", JSON.stringify(this.playerName));
         localStorage.setItem("playerId", JSON.stringify(data.token));
-        setCookie("playertoken", data.token);
+        if (data.token) {
+          setCookie("playertoken", data.token);
+        }
         this.$router.push({
           name: "PlayerLobby",
           params: {

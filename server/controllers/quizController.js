@@ -3,6 +3,13 @@ const Quiz = require("../models/Quiz");
 const Question = require("../models/Question");
 const User = require("../models/User");
 const Result = require("../models/Quiz_Result");
+const Session = require("../models/Session");
+const OpenAI = require("openai");
+require("dotenv").config({ path: "../.env" }); // Adjust this path based on the actual location
+
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
 
 const addQuestion = async (quiz, body) => {
   const question = new Question({
@@ -72,66 +79,68 @@ const createQuiz = async (req, res) => {
   }
 };
 
-// const editQuestion = async (req, res) => {
-//   const { questionId } = req.params;
+const aiQuiz = async (req, res) => {
+  try {
+    // if (!isOpenAIKeyValid(openai)) {
+    //   return res
+    //     .status(500)
+    //     .json({ message: "This feature is unavailable right now!" });
+    // }
 
-//   try {
-//     if (!mongoose.Types.ObjectId.isValid(questionId)) {
-//       return res.status(404).send("No such Quiz exists");
-//     }
+    const { input } = req.body; // topic description
+    const { userId } = req.user;
+    const prompt = `Generate a JSON object representing a quiz about "${input}". Include a title, a detailed description, and 5 questions with 4 answer options. Each question has this format const questionSchema = new Schema({
+  question: { type: String, required: true },
+  read_time: { type: Number, default: 5 },
+  answer_time: { type: Number, default: 15 },
+  answers: {
+    type: [
+      {
+        text: { type: String, required: true },
+        isCorrect: { type: Boolean, required: true },
+      },
+    ],
+  },
+});`;
+    const user = await User.findById(userId);
+    if (!user) {
+      console.log("fuck", userId);
+      return;
+    }
 
-//     const question = await Question.findByIdAndUpdate(questionId, req.body, {
-//       new: true,
-//     });
+    // Call OpenAI API to generate quiz
+    const response = await openai.chat.completions.create({
+      model: "gpt-3.5-turbo",
+      messages: [{ role: "user", content: prompt }],
+      max_tokens: 1000,
+      temperature: 0.5,
+    });
 
-//     if (!question) {
-//       return res.status(404).json({ message: "Question not found" });
-//     }
+    // console.log("the response is", response.choices[0].message);
+    //console.log("the quiz is", response.choices[0].message.content);
+    const quizBody = JSON.parse(response.choices[0].message.content);
+    //console.log("quiz", quizBody);
+    //console.log("the title is", quizBody.title);
+    let quiz = new Quiz({
+      title: quizBody.title,
+      description: quizBody.description,
+      creator_name: user.username,
+      creator: user._id,
+      questions: [],
+    });
+    for (let question of quizBody.questions) {
+      quiz = await addQuestion(quiz, question); // Ensure we await adding each question
+    }
 
-//     return res.json({ message: "Question was edited" });
-//   } catch (error) {
-//     res.status(500).json({ message: error.message });
-//   }
-// };
-
-// const addQuestion = async (req, res) => {
-//   const {
-//     question_text,
-//     read_time,
-//     answer_time,
-//     answer_text,
-//     correct_answers,
-//   } = req.body;
-//   const { quizId } = req.params;
-
-//   try {
-//     if (!mongoose.Types.ObjectId.isValid(quizId)) {
-//       return res.status(404).send("No such Quiz exists");
-//     }
-
-//     const quiz = await Quiz.findById(quizId);
-
-//     if (!quiz) {
-//       return res.status(404).json({ message: "No Quiz found" });
-//     }
-
-//     const question = new Question({
-//       question_text,
-//       read_time,
-//       answer_time,
-//       answer_text,
-//       correct_answers,
-//     });
-
-//     const newQuestion = await question.save();
-
-//     quiz.questions.push(newQuestion._id);
-//     const newQuiz = await quiz.save();
-//     return res.status(201).json({ newQuiz, newQuestion });
-//   } catch (error) {
-//     res.status(500).json({ message: error.message });
-//   }
-// };
+    res
+      .status(201)
+      .json({ message: "Quiz created successfully!", quizId: quiz._id });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ message: "Failed to create quiz", error: error.message });
+  }
+};
 
 const getQuiz = async (req, res) => {
   const { quizId } = req.params;
@@ -179,7 +188,10 @@ const publishedQuizzesFromUser = async (req, res) => {
     if (!user) {
       return res.status(404).json({ message: "User not found!" });
     }
-    const quizzes = await Quiz.find({ creator_name: user_name, published: true });
+    const quizzes = await Quiz.find({
+      creator_name: user_name,
+      published: true,
+    });
 
     if (!quizzes) {
       return res.status(404).json({ message: "No quizzes found!" });
@@ -247,4 +259,5 @@ module.exports = {
   deleteQuiz,
   // editQuestion,
   addQuestion,
+  aiQuiz,
 };

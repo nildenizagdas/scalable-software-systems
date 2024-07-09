@@ -17,7 +17,6 @@ module.exports = (socket, playerNamespace) => {
       }
 
       const quizId = session.Quiz;
-      //console.log("our quizID", quizId);
       const quiz = await Quiz.findById(quizId);
       if (!quiz) {
         socket.emit("error", { message: "Quiz not found" });
@@ -29,7 +28,6 @@ module.exports = (socket, playerNamespace) => {
       const correct_answers = question.answers;
       const answer_num = question.answers.length;
 
-      // a array that represents how often the i question was selected by players
       const answerDistribution = new Array(answer_num).fill(0);
       session.questionIndex = question_index + 1;
 
@@ -51,6 +49,8 @@ module.exports = (socket, playerNamespace) => {
         const newLeaderboard = new Leaderboard({
           sessionId: session._id,
           ranks: leaderboard,
+          host: session.Host,
+          quiz: session.Quiz,
         });
         await newLeaderboard.save();
       }
@@ -60,7 +60,7 @@ module.exports = (socket, playerNamespace) => {
       for (const playerId of session.Players) {
         correct = false;
 
-        result = await Result.findOne({
+        let result = await Result.findOne({
           Player: playerId,
           questionId: question._id,
         });

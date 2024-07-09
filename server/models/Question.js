@@ -3,8 +3,8 @@ const { Schema } = mongoose;
 
 const questionSchema = new Schema({
   question: { type: String, required: true },
-  read_time: { type: Number, default: 30 },
-  answer_time: { type: Number, default: 30 },
+  read_time: { type: Number, default: 5 },
+  answer_time: { type: Number, default: 15 },
   answers: {
     type: [
       {
@@ -13,6 +13,7 @@ const questionSchema = new Schema({
       },
     ],
   },
+  imageUrl: { type: String },
 });
 const Question = mongoose.model("Question", questionSchema);
 module.exports = Question;

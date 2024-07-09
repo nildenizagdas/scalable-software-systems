@@ -4,7 +4,7 @@ const Player = require("../models/Player");
 module.exports = (socket) => {
   // console.log("Reconnect event received", data);
   socket.on("reconnectPlayer", async (data) => {
-    const { token } = data;
+    const token = socket.handshake.query.playertoken;
     try {
       const host = await User.findById(token);
       if (host) {
