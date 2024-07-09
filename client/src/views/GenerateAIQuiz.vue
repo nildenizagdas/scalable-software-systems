@@ -22,7 +22,9 @@ export default {
       try {
         const response = await API.post(user.name + '/genaiQuiz', { input: this.quizTopic });
         if (response.data) {
-          this.$router.push({ name: 'HostLobby', params: { sessionId: response.data.sessionId } });
+          console.log("the response is",response);
+          console.log("sessionId",response.data.sessionId)
+          this.$router.push({ path: "/lobby/" + response.data.sessionId + "/host" });
         }
       } catch (error) {
         console.error("Failed to generate quiz:", error);
