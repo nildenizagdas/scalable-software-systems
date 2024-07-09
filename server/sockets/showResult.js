@@ -51,6 +51,8 @@ module.exports = (socket, playerNamespace) => {
         const newLeaderboard = new Leaderboard({
           sessionId: session._id,
           ranks: leaderboard,
+          host: session.Host,
+          user: session.Quiz,
         });
         await newLeaderboard.save();
       }
