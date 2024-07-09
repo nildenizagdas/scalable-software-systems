@@ -3,6 +3,7 @@ const { Schema } = mongoose;
 
 const questionSchema = new Schema({
   question: { type: String, required: true },
+
   read_time: { type: Number, default: 5 },
   answer_time: { type: Number, default: 15 },
   answers: {
