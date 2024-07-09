@@ -38,7 +38,7 @@ module.exports = (socket, playerNamespace) => {
             nickname: player.nickname,
             score: player.score,
           };
-        }),
+        })
       );
       leaderboard.sort((a, b) => b.score - a.score);
       //if there are no questions anymore we save the leaderboard
@@ -49,7 +49,7 @@ module.exports = (socket, playerNamespace) => {
         const newLeaderboard = new Leaderboard({
           sessionId: session._id,
           ranks: leaderboard,
-          user: session.Host,
+          host: session.Host,
           quiz: session.Quiz,
         });
         await newLeaderboard.save();
