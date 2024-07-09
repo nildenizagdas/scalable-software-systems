@@ -13,6 +13,7 @@ const questionSchema = new Schema({
       },
     ],
   },
+  imageUrl: { type: String },
 });
 const Question = mongoose.model("Question", questionSchema);
 module.exports = Question;

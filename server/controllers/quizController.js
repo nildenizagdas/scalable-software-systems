@@ -91,8 +91,8 @@ const aiQuiz = async (req, res) => {
     const { userId } = req.user;
     const prompt = `Generate a JSON object representing a quiz about "${input}". Include a title, a detailed description, and 5 questions. Each question has this format const questionSchema = new Schema({
   question: { type: String, required: true },
-  read_time: { type: Number, default: 30 },
-  answer_time: { type: Number, default: 30 },
+  read_time: { type: Number, default: 5 },
+  answer_time: { type: Number, default: 15 },
   answers: {
     type: [
       {
