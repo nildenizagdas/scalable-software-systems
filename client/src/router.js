@@ -20,12 +20,6 @@ const routes = [
   },
 
   {
-    path: "/quizplay",
-    name: "Play",
-    component: () => import("./views/QuizPlay.vue"),
-  },
-
-  {
     path: "/user/:user_name",
     props: true,
     component: () => import("./views/UserQuizzes.vue"),
@@ -37,6 +31,7 @@ const routes = [
     component: () => import("./views/BrowseQuizzes.vue"),
   },
 
+  //test route
   {
     path: "/Scoreboardtest",
     props: false,
@@ -85,11 +80,12 @@ const routes = [
     props: true,
     component: () => import("./views/HostGame.vue"),
   },
+
   {
     path: "/play/:sessionId/",
-    name: "QuizPlay",
+    name: "PlayerGame",
     props: true,
-    component: () => import("./views/QuizPlay.vue"),
+    component: () => import("./views/PlayerGame.vue"),
   },
 
   // Catch all 404

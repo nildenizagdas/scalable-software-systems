@@ -1,60 +1,35 @@
 <template>
-  <div class="game-container">
-    <h1>Current Question</h1>
-    <!-- Question Stage -->
-    <div v-if="currentStage === 'question'" class="question-section">
-      <div class="question-text">{{ question.text }}</div>
-      <div class="timer">Time left: {{ timeLeft }} seconds</div>
-    </div>
-
-    <!-- Answer Options Stage -->
-    <div v-if="currentStage === 'answer'" class="answer-options-section">
-      <div class="question-text">{{ question.text }}</div>
-      <ul class="answers-list">
-        <li v-for="(answer, index) in answer_options" :key="index">
-          {{ answer }}
-        </li>
-      </ul>
-      <button @click="toResult">Skip to Result</button>
-      <div class="timer">Time left to answer: {{ timeLeft }} seconds</div>
-    </div>
-
-    <!-- Results Stage -->
-    <div v-if="currentStage === 'result'" class="result-section">
-      <h2>Results</h2>
-      <ul class="answers-list">
-        <li
-          v-for="(answer, index) in correctAnswers"
-          :key="index"
-          :class="{ 'correct-answer': answer.isCorrect }">
-          {{ answer.text }} - Selected by
-          {{ answerDistribution[index] }} players
-        </li>
-      </ul>
-      <ul>
-        <li v-for="(result, index) in leaderboard" :key="index">
-          {{ result.nickname }}: {{ result.score }} points
-        </li>
-      </ul>
-      <button @click="nextQuestion">Next Question</button>
-    </div>
-  </div>
+  <QuizQuestionDisplay
+    :answer_options="answer_options"
+    :question_text="question.text"
+    :time_left="timeLeft"
+    :current_stage="currentStage"
+    :leaderboard="leaderboard"
+    :host_mode="true"
+    :answer_distribution="answerDistribution"
+    @toResult="handleToResult"
+    @nextQuestion="handleNextQuestion">
+  </QuizQuestionDisplay>
 </template>
 
 <script>
 import { userSocket } from "../socket";
 import { getCookie } from "../helpers";
+import QuizQuestionDisplay from "../components/QuizQuestionDisplay.vue";
 
 export default {
   name: "HostGame",
   props: {
     sessionId: String,
   },
+  components: {
+      QuizQuestionDisplay,
+  },
   data() {
     return {
       userId: getCookie("token"),
-      question: [],
-      answer_options: {},
+      question: {},
+      answer_options: [],
       timeLeft: 0,
       answerDistribution: [],
       correctAnswers: [],
@@ -121,7 +96,7 @@ export default {
       userSocket.on("finishedPlaying", (data) => {
         console.log(data.message);
         userSocket.emit("deleteSession", { sessionId: this.sessionId });
-        this.$router.push({ path: "/browse/"}); //remove this and implement scoreboard component on this view
+        this.currentStage = 'finished';
       });
 
       userSocket.on("error", (error) => {
@@ -129,11 +104,11 @@ export default {
         alert(error.message);
       });
     },
-    nextQuestion() {
+    handleNextQuestion() {
       userSocket.emit("sendQuestion", { sessionId: this.sessionId });
       this.currentStage = "waiting"; // Optionally show a loading or waiting message
     },
-    toResult() {
+    handleToResult() {
       clearInterval(this.timer);
       userSocket.emit("showResult", { sessionId: this.sessionId });
     },
@@ -178,63 +153,5 @@ export default {
 </script>
 
 <style scoped>
-.game-container {
-  font-family: "Arial", sans-serif;
-  text-align: center;
-}
 
-.question-section,
-.answer-section,
-.result-section {
-  margin: 20px;
-  padding: 10px;
-  border-radius: 8px;
-  background-color: #f4f4f8;
-}
-
-.question-text {
-  font-size: 24px;
-  margin-bottom: 15px;
-}
-
-.answers-list {
-  list-style-type: none;
-  padding: 0;
-}
-
-.answers-list li {
-  background-color: #e0e0e0;
-  padding: 10px;
-  margin-top: 5px;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-
-.answers-list li:hover {
-  background-color: #bada55;
-}
-
-.timer {
-  font-weight: bold;
-  color: #ff6347;
-}
-.correct-answer {
-  color: green;
-  font-weight: bold;
-}
-
-button {
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  background-color: #4caf50;
-  color: white;
-  cursor: pointer;
-  margin-top: 20px;
-}
-
-button:hover {
-  background-color: #45a049;
-}
 </style>

@@ -1,15 +1,12 @@
 <template>
-  <div id="app">
-    <div class="flex md:items-center gap-20 font-krabby">
-    <router-link to="/browse" class="w-1/2">
-    <button class="Roundbutton">Browse for Quiz</button>
-    <Register :rvisible="Popup_visible" @close="closePopupPlayquiz"></Register>
-    </router-link>
-    <router-link to="/create" class="w-1/2">
-    <button class="Roundbutton"> Create Quiz
-      <slot></slot>
-    </button>
-  </router-link>
+  <div id="app" class="pt-0 md:pt-40">
+    <div class="flex gap-20 font-krabby ">
+      <router-link to="/browse" class="w-1/2">
+      <button class="Roundbutton">Browse for Quiz</button>
+      </router-link>
+      <router-link to="/create" class="w-1/2">
+      <button class="Roundbutton"> Create Quiz</button>
+      </router-link>
     </div>
   <JoinQuiz></JoinQuiz>
   </div>
@@ -17,12 +14,10 @@
 
 <script>
 import JoinQuiz from '../components/JoinQuiz.vue';
-import Register from '../components/PlayquizPopup.vue'
 
 export default {
   name: "HomePage",
   components: {
-    Register,
     JoinQuiz
   },
   data() {
@@ -63,16 +58,7 @@ export default {
   font-style: normal;
 }
 .Roundbutton {
-  @apply w-full h-20 text-2xl text-white font-bold bg-yellow-400 rounded-full cursor-pointer p-4 flex items-center justify-center;
-  /*width: 256px;
-  height: 80px;
-  font-size: 25px;
-  color: rgb(255, 255, 255);
-  background-color: #e8da15;
-  border: none;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;*/
+  @apply w-full h-20 text-xl sm:text-2xl text-white font-bold bg-yellow-400 rounded-full cursor-pointer p-4 flex items-center justify-center;
 }
 
 .Roundbutton:hover {
