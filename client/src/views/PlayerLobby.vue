@@ -15,7 +15,7 @@
 import { playerSocket } from "../socket";
 
 export default {
-  name: "WaitingRoom",
+  name: "PlayerLobby",
   props: {
     sessionId: String,
   },
@@ -34,7 +34,7 @@ export default {
       playerSocket.on("GameStarted", (data) => {
         console.log(data.message);
         this.$router.push({
-          name: "QuizPlay",
+          name: "PlayerGame",
           params: { playerName: this.playerName, sessionId: this.sessionId },
           query: { playerId: this.playerId },
         });

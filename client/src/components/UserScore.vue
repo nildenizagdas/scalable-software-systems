@@ -20,12 +20,12 @@
 export default {
   props: {
     score: Number,
-    totalScore: Number,
+    total_score: Number,
     rank: Number,
   },
   data() {
     return {
-      pre_score: this.totalScore - this.score,
+      pre_score: this.total_score - this.score,
       showScoreAnimation: null,
       scoreChangeKey: 0,
       animationIncrement: 11, // Sets the speed of score increase animation
@@ -44,7 +44,7 @@ export default {
 
       // Show the score change indicator after 1 second
       setTimeout(() => {
-        if (this.totalScore !== this.pre_score) {
+        if (this.total_score !== this.pre_score) {
           this.showScoreAnimation = true;
 
           // Delay before starting score increment animation
@@ -65,7 +65,7 @@ export default {
     },
     animateScore() {
       let start = this.pre_score + 1; // Start from previous score + 1
-      const end = this.totalScore;
+      const end = this.total_score;
       const stepTime = Math.max(20, Math.floor(1000 / (end - start))); // Animation duration of up to 1 second
 
       const timer = setInterval(() => {

@@ -106,7 +106,7 @@ export default {
           setCookie("playertoken", data.token);
         }
         this.$router.push({
-          name: "WaitingRoom",
+          name: "PlayerLobby",
           params: {
             playerName: this.playerName,
             sessionId: data.sessionId,
