@@ -48,12 +48,14 @@ const calculateScore = async (questionId, answers_number, time) => {
     if (!Correct) {
       return 0;
     }
+    const timeWeight = 0.5;
     const points = Math.floor(
-      ((question.answer_time - time) / question.answer_time) * 1000
+      (1 - timeWeight) * 1000 +
+        ((timeWeight * (question.answer_time - time)) / question.answer_time) *
+          1000,
     );
     return Math.max(0, points);
   } catch (error) {
-    console.log(error);
     console.log(error);
   }
 };
