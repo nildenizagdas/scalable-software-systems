@@ -1,28 +1,39 @@
 <template>
   <div class="Quiz-container relative w-[90%] sm:w-[80%] md:w-[70] lg:w-2/3">
     <div class="Topbar text-center">
-        <h1>(?/??)</h1>
+      <h1>(?/??)</h1>
     </div>
-    <div class="Timer absolute top-30 -right-4 text-center font-krabby w-14 h-14 sm:w-20 sm:h-20" :style="{ color: timerColor }">
-        <h2> {{ timeLeft }} </h2>
+    <div class="Timer absolute top-30 -right-4 text-center font-krabby w-14 h-14 sm:w-20 sm:h-20"
+      :style="{ color: timerColor }">
+      <h2> {{ timeLeft }} </h2>
     </div>
     <div class="Question text-xl text-center">
-        <h6>{{ question.text }}</h6>
+      <h6>{{ question.text }}</h6>
     </div>
-    <div v-if="currentStage === 'answer' && !answerSubmitted" class="Answer_button grid grid-cols-2 gap-3 sm:gap-5 text-lg">
-      
-        <button class="button-1 relative h-24 w-full sm:h-48 sm:w-full" @click="submitAnswer(0)">
-            <img src="../assets/Patric.png" alt="Patric" class="absolute left-2 bottom-0 button-image h-10 w-10 sm:h-16 sm:w-16"> {{answer_options[0]}} </button>
-        <button class="button-2 relative h-24 w-full sm:h-48 sm:w-full" @click="submitAnswer(1)">
-            <img src="../assets/Gary.png" alt="Gary" class="absolute left-1 bottom-0 button-image h-10 w-10 sm:h-16 sm:w-16 pl-2"> {{answer_options[1]}} </button>
-        <button v-if="answer_options.length > 2" class="button-3 relative h-24 w-full sm:h-48 sm:w-full" @click="submitAnswer(2)">
-            <img src="../assets/Spongebob.png" alt="Spongebob" class="absolute left-1 bottom-0 button-image h-10 w-10 sm:h-16 sm:w-16 pl-2"> {{answer_options[2]}} </button>
-        <button v-if="answer_options.length > 3" class="button-4 relative h-24 w-full sm:h-48 sm:w-full" @click="submitAnswer(3)">
-            <img src="../assets/Plankton.png" alt="Plankton" class="absolute left-1 bottom-1 button-image h-10 w-10 sm:h-16 sm:w-16 pl-2"> {{answer_options[3]}} </button>
+    <div v-if="currentStage === 'answer' && !answerSubmitted"
+      class="Answer_button grid grid-cols-2 gap-3 sm:gap-5 text-lg">
+
+      <button class="button-1 relative h-24 w-full sm:h-48 sm:w-full" @click="submitAnswer(0)">
+        <img src="../assets/Patric.png" alt="Patric"
+          class="absolute left-2 bottom-0 button-image h-10 w-10 sm:h-16 sm:w-16"> {{ answer_options[0] }} </button>
+      <button class="button-2 relative h-24 w-full sm:h-48 sm:w-full" @click="submitAnswer(1)">
+        <img src="../assets/Gary.png" alt="Gary"
+          class="absolute left-1 bottom-0 button-image h-10 w-10 sm:h-16 sm:w-16 pl-2"> {{ answer_options[1] }}
+      </button>
+      <button v-if="answer_options.length > 2" class="button-3 relative h-24 w-full sm:h-48 sm:w-full"
+        @click="submitAnswer(2)">
+        <img src="../assets/Spongebob.png" alt="Spongebob"
+          class="absolute left-1 bottom-0 button-image h-10 w-10 sm:h-16 sm:w-16 pl-2"> {{ answer_options[2] }}
+      </button>
+      <button v-if="answer_options.length > 3" class="button-4 relative h-24 w-full sm:h-48 sm:w-full"
+        @click="submitAnswer(3)">
+        <img src="../assets/Plankton.png" alt="Plankton"
+          class="absolute left-1 bottom-1 button-image h-10 w-10 sm:h-16 sm:w-16 pl-2"> {{ answer_options[3] }}
+      </button>
     </div>
     <div class="flex justify-center" v-if="answerSubmitted && currentStage === 'answer'">
       <div class="main-body flex flex-col justify-center w-[90%] sm:w-3/4 md:w-1/2 lg:w-1/2 custom-shadow">
-        <p class="font-krabby text-black font-bold text-2xl lg:text-3xl xl:text-4xl" >Waiting for results...</p>
+        <p class="font-krabby text-black font-bold text-2xl lg:text-3xl xl:text-4xl">Waiting for results...</p>
       </div>
     </div>
 
@@ -36,7 +47,8 @@
 
 <script>
 import { playerSocket } from "../socket";
-import UserScore from "../components/UserScore.vue"; 
+import UserScore from "../components/UserScore.vue";
+import { getCookie } from "../helpers";
 
 export default {
   name: 'QuizPlay',
@@ -46,7 +58,7 @@ export default {
   },
   data() {
     return {
-      playerId: JSON.parse(localStorage.getItem('playerId')),
+      playerId: getCookie('playertoken'),
       question: {},
       answer_options: [],
       timeLeft: 0,
@@ -174,7 +186,6 @@ export default {
 
 
 <style>
-
 .Quiz-container {
   display: flex;
   flex-direction: column;
@@ -196,7 +207,7 @@ export default {
   font-size: 30px;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 12px 16px 0 rgba(0, 0, 0, 0.272), 0 17px 50px 0 rgba(0,0,0,0.19);
+  box-shadow: 0 12px 16px 0 rgba(0, 0, 0, 0.272), 0 17px 50px 0 rgba(0, 0, 0, 0.19);
 }
 
 .Question {
@@ -211,13 +222,13 @@ export default {
   font-size: 40px;
 }
 
-.Answer_button button {  
+.Answer_button button {
   border-radius: 10px;
   border: none;
   cursor: pointer;
   font-size: 16px;
   transition: background-color 0.3s;
-  box-shadow: 0 12px 16px 0 rgba(0, 0, 0, 0.272), 0 17px 50px 0 rgba(0,0,0,0.19);
+  box-shadow: 0 12px 16px 0 rgba(0, 0, 0, 0.272), 0 17px 50px 0 rgba(0, 0, 0, 0.19);
 }
 
 /* Different button colors */
@@ -230,15 +241,14 @@ export default {
 }
 
 .button-3 {
-  background-color: rgb(240,227,63);
+  background-color: rgb(240, 227, 63);
 }
 
 .button-4 {
-  background-color: rgb(64,130,109);
+  background-color: rgb(64, 130, 109);
 }
 
 .Answer_button button:hover {
-    filter: brightness(0.9);
+  filter: brightness(0.9);
 }
-
 </style>

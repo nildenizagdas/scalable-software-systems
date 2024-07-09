@@ -1,18 +1,14 @@
 <template>
   <div class="main-body flex flex-col justify-center w-[90%] sm:w-3/4 md:w-1/2 lg:w-1/2 custom-shadow">
-      <p v-if="score > 0" class="font-krabby text-green-600 font-bold text-2xl lg:text-3xl xl:text-4xl">Correct Answer</p>
-      <p v-else class="font-krabby text-red-600 font-bold text-2xl lg:text-3xl xl:text-4xl">Wrong answer</p>
+    <p v-if="score > 0" class="font-krabby text-green-600 font-bold text-2xl lg:text-3xl xl:text-4xl">Correct Answer</p>
+    <p v-else class="font-krabby text-red-600 font-bold text-2xl lg:text-3xl xl:text-4xl">Wrong answer</p>
     <div class="relative flex items-baseline justify-center">
       <p class="text-2xl lg:text-3xl xl:text-4xl font-bold font-krabby">Your Score: &nbsp;</p>
       <p class="text-2xl lg:text-3xl xl:text-4xl font-bold text-blue-900"> {{ pre_score }} </p>
       <transition name="score-animation">
-        <p
-          v-if="showScoreAnimation !== null"
-          :key="scoreChangeKey"
-          class="absolute left-full sm:ml-6 text-2xl lg:text-3xl xl:text-4xl font-bold"
-          :class="scoreChangeClass"
-          style="width: 50px;"
-        >
+        <p v-if="showScoreAnimation !== null" :key="scoreChangeKey"
+          class="absolute left-full sm:ml-6 text-2xl lg:text-3xl xl:text-4xl font-bold" :class="scoreChangeClass"
+          style="width: 50px;">
           {{ showScoreAnimation === true ? `+${score}` : '0' }}
         </p>
       </transition>
@@ -97,6 +93,7 @@ export default {
     opacity: 0;
     transform: translateY(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -108,6 +105,7 @@ export default {
     opacity: 1;
     transform: translateX(0);
   }
+
   to {
     opacity: 0;
     transform: translateX(-40px);

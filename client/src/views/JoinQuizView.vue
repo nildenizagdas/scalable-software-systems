@@ -3,52 +3,36 @@
     <h1 class="text-4xl text-center mb-4 font-krabby">Join a quiz</h1>
     <div v-if="!pin && !pinEntered">
       Enter Game PIN:
-      <input
-        v-model="accessPin"
-        type="text"
-        placeholder="Game PIN"
-        class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full"
-      />
+      <input v-model="accessPin" type="text" placeholder="Game PIN"
+        class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
 
       <span v-if="!validPinLength">
-        <button
-          class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
-          title="Enter a valid PIN"
-        >
+        <button class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
+          title="Enter a valid PIN">
           Continue
         </button>
       </span>
       <span v-else>
-        <button
-          class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
-          @click="enterPin()"
-        >
+        <button class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
+          @click="enterPin()">
           Continue
         </button>
       </span>
     </div>
     <div v-else>
       Choose a Name:
-      <input
-        v-model="playerName"
-        type="text"
-        placeholder="Player Name"
-        class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full"
-      />
+      <input v-model="playerName" type="text" placeholder="Player Name"
+        class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
 
       <span v-if="playerName == ''">
-        <button
-          class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
-          title="Enter a username"
-        >
+        <button class="mt-4 text-lg bg-gray-300 text-gray-600 font-bold py-2 px-12 rounded cursor-default"
+          title="Enter a username">
           Join!
         </button>
       </span>
       <span v-else>
-        <button
-          class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
-          @click="emitJoinSession()"
-        >
+        <button class="mt-4 text-lg bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-12 rounded"
+          @click="emitJoinSession()">
           Join!
         </button>
       </span>

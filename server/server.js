@@ -88,6 +88,7 @@ playerNamespace.on("connection", async (socket) => {
     console.log("playertoken", playertoken, "socketId", socket.id);
     if (player) {
       player.socketId = socket.id;
+      socket.join(`${player.sessionId}-player`);
       player.save();
       console.log("was updated")
     }
