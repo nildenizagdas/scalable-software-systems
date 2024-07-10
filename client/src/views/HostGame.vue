@@ -1,15 +1,7 @@
 <template>
-  <QuizQuestionDisplay
-    :answer_options="answer_options"
-    :question_text="question.text"
-    :time_left="timeLeft"
-    :current_stage="currentStage"
-    :leaderboard="leaderboard"
-    :host_mode="true"
-    :answer_distribution="answerDistribution"
-    @toResult="handleToResult"
-    @nextQuestion="handleNextQuestion">
-  </QuizQuestionDisplay>
+  <QuizQuestionDisplay v-if="question && question.text" :answer_options="answer_options" :question_text="question.text"
+    :time_left="timeLeft" :current_stage="currentStage" :leaderboard="leaderboard" :host_mode="true"
+    :answer_distribution="answerDistribution" @toResult="handleToResult" @nextQuestion="handleNextQuestion" />
 </template>
 
 <script>
@@ -23,7 +15,7 @@ export default {
     sessionId: String,
   },
   components: {
-      QuizQuestionDisplay,
+    QuizQuestionDisplay,
   },
   data() {
     return {
@@ -152,6 +144,4 @@ export default {
 };
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>
