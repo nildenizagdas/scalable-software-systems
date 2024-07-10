@@ -35,7 +35,7 @@
 </template>
 
 <script>
-import axios from 'axios';
+import API from "../api";
 import {userStorage as user} from '../globalStorage.js'
 import { setCookie } from '../helpers.js'
 
@@ -81,14 +81,14 @@ export default {
 
       // Send a POST request to the /register endpoint
       try {
-        const res_register = await axios.post('/api/register', userData);
+        const res_register = await API.post('/register', userData);
         this.responseMessage = res_register.data.message;
         this.username = "";
         this.email = "";
 
         // Also directly login the user after sucessfull registration
         // userData can be reused
-        const res_login = await axios.post('/api/login', userData);
+        const res_login = await API.post('/login', userData);
         this.responseType = "success";
         this.close()
         

@@ -1,7 +1,9 @@
 <template>
   <div class="main-body">
     <h1 class="text-4xl text-center mb-8 font-krabby">
+      <p>
       {{ quiz.title }}
+    </p>
     </h1>
     <h2 v-if="!quiz.published" class="text-2xl font-bold text-red-500">
       This quiz is not published yet.
