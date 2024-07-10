@@ -24,12 +24,11 @@ function setupSocketServer(server) {
       skipMiddlewares: true,
     },
     cors: {
-      origin: [
-        "http://localhost:8080",
-        "http://192.168.178.113:8080",
-        "https://admin.socket.io",
-      ],
-      credentials: true,
+      // origin: ["http://10.214.0.2:8080", "https://admin.socket.io"],
+      // methods: ["GET", "POST"],
+      // allowedHeaders: ["my-custom-header"],
+      // credentials: true
+      origin: "*",
     },
     allowEIO3: true, // false by default
   });

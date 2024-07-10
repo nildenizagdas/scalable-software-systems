@@ -29,9 +29,10 @@
 </template>
 
 <script>
-import axios from 'axios';
+// import axios from 'axios';
 import {userStorage as user} from '../globalStorage.js'
 import { setCookie } from '../helpers.js'
+import API from '../api.js'
 
 export default {
   props: {
@@ -73,7 +74,7 @@ export default {
 
       // Send a POST request to the /login endpoint
       try {
-        const response = await axios.post('/api/login', userData);
+        const response = await API.post('/login', userData);
         this.responseMessage = response.data.message;
         this.responseType = "success";
         this.close()

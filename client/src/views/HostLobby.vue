@@ -58,7 +58,7 @@ export default {
     });
 
     // Create QR Code
-    var joinUrl = `http://localhost:8080/join/${this.pin}`;
+    var joinUrl = `http://34.32.14.248:8080/join/${this.pin}`;
     var canvas = document.getElementById("qr_code");
     if (!canvas) {
       console.error("Canvas element not found");
