@@ -1,17 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const bodyParser = require("body-parser");
-
 const app = express();
-const { Storage } = require("@google-cloud/storage");
-
-// Initialize Google Cloud Storage
-const storage = new Storage();
-const bucketName = "your-bucket-name";
-const bucket = storage.bucket(bucketName);
-
-// Make bucket accessible throughout the app
-module.exports = { app, bucket };
 
 const userRouter = require("./routes/userRouter.js");
 const quizRouter = require("./routes/quizRouter.js");

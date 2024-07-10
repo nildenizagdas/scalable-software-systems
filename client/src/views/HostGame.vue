@@ -1,17 +1,7 @@
 <template>
-  <QuizQuestionDisplay
-    :answer_options="answer_options"
-    :question_text="question.text"
-    :question_index="question.index"
-    :question_amount="question_amount"
-    :time_left="timeLeft"
-    :current_stage="currentStage"
-    :leaderboard="leaderboard"
-    :host_mode="true"
-    :answer_distribution="answerDistribution"
-    @toResult="handleToResult"
-    @nextQuestion="handleNextQuestion">
-  </QuizQuestionDisplay>
+  <QuizQuestionDisplay v-if="question && question.text" :answer_options="answer_options" :question_text="question.text"
+    :time_left="timeLeft" :current_stage="currentStage" :leaderboard="leaderboard" :host_mode="true"
+    :answer_distribution="answerDistribution" @toResult="handleToResult" @nextQuestion="handleNextQuestion" />
 </template>
 
 <script>
