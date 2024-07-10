@@ -1,33 +1,73 @@
 <template>
   <div class="navbar">
-    <RouterLink to="/" class="pagetitle font-krabby text-white text-2xl md:text-3xl ml-0 md:ml-20">Quiz Qualle</RouterLink>
+    <RouterLink
+      to="/"
+      class="pagetitle font-krabby text-white text-2xl md:text-3xl ml-0 md:ml-20">
+      Quiz Qualle
+    </RouterLink>
     <div class="user-menu">
       <div class="user-info" v-if="user.loggedIn">
-        <span class="username flex text-gray-300">logged in as <RouterLink to="/mine" class="underline ml-2 text-white font-krabby">{{ user.name }}</RouterLink></span>
+        <span class="username flex text-gray-300">
+          logged in as
+          <RouterLink to="/mine" class="underline ml-2 text-white font-krabby">
+            {{ user.name }}
+          </RouterLink>
+        </span>
       </div>
-      <div class="dropdown mr-0 md:mr-20" :class="{ 'logged-out': !user.loggedIn }" ref="dropdown">
-        <button class="dropbtn" @click="toggleDropdown"> 
-          <font-awesome-icon :icon="['fas', 'bars']" class="text-2xl"/>
+      <div
+        class="dropdown mr-0 md:mr-20"
+        :class="{ 'logged-out': !user.loggedIn }"
+        ref="dropdown">
+        <button class="dropbtn" @click="toggleDropdown">
+          <font-awesome-icon :icon="['fas', 'bars']" class="text-2xl" />
         </button>
-        <div class="z-10 py-2 dropdown-content absolute right-custom2 md:right-custom1" v-if="dropdownVisible">
-          <div v-if="user.loggedIn">
-            <RouterLink to="/mine" class="border-b-2 border-gray-100">My Quizzes</RouterLink>
-            <RouterLink to="/join" class="border-b-2 border-gray-100">Join Quiz</RouterLink>
-            <RouterLink to="/browse" class="border-b-2 border-gray-100">Browse for Quiz</RouterLink>
-            <RouterLink to="/create" class="border-b-2 border-gray-100">Create Quiz</RouterLink>
-            <RouterLink to="/generate-ai-quiz" class="border-b-2 border-gray-100">Generate AI Quiz</RouterLink>
+        <div
+          class="z-10 py-2 dropdown-content absolute right-custom2 md:right-custom1"
+          v-if="dropdownVisible">
+          <div v-if="user.loggedIn" @click="toggleDropdown">
+            <RouterLink to="/mine" class="border-b-2 border-gray-100">
+              My Quizzes
+            </RouterLink>
+            <RouterLink to="/join" class="border-b-2 border-gray-100">
+              Join Quiz
+            </RouterLink>
+            <RouterLink to="/browse" class="border-b-2 border-gray-100">
+              Browse for Quiz
+            </RouterLink>
+            <RouterLink to="/create" class="border-b-2 border-gray-100">
+              Create Quiz
+            </RouterLink>
+            <RouterLink
+              to="/generate-ai-quiz"
+              class="border-b-2 border-gray-100">
+              Generate AI Quiz
+            </RouterLink>
             <a @click="logout">Logout</a>
           </div>
           <div v-else>
-            <a @click.prevent="showRegister" >Register</a>
-            <Register :rvisible="register_visible" @close="closeRegister"></Register>
+            <a @click.prevent="showRegister">Register</a>
+            <Register
+              :rvisible="register_visible"
+              @close="closeRegister"></Register>
 
             <a @click.prevent="showLogin">Login</a>
             <Login :lvisible="login_visible" @close="closeLogin"></Login>
 
-            <RouterLink to="/join" class="border-b-2 border-gray-100">Join Quiz</RouterLink>
-            <RouterLink to="/create" class="border-b-2 border-gray-100">Create Quiz</RouterLink>
-            <RouterLink to="/browse">Browse for Quiz</RouterLink>
+            <RouterLink
+              to="/join"
+              class="border-b-2 border-gray-100"
+              @click="toggleDropdown">
+              Join Quiz
+            </RouterLink>
+            <RouterLink
+              to="/create"
+              class="border-b-2 border-gray-100"
+              @click="toggleDropdown">
+              Create Quiz
+            </RouterLink>
+            <RouterLink to="/browse" @click="toggleDropdown">
+              Browse for Quiz
+            </RouterLink>
           </div>
         </div>
       </div>
@@ -36,10 +76,10 @@
 </template>
 
 <script>
-import Register from './RegisterField.vue';
-import Login from './LoginField.vue';
-import { deleteCookie } from '../helpers.js';
-import { userStorage as user } from '../globalStorage.js';
+import Register from "./RegisterField.vue";
+import Login from "./LoginField.vue";
+import { deleteCookie } from "../helpers.js";
+import { userStorage as user } from "../globalStorage.js";
 
 export default {
   components: {
@@ -58,8 +98,9 @@ export default {
   },
   methods: {
     async logout() {
-      deleteCookie('token');
-      deleteCookie('username');
+      deleteCookie("token");
+      deleteCookie("refreshToken");
+      deleteCookie("username");
       user.setLoggedOut();
     },
     showRegister() {
@@ -86,10 +127,10 @@ export default {
     },
   },
   mounted() {
-    document.addEventListener('click', this.handleClickOutside);
+    document.addEventListener("click", this.handleClickOutside);
   },
   beforeUnmount() {
-    document.removeEventListener('click', this.handleClickOutside);
+    document.removeEventListener("click", this.handleClickOutside);
   },
 };
 </script>

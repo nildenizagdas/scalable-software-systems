@@ -1,11 +1,18 @@
 <template>
-  <div class="quiz-list p-4 font-krabby">
+  <div class="quiz-list p-4">
     <input
       v-model="searchQuery"
       type="text"
       placeholder="Search quizzes..."
-      class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full"
-    />
+      class="search-bar mb-4 p-2 border-2 border-blue-500 rounded-lg w-full" />
+
+    <!-- bubble animation COVERS THE WHOLE SCREEN -->
+    <img
+      class="bubbles-animation"
+      src="../assets/Spongebob Bubble Transition.gif"
+      alt="Spongebob Bubble Transition" />
+
+    <!-- Show quizzes or if error message if timed out -->
     <div v-if="timedOut" class="error-message text-center text-red-500 text-lg">
       No quizzes found.
     </div>
@@ -13,27 +20,24 @@
       <div
         v-for="quiz in filteredQuizzes"
         :key="quiz._id"
-        class="quiz p-4 m-2 bg-yellow-200 rounded-xl cursor-pointer hover:bg-yellow-300 shadow-md w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/4 flex flex-col items-center text-center"
-      >
+        class="quiz p-4 m-2 bg-yellow-200 rounded-xl cursor-pointer hover:bg-yellow-300 shadow-md w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/4 flex flex-col items-center text-center">
         <div
           @click="openQuiz(quiz._id, quiz.creator_name)"
-          class="quiz-content w-full"
-        >
-          <h3 class="quiz-title text-2xl text-blue-800 mb-2 truncate">
+          class="quiz-content w-full">
+          <h3
+            class="quiz-title text-2xl text-blue-800 mb-2 truncate font-krabby">
             {{ quiz.title ? truncateText(quiz.title, 30) : "" }}
           </h3>
-          <p class="quiz-description text-lg text-blue-700 mb-3 truncate">
+          <p class="quiz-description mb-3 truncate">
             {{ quiz.description ? truncateText(quiz.description, 100) : "" }}
           </p>
         </div>
         <span
           @click="goToUserPage(quiz.creator_name)"
-          class="quiz-creator text-lg text-teal-600 truncate cursor-pointer transition-colors duration-300 hover:text-green-800"
-        >
-          Created by:
-          <u>{{
-            quiz.creator_name ? truncateText(quiz.creator_name, 20) : ""
-          }}</u>
+          class="quiz-creator text-lg text-teal-600 truncate cursor-pointer transition-colors duration-300 hover:text-green-800 font-krabby">
+          <u>
+            {{ quiz.creator_name ? truncateText(quiz.creator_name, 20) : "" }}
+          </u>
         </span>
       </div>
     </div>
@@ -50,6 +54,7 @@ export default {
     return {
       searchQuery: "",
       timedOut: false,
+      shouldShowQuizzes: false,
     };
   },
   computed: {
@@ -89,6 +94,15 @@ export default {
 
 <style scoped>
 @import url("https://fonts.googleapis.com/css2?family=Krabby+Patty&display=swap");
+
+.bubbles-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 1920px; /* Preserve aspet ratio */
+  min-height: 1080px;
+  pointer-events: none; /* Not clickable */
+}
 
 .quiz-title,
 .quiz-description,
