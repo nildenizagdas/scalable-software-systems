@@ -1,9 +1,7 @@
 const { Server } = require("socket.io");
 const { instrument } = require("@socket.io/admin-ui"); // Import the instrument function
 const Player = require("./models/Player");
-const {
-  authenticateSocket,
-} = require("./middleware/authenticate");
+const { authenticateSocket } = require("./middleware/authenticate");
 
 const joinSessionHandler = require("./sockets/joinSession");
 const startSessionHandler = require("./sockets/startSession");
@@ -13,10 +11,12 @@ const showResultHandler = require("./sockets/showResult");
 const submitAnswerHandler = require("./sockets/submitAnswer");
 const answerOptions = require("./sockets/answerOptions");
 const sendQuestion = require("./sockets/sendQuestion");
+require("dotenv").config();
 
 const userToPlayer = new Map();
 const playerToUser = new Map();
 
+const corsOrigin = process.env.BASE_URL;
 function setupSocketServer(server) {
   const io = new Server(server, {
     connectionStateRecovery: {
@@ -33,7 +33,7 @@ function setupSocketServer(server) {
     },
     allowEIO3: true, // false by default
   });
-  
+
   instrument(io, {
     auth: false, // Consider using 'auth: true' for production
   });
@@ -80,12 +80,6 @@ function setupSocketServer(server) {
   });
 
   userNamespace.on("connection", (socket) => {
-    const { userId } = socket.decoded;
-    console.log("new", userId, socket.data);
-    if (socket.recovered) {
-      const { userId } = socket.decoded;
-      console.log("ding dong", userId);
-    }
     startSessionHandler(socket);
     startGameHandler(socket, playerNamespace);
     deleteSessionHandler(socket, playerNamespace);
