@@ -25,7 +25,7 @@ export default {
     sessionId: String,
   },
   components: {
-      QuizQuestionDisplay,
+    QuizQuestionDisplay,
   },
   data() {
     return {
@@ -156,6 +156,4 @@ export default {
 };
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

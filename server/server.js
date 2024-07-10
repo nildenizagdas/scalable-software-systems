@@ -4,9 +4,9 @@ const mongoose = require("mongoose");
 const app = require("./app");
 const { setupSocketServer } = require("./socketServer");
 
-let mongoUrl =
-  process.env.MONGODB_URL ||
-  "mongodb+srv://3sprojectpp:Kah00t1stTeuer%21@test-cluster.vujnbgr.mongodb.net/?retryWrites=true&w=majority&appName=test-cluster";
+const mongoUrl = process.env.MONGODB_URL;
+const PORT = process.env.SERVER_PORT;
+const HOST = process.env.SERVER_HOST;
 
 mongoose
   .connect(mongoUrl)
@@ -15,8 +15,7 @@ mongoose
 
 const server = http.createServer(app);
 
-let PORT = process.env.SERVER_PORT || 3000;
-server.listen(PORT, "0.0.0.0", () => {
+server.listen(PORT, HOST, () => {
   console.log(`Server and Socket.IO running at http://localhost:${PORT}`);
 });
 

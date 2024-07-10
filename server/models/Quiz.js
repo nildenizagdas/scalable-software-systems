@@ -5,6 +5,7 @@ const quizSchema = new Schema({
   title: { type: String, required: true },
   published: { type: Boolean, default: true },
   creator_name: { type: String, required: true },
+  image: { type: String },
   creator: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",

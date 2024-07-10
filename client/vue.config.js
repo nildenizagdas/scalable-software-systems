@@ -1,13 +1,13 @@
-const { defineConfig } = require('@vue/cli-service')
+const { defineConfig } = require("@vue/cli-service");
 module.exports = defineConfig({
   transpileDependencies: true,
   configureWebpack: {
     devServer: {
       proxy: {
-        '/api': {
-          target: 'http://0.0.0.0:3000',
+        "/api": {
+          target: `${process.env.VUE_APP_HOST}:${process.env.VUE_APP_PORT}`,
         },
       },
     },
   },
-})
+});
