@@ -1,5 +1,8 @@
 <template>
   <div class="grid grid-cols-1 gap-3 place-items-center w-full mt-6">
+    <p class="bg-custom-color w-[90%] sm:w-3/4 md:w-1/2 p-2 rounded-md custom-shadow flex justify-center text-lg sm:text-xl md:text-2xl lg:text-3xl font-krabby">
+      The Leaderboard
+    </p>
     <TransitionGroup name="list">
     <div v-for="player in leaderboardLocal" :key="player.pos"
       class="relative bg-custom-color w-[90%] sm:w-3/4 md:w-1/2 p-2 rounded-md custom-shadow flex text-lg sm:text-xl md:text-2xl lg:text-3xl">
@@ -18,11 +21,6 @@
     props: [ 'leaderboard' ],
     data () {
       return {
-        playerListDatabase: [
-          { name: 'rudow', pos: 1, score: 980, gained: 100 },
-          { name: 'britz', pos: 2, score: 720, gained: 200 },
-          { name: 'buckow', pos: 3, score: 680, gained: 250},
-        ],
         leaderboardLocal: [],
         nextPos: 1, 
       };

@@ -33,6 +33,7 @@ export default {
     listenToQuestions() {
       playerSocket.on("GameStarted", (data) => {
         console.log(data.message);
+        localStorage.setItem("HostedQuizQuestionAmount", JSON.stringify(data.question_amount));
         this.$router.push({
           name: "PlayerGame",
           params: { playerName: this.playerName, sessionId: this.sessionId },
@@ -50,14 +51,6 @@ export default {
     playerSocket.off("startGame");
     playerSocket.off("error");
   },
-  //beforeRouteLeave(to, from, next) {
-  //  const answer = window.confirm("Do you really want to exit the game?");
-  //  if (answer) {
-  //    next();
-  //  } else {
-  //    next(false);
-  //  }
-  //},
 };
 </script>
 

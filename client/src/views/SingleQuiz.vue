@@ -169,6 +169,7 @@ export default {
             console.log("Received response from server:", response);
 
             localStorage.setItem("pin", response.pin);
+            localStorage.setItem("HostedQuizQuestionAmount", JSON.stringify(this.quiz.questions.length));
 
             this.$router.push({
               path: "/lobby/" + response.sessionId + "/host",
@@ -209,7 +210,10 @@ export default {
       }
     },
     showResults() {
-      alert("This feature is not implemented yet.");
+      console.log("alodoa: " + this.quizId);
+      this.$router.push(
+        "/user/" + this.quizId + "/results"
+      );
     },
   },
   beforeUnmount() {

@@ -1,5 +1,5 @@
 <template>
-  <div class="main-body flex flex-col justify-center w-[90%] sm:w-3/4 md:w-1/2 lg:w-1/2 custom-shadow">
+  <div class="main-body flex flex-col justify-center w-[90%] sm:w-3/4 md:w-3/4 lg:w-3/4 custom-shadow">
     <p v-if="score > 0" class="font-krabby text-green-600 font-bold text-2xl lg:text-3xl xl:text-4xl">Correct Answer</p>
     <p v-else class="font-krabby text-red-600 font-bold text-2xl lg:text-3xl xl:text-4xl">Wrong answer</p>
     <div class="relative flex items-baseline justify-center">

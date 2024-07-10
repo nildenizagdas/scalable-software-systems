@@ -13,6 +13,12 @@ const routes = [
   },
 
   {
+    path: "/generate-ai-quiz",
+    name: "GenerateAIQuiz",
+    component: import("./views/GenerateAIQuiz.vue"),
+  },
+
+  {
     path: "/mine",
     name: "UserQuizzes",
     props: { user_name: user.name },
@@ -31,11 +37,16 @@ const routes = [
     component: () => import("./views/BrowseQuizzes.vue"),
   },
 
-  //test route
   {
-    path: "/Scoreboardtest",
-    props: false,
-    component: () => import("./views/UserGameIntermission.vue"),
+    path: "/user/:quizId/results",
+    props: true,
+    component: () => import("./views/UserQuizResults.vue"),
+  },
+
+  {
+    path: "/user/:userId/:quizId/:sessionId/results",
+    props: true,
+    component: () => import("./views/DetailedQuizResults.vue"),
   },
 
   {
@@ -93,11 +104,6 @@ const routes = [
     path: "/:pathMatch(.*)*",
     name: "404NotFound",
     component: import("./views/404NotFound.vue"),
-  },
-  {
-    path: "/generate-ai-quiz",
-    name: "GenerateAIQuiz",
-    component: import("./views/GenerateAIQuiz.vue"),
   },
 ];
 

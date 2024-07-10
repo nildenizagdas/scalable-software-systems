@@ -1,5 +1,6 @@
 const { Router } = require("express");
 const router = Router();
+const { authenticateToken } = require("../middleware/authenticate");
 
 const {
   getQuestionResult,
@@ -8,8 +9,8 @@ const {
 } = require("../controllers/resultController.js");
 
 router
-  .get("/quizzes/getQuizResult", getQuestionResult)
-  .get("/quizzes/getQuizResult", getLeaderboard)
-  .get("/quizzes/getSessionFromQuiz", getSessionsFromQuiz);
+  .get("/quizzes/getQuestionResult/:quizId/:sessionId/:questionIndex", getQuestionResult)
+  .get("/quizzes/getLeaderboard/:sessionId", getLeaderboard)
+  .get("/quizzes/getSessionFromQuiz/:quizId", authenticateToken, getSessionsFromQuiz);
 
 module.exports = router;

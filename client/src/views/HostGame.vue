@@ -2,6 +2,8 @@
   <QuizQuestionDisplay
     :answer_options="answer_options"
     :question_text="question.text"
+    :question_index="question.index"
+    :question_amount="question_amount"
     :time_left="timeLeft"
     :current_stage="currentStage"
     :leaderboard="leaderboard"
@@ -29,6 +31,7 @@ export default {
     return {
       userId: getCookie("token"),
       question: {},
+      question_amount: JSON.parse(localStorage.getItem("HostedQuizQuestionAmount")),
       answer_options: [],
       timeLeft: 0,
       answerDistribution: [],
@@ -63,7 +66,7 @@ export default {
     },
     setupSocketListeners() {
       userSocket.on("newQuestion", (data) => {
-        this.question = { text: data.question_text };
+        this.question = { text: data.question_text, index: data.index };
         this.timeLeft = data.read_time;
         this.currentStage = "question";
         this.saveGameState();
@@ -148,6 +151,7 @@ export default {
     userSocket.off("finishedPlaying");
     userSocket.off("error");
     localStorage.removeItem("gameState");
+    localStorage.removeItem("HostedQuizQuestionAmount");
   },
 };
 </script>

@@ -13,8 +13,9 @@
           <div v-if="user.loggedIn">
             <RouterLink to="/mine" class="border-b-2 border-gray-100">My Quizzes</RouterLink>
             <RouterLink to="/join" class="border-b-2 border-gray-100">Join Quiz</RouterLink>
-            <RouterLink to="/create" class="border-b-2 border-gray-100">Create Quiz</RouterLink>
             <RouterLink to="/browse" class="border-b-2 border-gray-100">Browse for Quiz</RouterLink>
+            <RouterLink to="/create" class="border-b-2 border-gray-100">Create Quiz</RouterLink>
+            <RouterLink to="/generate-ai-quiz" class="border-b-2 border-gray-100">Generate AI Quiz</RouterLink>
             <a @click="logout">Logout</a>
           </div>
           <div v-else>

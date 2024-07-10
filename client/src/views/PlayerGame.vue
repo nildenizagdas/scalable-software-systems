@@ -2,6 +2,8 @@
   <QuizQuestionDisplay
     :answer_options="answer_options"
     :question_text="question.text"
+    :question_index="question.index"
+    :question_amount="question_amount"
     :time_left="timeLeft"
     :current_stage="currentStage"
     :leaderboard="leaderboard"
@@ -28,6 +30,7 @@
       return {
         playerId: JSON.parse(localStorage.getItem('playerId')),
         question: {},
+        question_amount: JSON.parse(localStorage.getItem('HostedQuizQuestionAmount')),
         answer_options: [],
         timeLeft: 0,
         answerDistribution: [],
@@ -43,7 +46,7 @@
     mounted() {
       playerSocket.on('readTime', (data) => {
         this.currentStage = 'question';
-        this.question = { text: data.question_text };
+        this.question = { text: data.question_text, index:data.index };
         this.timeLeft = data.read_time;
         this.startTimer();
         this.answerSubmitted = false; // Allow answering for a new question
@@ -103,6 +106,7 @@
       playerSocket.off('readTime')
       playerSocket.off('Result');
       playerSocket.off('Answer_time');
+      localStorage.removeItem("HostedQuizQuestionAmount");
     }
   };
   </script>
