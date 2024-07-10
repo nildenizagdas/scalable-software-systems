@@ -16,14 +16,11 @@ API.interceptors.request.use(
       const res = await axios.post(`http://${thisSite}:3000/api/token`, {
         refreshToken: refresh,
       });
-
       if (res.status === 200) {
         setCookie("token", res.data.accessToken);
       }
     }
-
-    const accessToken = getCookie("token");
-    if (accessToken) {
+    if (token) {
       config.headers["Authorization"] = `Bearer ${accessToken}`;
     }
     return config;
