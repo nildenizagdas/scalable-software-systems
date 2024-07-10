@@ -33,10 +33,9 @@
 </template>
 
 <script>
-import API from "../api";
+import { API } from "../api";
 import { userStorage as user } from "../globalStorage.js";
 import { setCookie } from "../helpers.js";
-import API from "../api.js";
 
 export default {
   props: {

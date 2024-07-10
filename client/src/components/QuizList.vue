@@ -9,11 +9,13 @@
     <!-- bubble animation COVERS THE WHOLE SCREEN -->
     <img
       class="bubbles-animation"
-      src="../assets/Spongebob Bubble Transition.gif"
-      alt="Spongebob Bubble Transition" />
+      loading="lazy"
+      src="../assets/Spongebob Bubble Transition.gif" />
 
     <!-- Show quizzes or if error message if timed out -->
-    <div v-if="timedOut" class="error-message text-center text-red-500 text-lg">
+    <div
+      v-if="timedOut"
+      class="error-message text-center text-red-500 text-lg font-krabby">
       No quizzes found.
     </div>
     <div v-else class="flex flex-wrap justify-center">

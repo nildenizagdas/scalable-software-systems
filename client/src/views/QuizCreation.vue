@@ -17,8 +17,7 @@
               v-model="quizstore.quiz.title"
               placeholder="Add Title..."
               required
-              class="w-full p-2 border rounded"
-            />
+              class="w-full p-2 border rounded" />
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <div class="form-group">
@@ -27,8 +26,7 @@
                 maxlength="500"
                 placeholder="Add Description..."
                 required
-                class="w-full p-2 border rounded resize-y"
-              ></textarea>
+                class="w-full p-2 border rounded resize-y"></textarea>
             </div>
             <div class="form-group">
               <label for="read_time" class="block">Read Time (s):</label>
@@ -39,8 +37,7 @@
                 required
                 min="1"
                 max="10000"
-                class="w-full p-2 border rounded"
-              />
+                class="w-full p-2 border rounded" />
               <label for="answer_time" class="block">Answer Time (s):</label>
               <input
                 type="number"
@@ -49,51 +46,46 @@
                 required
                 min="1"
                 max="10000"
-                class="w-full p-2 border rounded"
-              />
+                class="w-full p-2 border rounded" />
             </div>
           </div>
         </div>
         <div
           id="question-section"
-          class="rounded-lg border border-gray-300 bg-white"
-        >
+          class="rounded-lg border border-gray-300 bg-white">
           <draggable
             :list="quizstore.quiz.questions"
-            class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 gap-4 p-4"
-          >
+            class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 gap-4 p-4">
             <div
               v-for="(question, index) in quizstore.quiz.questions"
-              :key="index"
-            >
+              :key="index">
               <QuestionCreation :questionIndex="index" />
             </div>
           </draggable>
 
           <button
             class="ml-2 mb-2 bg-blue-200 text-gray-600 hover:bg-blue-400 font-bold py-2 px-4 rounded"
-            @click.prevent="quizstore.addQuestion()"
-          >
+            @click.prevent="quizstore.addQuestion()">
             Add Question
             <font-awesome-icon :icon="['fas', 'circle-plus']" class="text-xl" />
           </button>
         </div>
 
         <div class="flex justify-end items-center space-x-4 mt-4">
-          <label for="published" class="text-lg font-bold flex items-center space-x-2 cursor-pointer select-none">
+          <label
+            for="published"
+            class="text-lg font-bold flex items-center space-x-2 cursor-pointer select-none">
             <span>Publish Quiz:</span>
             <input
               type="checkbox"
               v-model="quizstore.published"
               id="published"
-              class="w-6 h-6"
-            />
+              class="w-6 h-6" />
           </label>
-  
+
           <button
             class="text-lg w-48 bg-yellow-300 text-gray-600 hover:bg-yellow-400 font-bold py-2 px-4 rounded"
-            type="submit"
-          >
+            type="submit">
             {{ this.edit_mode ? "Save Changes" : "Submit Quiz" }}
           </button>
         </div>
@@ -112,7 +104,7 @@
 </template>
 
 <script>
-import API from "../api";
+import { API } from "../api";
 import QuestionCreation from "../components/QuestionCreation.vue";
 import { quizstore } from "../globalStorage.js";
 import { userStorage as user } from "../globalStorage.js";

@@ -8,22 +8,21 @@
           type="text"
           class="input"
           v-model="username"
-          placeholder="Username"
-        />
-        <input
-          type="email"
-          class="input"
-          v-model="email"
-          placeholder="Email"
-        />
+          placeholder="Username" />
+        <input type="email" class="input" v-model="email" placeholder="Email" />
         <input
           type="password"
           class="input"
           v-model="password"
-          placeholder="Password"
-        />
+          placeholder="Password" />
         <button class="submit-button" @click="register">Register</button>
-        <div v-if="responseMessage" :class="{'response-message': true, 'success': responseType === 'success', 'error': responseType === 'error'}">
+        <div
+          v-if="responseMessage"
+          :class="{
+            'response-message': true,
+            success: responseType === 'success',
+            error: responseType === 'error',
+          }">
           <p>{{ responseMessage }}</p>
           <ul v-if="errors.length">
             <li v-for="error in errors" :key="error">{{ error }}</li>
@@ -35,16 +34,16 @@
 </template>
 
 <script>
-import API from "../api";
-import {userStorage as user} from '../globalStorage.js'
-import { setCookie } from '../helpers.js'
+import { API } from "../api";
+import { userStorage as user } from "../globalStorage.js";
+import { setCookie } from "../helpers.js";
 
 export default {
   props: {
     rvisible: {
       type: Boolean,
-      default: false
-    }
+      default: false,
+    },
   },
   data() {
     return {
@@ -53,12 +52,12 @@ export default {
       password: "",
       responseMessage: "",
       responseType: "",
-      errors: []
+      errors: [],
     };
   },
   methods: {
     close() {
-      this.$emit('close');
+      this.$emit("close");
       this.username = "";
       this.email = "";
       this.password = "";
@@ -70,7 +69,7 @@ export default {
       const userData = {
         username: this.username,
         email: this.email,
-        password: this.password
+        password: this.password,
       };
 
       // Clear form fields and previous messages
@@ -81,31 +80,31 @@ export default {
 
       // Send a POST request to the /register endpoint
       try {
-        const res_register = await API.post('/register', userData);
+        const res_register = await API.post("/register", userData);
         this.responseMessage = res_register.data.message;
         this.username = "";
         this.email = "";
 
         // Also directly login the user after sucessfull registration
         // userData can be reused
-        const res_login = await API.post('/login', userData);
+        const res_login = await API.post("/login", userData);
         this.responseType = "success";
-        this.close()
-        
-        setCookie('token', res_login.data.jwt)
-        setCookie('username', res_login.data.username)
-        user.setLoggedIn(res_login.data.username)
+        this.close();
 
+        setCookie("token", res_login.data.jwt);
+        setCookie("username", res_login.data.username);
+        user.setLoggedIn(res_login.data.username);
       } catch (error) {
-        this.responseMessage = error.response ? error.response.data.message : error.message;
+        this.responseMessage = error.response
+          ? error.response.data.message
+          : error.message;
         this.responseType = "error";
         if (error.response && error.response.data.errors) {
           this.errors = error.response.data.errors;
         }
       }
-
-    }
-  }
+    },
+  },
 };
 </script>
 

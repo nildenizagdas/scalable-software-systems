@@ -1,10 +1,11 @@
 import io from "socket.io-client";
 import { getCookie } from "../src/helpers";
+import { thisSite } from "./api";
 
 const token = getCookie("token");
 const playertoken = getCookie("playertoken");
-const playerUrl = 'ws://34.32.14.248:3000/player';
-const userUrl = 'ws://34.32.14.248:3000/user';
+const playerUrl = `ws://${thisSite}:3000/player`;
+const userUrl = `ws://${thisSite}:3000/user`;
 
 const playerSocket = playertoken
   ? io(playerUrl, {

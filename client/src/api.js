@@ -1,8 +1,11 @@
 import axios from "axios";
 import { getCookie, setCookie, isTokenExpired } from "./helpers";
 
-const API = axios.create({
-  baseURL: "http://34.32.14.248:3000/api",
+export const thisSite = new URL(window.location.href).hostname;
+console.log("running on: " + thisSite);
+
+export const API = axios.create({
+  baseURL: `http://${thisSite}:3000/api`,
 });
 
 API.interceptors.request.use(
@@ -10,7 +13,7 @@ API.interceptors.request.use(
     const refresh = getCookie("refreshToken");
     const token = getCookie("token");
     if (token && refresh && isTokenExpired(token)) {
-      const res = await axios.post("http://34.32.14.248:3000/api/token", {
+      const res = await axios.post(`http://${thisSite}:3000/api/token`, {
         refreshToken: refresh,
       });
 
@@ -29,5 +32,3 @@ API.interceptors.request.use(
     return Promise.reject(error);
   }
 );
-
-export default API;

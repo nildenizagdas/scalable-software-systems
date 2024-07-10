@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import API from "../api";
+import { API } from "../api";
 import QuizList from "../components/QuizList.vue";
 import { userStorage as user } from "../globalStorage.js";
 

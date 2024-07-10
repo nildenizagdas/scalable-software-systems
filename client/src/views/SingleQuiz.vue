@@ -2,8 +2,8 @@
   <div class="main-body">
     <h1 class="text-4xl text-center mb-8 font-krabby">
       <p>
-      {{ quiz.title }}
-    </p>
+        {{ quiz.title }}
+      </p>
     </h1>
     <h2 v-if="!quiz.published" class="text-2xl font-bold text-red-500">
       This quiz is not published yet.
@@ -112,7 +112,7 @@
 </template>
 
 <script>
-import API from "../api";
+import { API } from "../api";
 import { userSocket } from "../socket";
 import { userStorage as user } from "../globalStorage.js";
 
@@ -171,7 +171,10 @@ export default {
             console.log("Received response from server:", response);
 
             localStorage.setItem("pin", response.pin);
-            localStorage.setItem("HostedQuizQuestionAmount", JSON.stringify(this.quiz.questions.length));
+            localStorage.setItem(
+              "HostedQuizQuestionAmount",
+              JSON.stringify(this.quiz.questions.length)
+            );
 
             this.$router.push({
               path: "/lobby/" + response.sessionId + "/host",
@@ -213,9 +216,7 @@ export default {
     },
     showResults() {
       console.log("alodoa: " + this.quizId);
-      this.$router.push(
-        "/user/" + this.quizId + "/results"
-      );
+      this.$router.push("/user/" + this.quizId + "/results");
     },
   },
   beforeUnmount() {

@@ -34,6 +34,7 @@
 
 <script>
 import { userSocket } from "../socket";
+import { thisSite } from "../api";
 
 var QRCode = require("qrcode");
 
@@ -58,7 +59,7 @@ export default {
     });
 
     // Create QR Code
-    var joinUrl = `http://34.32.14.248:8080/join/${this.pin}`;
+    var joinUrl = `http://${thisSite}:8080/join/${this.pin}`;
     var canvas = document.getElementById("qr_code");
     if (!canvas) {
       console.error("Canvas element not found");
@@ -101,7 +102,7 @@ export default {
   beforeRouteLeave(to, from, next) {
     if (this.isNavigatingToHost) {
       this.isNavigatingToHost = false;
-      next();  
+      next();
     } else {
       const answer = window.confirm("Do you really want to exit the game?");
       if (answer) {
