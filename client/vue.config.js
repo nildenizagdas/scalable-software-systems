@@ -5,7 +5,7 @@ module.exports = defineConfig({
     devServer: {
       proxy: {
         "/api": {
-          target: '0.0.0.0:3000',
+          target: process.env.VUE_APP_URL,
         },
       },
     },

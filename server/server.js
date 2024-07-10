@@ -18,11 +18,10 @@ const server = http.createServer(app);
 // });
 
 
-// const PORT = process.env.SERVER_PORT;
-// const HOST = process.env.SERVER_HOST;
+const PORT = process.env.SERVER_PORT;
+const HOST = process.env.SERVER_HOST;
 
-let PORT = 3000
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, HOST, () => {
    console.log(`Server and Socket.IO running at http://localhost:${PORT}`);
 });
 
