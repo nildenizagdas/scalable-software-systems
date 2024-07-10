@@ -3,8 +3,8 @@ import { getCookie } from "../src/helpers";
 
 const token = getCookie("token");
 const playertoken = getCookie("playertoken");
-const playerUrl = `${process.env.VUE_SOCKET_URL}/player`;
-const userUrl = `${process.env.VUE_SOCKET_URL}/user`;
+const playerUrl = 'ws://34.32.14.248:3000/player';
+const userUrl = 'ws://34.32.14.248:3000/user';
 
 const playerSocket = playertoken
   ? io(playerUrl, {
