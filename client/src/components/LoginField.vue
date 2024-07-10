@@ -8,16 +8,20 @@
           type="text"
           class="input"
           v-model="username"
-          placeholder="Username"
-        />
+          placeholder="Username" />
         <input
           type="password"
           class="input"
           v-model="password"
-          placeholder="Password"
-        />
+          placeholder="Password" />
         <button class="submit-button" @click="login">Login</button>
-        <div v-if="responseMessage" :class="{'response-message': true, 'success': responseType === 'success', 'error': responseType === 'error'}">
+        <div
+          v-if="responseMessage"
+          :class="{
+            'response-message': true,
+            success: responseType === 'success',
+            error: responseType === 'error',
+          }">
           <p>{{ responseMessage }}</p>
           <ul v-if="errors.length">
             <li v-for="error in errors" :key="error">{{ error }}</li>
@@ -30,15 +34,16 @@
 
 <script>
 import API from "../api";
-import {userStorage as user} from '../globalStorage.js'
-import { setCookie } from '../helpers.js'
+import { userStorage as user } from "../globalStorage.js";
+import { setCookie } from "../helpers.js";
+import API from "../api.js";
 
 export default {
   props: {
     lvisible: {
       type: Boolean,
-      default: false
-    }
+      default: false,
+    },
   },
   data() {
     return {
@@ -46,12 +51,12 @@ export default {
       password: "",
       responseMessage: "",
       responseType: "",
-      errors: []
+      errors: [],
     };
   },
   methods: {
     close() {
-      this.$emit('close');
+      this.$emit("close");
       this.username = "";
       this.password = "";
       this.responseMessage = "";
@@ -61,7 +66,7 @@ export default {
       // Define the data for the new user
       const userData = {
         username: this.username,
-        password: this.password
+        password: this.password,
       };
 
       // Clear form fields and previous messages
@@ -73,25 +78,26 @@ export default {
 
       // Send a POST request to the /login endpoint
       try {
-        const response = await API.post('/login', userData);
+        const response = await API.post("/login", userData);
         this.responseMessage = response.data.message;
         this.responseType = "success";
-        this.close()
+        this.close();
 
-        setCookie('token', response.data.jwt)
-        setCookie('username', response.data.username)
-        setCookie("refreshToken", response.data.refreshToken)
-        user.setLoggedIn(response.data.username)
-
+        setCookie("token", response.data.jwt);
+        setCookie("username", response.data.username);
+        setCookie("refreshToken", response.data.refreshToken);
+        user.setLoggedIn(response.data.username);
       } catch (error) {
-        this.responseMessage = error.response ? error.response.data.message : error.message;
+        this.responseMessage = error.response
+          ? error.response.data.message
+          : error.message;
         this.responseType = "error";
         if (error.response && error.response.data.errors) {
           this.errors = error.response.data.errors;
         }
       }
-    }
-  }
+    },
+  },
 };
 </script>
 

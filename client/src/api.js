@@ -2,15 +2,15 @@ import axios from "axios";
 import { getCookie, setCookie, isTokenExpired } from "./helpers";
 
 const API = axios.create({
-  baseURL: "http://localhost:3000/api",
+  baseURL: "http://34.32.14.248:3000/api",
 });
 
 API.interceptors.request.use(
   async (config) => {
     const refresh = getCookie("refreshToken");
     const token = getCookie("token");
-    if (!token && refresh && isTokenExpired(token)) {
-      const res = await axios.post("http://localhost:3000/api/token", {
+    if (token && refresh && isTokenExpired(token)) {
+      const res = await axios.post("http://34.32.14.248:3000/api/token", {
         refreshToken: refresh,
       });
 

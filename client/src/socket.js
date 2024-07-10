@@ -3,8 +3,8 @@ import { getCookie } from "../src/helpers";
 
 const token = getCookie("token");
 const playertoken = getCookie("playertoken");
-const playerUrl = `${process.env.VUE_APP_HOST}:${process.env.VUE_APP_PORT}/player`;
-const userUrl = `${process.env.VUE_APP_HOST}:${process.env.VUE_APP_PORT}/user`;
+const playerUrl = 'ws://34.32.14.248:3000/player';
+const userUrl = 'ws://34.32.14.248:3000/user';
 
 const playerSocket = playertoken
   ? io(playerUrl, {
@@ -31,5 +31,7 @@ if (token) {
     console.error("Connection failed for player socket!", error);
   });
 }
+
+console.log(playerSocket, userSocket);
 
 export { playerSocket, userSocket };
