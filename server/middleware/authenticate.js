@@ -1,12 +1,8 @@
 require("dotenv").config();
 const jwt = require("jsonwebtoken");
 let refreshTokens = [];
-const ACCESS_TOKEN_SECRET =
-  process.env.ACCESS_TOKEN_SECRET ||
-  "c168b09983a883846d879d51628f117feb3935286d72391053a21cf4e90dd8ab";
-const REFRESH_TOKEN_SECRET =
-  process.env.REFRESH_TOKEN_SECRET ||
-  "4d15a204af45310f44e21e7717a342514c712cd2adfe456ae9797322191a85a6";
+const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET;
+const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET;
 
 const genAccessToken = (username, userId) => {
   const payload = { username, userId };
@@ -26,7 +22,7 @@ const genRefreshToken = (username, userId) => {
 
 const removeRefreshToken = (token) => {
   refreshTokens = refreshTokens.filter(
-    (refreshToken) => refreshToken !== token,
+    (refreshToken) => refreshToken !== token
   );
 };
 
@@ -63,7 +59,7 @@ const authenticateSocket = (socket, next) => {
         }
         socket.decoded = decoded;
         next();
-      },
+      }
     );
   } else {
     next(new Error("Authentication failed"));

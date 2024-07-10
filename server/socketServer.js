@@ -11,10 +11,12 @@ const showResultHandler = require("./sockets/showResult");
 const submitAnswerHandler = require("./sockets/submitAnswer");
 const answerOptions = require("./sockets/answerOptions");
 const sendQuestion = require("./sockets/sendQuestion");
+require("dotenv").config();
 
 const userToPlayer = new Map();
 const playerToUser = new Map();
 
+const corsOrigin = process.env.BASE_URL;
 function setupSocketServer(server) {
   const io = new Server(server, {
     connectionStateRecovery: {
@@ -22,11 +24,7 @@ function setupSocketServer(server) {
       skipMiddlewares: true,
     },
     cors: {
-      origin: [
-        "http://localhost:8080",
-        "http://192.168.178.113:8080",
-        "https://admin.socket.io",
-      ],
+      origin: ["https://admin.socket.io", corsOrigin],
       credentials: true,
     },
     allowEIO3: true, // false by default
