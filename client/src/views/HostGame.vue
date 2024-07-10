@@ -43,10 +43,9 @@ export default {
   },
   methods: {
     initializeGameState() {
-      const savedState = JSON.parse(localStorage.getItem("gameState"));
+      const savedState = JSON.parse(localStorage.getItem("hostgameState"));
       if (savedState) {
-        const { currentStage, question, answer_options, timeLeft } =
-          JSON.stringify(savedState);
+        const { currentStage, question, answer_options, timeLeft } = savedState;
         this.currentStage = currentStage;
         this.question = question;
         this.answer_options = answer_options;
@@ -130,7 +129,7 @@ export default {
         answer_options: this.answer_options,
         timeLeft: this.timeLeft,
       };
-      localStorage.setItem("gameState", JSON.stringify(gameState));
+      localStorage.setItem("hostgameState", JSON.stringify(gameState));
     },
   },
   beforeUnmount() {
@@ -140,7 +139,7 @@ export default {
     userSocket.off("Result");
     userSocket.off("finishedPlaying");
     userSocket.off("error");
-    localStorage.removeItem("gameState");
+    localStorage.removeItem("hostgameState");
     localStorage.removeItem("HostedQuizQuestionAmount");
   },
 };
