@@ -172,7 +172,7 @@ export default {
 
             localStorage.setItem("pin", response.pin);
             localStorage.setItem(
-              "HostedQuizQuestionAmount",
+              "question_amount",
               JSON.stringify(this.quiz.questions.length)
             );
 

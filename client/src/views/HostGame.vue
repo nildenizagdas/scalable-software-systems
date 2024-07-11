@@ -1,7 +1,16 @@
 <template>
-  <QuizQuestionDisplay v-if="question && question.text" :answer_options="answer_options" :question_text="question.text"
-    :time_left="timeLeft" :current_stage="currentStage" :leaderboard="leaderboard" :host_mode="true"
-    :answer_distribution="answerDistribution" @toResult="handleToResult" @nextQuestion="handleNextQuestion" />
+  <QuizQuestionDisplay
+    v-if="question && question.text"
+    :answer_options="answer_options"
+    :question_text="question.text"
+    :time_left="timeLeft"
+    :current_stage="currentStage"
+    :leaderboard="leaderboard"
+    :host_mode="true"
+    :question_amount="question_amount"
+    :answer_distribution="answerDistribution"
+    @toResult="handleToResult"
+    @nextQuestion="handleNextQuestion" />
 </template>
 
 <script>
@@ -21,7 +30,6 @@ export default {
     return {
       userId: getCookie("token"),
       question: {},
-      question_amount: JSON.parse(localStorage.getItem("HostedQuizQuestionAmount")),
       answer_options: [],
       timeLeft: 0,
       answerDistribution: [],
@@ -29,6 +37,7 @@ export default {
       leaderboard: [],
       currentStage: "question",
       timer: null,
+      question_amount: JSON.parse(localStorage.getItem("question_amount")),
     };
   },
   mounted() {
@@ -62,7 +71,7 @@ export default {
         this.startTimer();
       });
 
-      userSocket.on('answerSubmit', (data) => {
+      userSocket.on("answerSubmit", (data) => {
         console.log(data.message);
       });
 
@@ -88,7 +97,7 @@ export default {
       userSocket.on("finishedPlaying", (data) => {
         console.log(data.message);
         userSocket.emit("deleteSession", { sessionId: this.sessionId });
-        this.currentStage = 'finished';
+        this.currentStage = "finished";
       });
 
       userSocket.on("error", (error) => {
