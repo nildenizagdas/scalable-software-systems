@@ -1,0 +1,5 @@
+ACCESS_TOKEN_SECRET="c168b09983a883846d879d51628f117feb3935286d72391053a21cf4e90dd8ab"
+REFRESH_TOKEN_SECRET="4d15a204af45310f44e21e7717a342514c712cd2adfe456ae9797322191a85a6"
+MONGODB_URL="mongodb+srv://3sprojectpp:Kah00t1stTeuer%21@test-cluster.vujnbgr.mongodb.net/?retryWrites=true&w=majority&appName=test-cluster"
+SERVER_PORT=3000
+OPENAI_API_KEY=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
