@@ -1,17 +1,37 @@
-# PP3S
+# PP3S - Quiz Qualle
 
-## Getting started
-> Create a .env file in the server folder with following contents
+## Run the Project
+After cloning this repository to your machine follow along:
+
+#### 1. Environment variables
+Create a `.env` file in the `server/` folder with following contents
 
 ```
-ACCESS_TOKEN_SECRET="<generated_hash>"
-REFRESH_TOKEN_SECRET="<generated_hash>"
+ACCESS_TOKEN_SECRET="<generated_hash_1>"
+REFRESH_TOKEN_SECRET="<generated_hash_2>"
 MONGODB_URL="<your_Mongodburl>"
 SERVER_PORT=<Port you want to use>
+
+OPENAI_API_KEY=<your_openAI_api_key>
+
+SERVER_HOST="0.0.0.0"
+BASE_URL="0.0.0.0:8080"
 ```
 
 You can generate an ACCESS_TOKEN_SECRET and REFRESH_TOKEN_SECRET in the Terminal with the following command:
 
 ```bash
 openssl rand -hex 32
+```
+
+#### 2. Install requirements
+In the both the `server/` and the `client/` folder run
+```
+npm install
+```
+
+### 3. Start the development server
+Inside of  `server/` run 
+```
+npm run dev
 ```
