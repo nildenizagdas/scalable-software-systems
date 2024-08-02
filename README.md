@@ -29,6 +29,8 @@ For the `MONGODB_URL` you can quickly set up a Mongo DB Atlas instance [here](ht
 
 Since the Open AI API is not for free for the `OPENAI_API_KEY` you'll need to make an [account at Open AI](https://platform.openai.com/docs/quickstart) and pay approx 0,001€ per query. 
 
+> For TU Berlin Scalable Software systems team: Please send us an email and well give you our `.env` file for grading purposes.
+
 #### 2. Install requirements
 In the both the `server/` and the `client/` folder run
 ```
@@ -42,3 +44,10 @@ npm run dev
 ```
 
 ### 4. Visit [http://localhost:8080](http://localhost:8080)
+
+
+## Known issues
+- Sometimes the **"Host Live" button doesnt work**. Reloading the page fixes this.
+- You **cannot reload the page in the host lobby** screen (where the QR Code is displayed). But everywhere else reloading is supported.
+- Sometimes the **game starts and the host screen turns empty**. Then you have to open another lobby and people have to rejoin. But it always works on the 2nd try. ;)
+
