@@ -65,7 +65,7 @@ function setupSocketServer(server) {
       const userId = playerToUser.get(socket.id);
       userToPlayer.delete(userId);
       playerToUser.delete(socket.id);
-      console.log("Player Client disconnected");
+      // console.log("Player Client disconnected");
     });
 
     socket.on("error", (err) => {
@@ -96,7 +96,7 @@ function setupSocketServer(server) {
       const playerId = userToPlayer.get(socket.id);
       userToPlayer.delete(socket.id);
       playerToUser.delete(playerId);
-      console.log("User Client disconnected");
+      // console.log("User Client disconnected");
     });
 
     socket.on("error", (err) => {

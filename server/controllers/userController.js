@@ -58,7 +58,7 @@ const registerUser = async (req, res) => {
 const loginUser = async (req, res) => {
   try {
     const { username, password } = req.body;
-    console.log(username + " " + password);
+    // console.log(username + " " + password);
     const foundUser = await User.findOne({ username: username });
 
     if (!foundUser) {

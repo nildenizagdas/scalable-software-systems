@@ -98,7 +98,6 @@ const aiQuiz = async (req, res) => {
 });`;
     const user = await User.findById(userId);
     if (!user) {
-      console.log("fuck", userId);
       return;
     }
 
@@ -110,7 +109,7 @@ const aiQuiz = async (req, res) => {
       temperature: 0.5,
     });
 
-    console.log(response);
+    // console.log(response);
     // return res.status(500).json({ message: "AI feature not available" });
 
     const quizBody = JSON.parse(response.choices[0].message.content);
