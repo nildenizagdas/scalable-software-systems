@@ -27,14 +27,14 @@ const addQuestion = async (quiz, body) => {
 
 const createQuiz = async (req, res) => {
   const { title, description, questions, _id } = req.body;
-  const { user_id } = req.user;
+  const { userId } = req.user;
 
-  if (!mongoose.Types.ObjectId.isValid(user_id)) {
+  if (!mongoose.Types.ObjectId.isValid(userId)) {
     return res.status(404).json({ message: "No such user exists" });
   }
 
   try {
-    const foundUser = await User.findById(user_id);
+    const foundUser = await User.findById(userId);
     if (!foundUser) {
       return res.status(404).json({ message: "User not found" });
     }
@@ -50,11 +50,11 @@ const createQuiz = async (req, res) => {
           .status(403)
           .json({ message: "Quiz was already played, can't be edited" });
       }
-      //i dont wanna do that
+
       await Question.deleteMany({
         _id: { $in: quiz.questions },
       });
-      // Empty the question array
+
       quiz.questions = [];
       quiz.title = title;
       quiz.description = description;
@@ -63,7 +63,7 @@ const createQuiz = async (req, res) => {
         title,
         description,
         creator_name,
-        creator: user_id,
+        creator: userId,
         questions: [],
       });
     }

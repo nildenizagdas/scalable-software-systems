@@ -1,11 +1,13 @@
 import io from "socket.io-client";
 import { getCookie } from "../src/helpers";
-import { thisSite } from "./api";
+import { VUE_SOCKET_URL } from "../globals.js";
 
 const token = getCookie("token");
 const playertoken = getCookie("playertoken");
-const playerUrl = `ws://${thisSite}:3000/player`;
-const userUrl = `ws://${thisSite}:3000/user`;
+//const playerUrl = `ws://0.0.0.0:3000/player`;
+//const userUrl = `ws://0.0.0.0:3000/user`;
+const playerUrl = `${VUE_SOCKET_URL}/player`;
+const userUrl = `${VUE_SOCKET_URL}/user`;
 
 const playerSocket = playertoken
   ? io(playerUrl, {

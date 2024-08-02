@@ -21,9 +21,9 @@ export default {
   },
   data() {
     return {
-      playerName: JSON.parse(localStorage.getItem('playerName')),
+      playerName: JSON.parse(localStorage.getItem("playerName")),
       message: "",
-      playerId: JSON.parse(localStorage.getItem('playerId')),
+      playerId: JSON.parse(localStorage.getItem("playerId")),
     };
   },
   created() {
@@ -33,7 +33,10 @@ export default {
     listenToQuestions() {
       playerSocket.on("GameStarted", (data) => {
         console.log(data.message);
-        localStorage.setItem("HostedQuizQuestionAmount", JSON.stringify(data.question_amount));
+        localStorage.setItem(
+          "question_amount",
+          JSON.stringify(data.question_amount)
+        );
         this.$router.push({
           name: "PlayerGame",
           params: { playerName: this.playerName, sessionId: this.sessionId },
