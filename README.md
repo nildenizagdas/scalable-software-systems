@@ -48,6 +48,8 @@ npm run dev
 
 ## Known issues
 - Sometimes the **"Host Live" button doesnt work**. Reloading the page fixes this.
+- You **cannot host the game using firefox**
 - You **cannot reload the page in the host lobby** screen (where the QR Code is displayed). But everywhere else reloading is supported.
 - Sometimes the **game starts and the host screen turns empty**. Then you have to open another lobby and people have to rejoin. But it always works on the 2nd try. ;)
+- The **first question is not displayed correctly** for the client. But from then on it works smoothly.
 
