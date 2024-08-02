@@ -18,11 +18,15 @@ SERVER_HOST="0.0.0.0"
 BASE_URL="0.0.0.0:8080"
 ```
 
-You can generate an ACCESS_TOKEN_SECRET and REFRESH_TOKEN_SECRET in the Terminal with the following command:
+You can generate an `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET` in the Terminal with the following command:
 
 ```bash
 openssl rand -hex 32
 ```
+
+For the `MONGODB_URL` you can quickly set up a Mongo DB Atlas instance [here](https://www.mongodb.com/de-de/cloud/atlas/register) and copy the given connection URL.
+
+Since the Open AI API is not for free for the `OPENAI_API_KEY` you'll need to make an [account at Open AI](https://platform.openai.com/docs/quickstart) and pay approx 0,001€ per query. 
 
 #### 2. Install requirements
 In the both the `server/` and the `client/` folder run
