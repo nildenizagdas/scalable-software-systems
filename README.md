@@ -9,11 +9,12 @@ Create a `.env` file in the `server/` folder with following contents
 ```
 ACCESS_TOKEN_SECRET="<generated_hash_1>"
 REFRESH_TOKEN_SECRET="<generated_hash_2>"
+
 MONGODB_URL="<your_Mongodburl>"
-SERVER_PORT=<Port you want to use>
 
 OPENAI_API_KEY=<your_openAI_api_key>
 
+SERVER_PORT=8080
 SERVER_HOST="0.0.0.0"
 BASE_URL="0.0.0.0:8080"
 ```
@@ -39,3 +40,5 @@ Inside of  `server/` run
 ```
 npm run dev
 ```
+
+### 4. Visit [http://localhost:8080](http://localhost:8080)
