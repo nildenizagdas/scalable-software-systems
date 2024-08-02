@@ -1,9 +1,18 @@
 <template>
-  <QuizQuestionDisplay :answer_options="answer_options" :question_text="question.text" :question_index="question.index"
-    :question_amount="question_amount" :time_left="timeLeft" :current_stage="currentStage" :leaderboard="leaderboard"
-    :rank="rank" :score="score" :total_score="totalScore" :answer_submitted="answerSubmitted" :host_mode="false"
-    @submitAnswer="handleSubmitAnswer">
-  </QuizQuestionDisplay>
+  <QuizQuestionDisplay
+    :answer_options="answer_options"
+    :question_text="question.text"
+    :question_index="question.index"
+    :question_amount="question_amount"
+    :time_left="timeLeft"
+    :current_stage="currentStage"
+    :leaderboard="leaderboard"
+    :rank="rank"
+    :score="score"
+    :total_score="totalScore"
+    :answer_submitted="answerSubmitted"
+    :host_mode="false"
+    @submitAnswer="handleSubmitAnswer"></QuizQuestionDisplay>
 </template>
 
 <script>
@@ -12,14 +21,14 @@ import QuizQuestionDisplay from "../components/QuizQuestionDisplay.vue";
 import { getCookie } from "../helpers";
 
 export default {
-  name: 'PlayerGame',
-  props: ['sessionId', 'playerName'],
+  name: "PlayerGame",
+  props: ["sessionId", "playerName"],
   components: {
     QuizQuestionDisplay,
   },
   data() {
     return {
-      playerId: getCookie('playertoken'),
+      playerId: getCookie("playertoken"),
       question: {},
       answer_options: [],
       timeLeft: 0,
@@ -29,9 +38,10 @@ export default {
       rank: 0,
       score: 0,
       totalScore: 0,
-      currentStage: 'question',
+      currentStage: "question",
       answerSubmitted: false,
       timer: null,
+      question_amount: JSON.parse(localStorage.getItem("question_amount")),
     };
   },
   mounted() {
@@ -40,9 +50,17 @@ export default {
   },
   methods: {
     initializeGameState() {
-      const savedState = localStorage.getItem('gameState');
+      const savedState = localStorage.getItem("gameState");
       if (savedState) {
-        const { currentStage, question, answer_options, timeLeft, answerSubmitted, score, totalScore } = JSON.parse(savedState);
+        const {
+          currentStage,
+          question,
+          answer_options,
+          timeLeft,
+          answerSubmitted,
+          score,
+          totalScore,
+        } = JSON.parse(savedState);
         this.currentStage = currentStage;
         this.question = question;
         this.answer_options = answer_options;
@@ -54,30 +72,35 @@ export default {
       }
     },
     setupSocketListeners() {
-      playerSocket.on('readTime', (data) => {
-        this.currentStage = 'question';
-        this.question = { text: data.question_text };
+      playerSocket.on("readTime", (data) => {
+        this.currentStage = "question";
+        this.question = {
+          text: data.question_text,
+          index: data.index,
+        };
+        console.log("QUESTION", this.question);
+
         this.timeLeft = data.read_time;
         this.answerSubmitted = false;
         this.saveGameState();
         this.startTimer();
       });
 
-      playerSocket.on('Answer_time', (data) => {
-        this.currentStage = 'answer';
+      playerSocket.on("Answer_time", (data) => {
+        this.currentStage = "answer";
         this.answer_options = data.answerText;
         this.timeLeft = data.answer_time;
         this.saveGameState();
         this.startTimer();
       });
 
-      playerSocket.on('sessionEnded', (data) => {
+      playerSocket.on("sessionEnded", (data) => {
         console.log(data.message);
-        this.$router.push('/join/');
+        this.$router.push("/join/");
       });
 
-      playerSocket.on('Result', (data) => {
-        this.currentStage = 'result';
+      playerSocket.on("Result", (data) => {
+        this.currentStage = "result";
         this.leaderboard = data.leaderboard;
         this.answerDistribution = data.answerDistribution;
         this.correctAnswers = data.correct_answers;
@@ -95,10 +118,10 @@ export default {
     submitAnswer(index) {
       if (!this.answerSubmitted) {
         this.answerSubmitted = true;
-        playerSocket.emit('submit_answer', {
+        playerSocket.emit("submit_answer", {
           sessionId: this.sessionId,
           answer: index,
-          token: this.playerId
+          token: this.playerId,
         });
         this.saveGameState();
       }
@@ -122,29 +145,27 @@ export default {
         timeLeft: this.timeLeft,
         answerSubmitted: this.answerSubmitted,
         score: this.score,
-        totalScore: this.totalScore
+        totalScore: this.totalScore,
       };
-      localStorage.setItem('gameState', JSON.stringify(gameState));
+      localStorage.setItem("gameState", JSON.stringify(gameState));
     },
     handleSubmitAnswer(index) {
       if (!this.answerSubmitted) {
         this.answerSubmitted = true;
-        playerSocket.emit('submit_answer', {
+        playerSocket.emit("submit_answer", {
           sessionId: this.sessionId,
           answer: index,
-          token: this.playerId
+          token: this.playerId,
         });
       }
     },
   },
   beforeUnmount() {
-    playerSocket.off('readTime')
-    playerSocket.off('Result');
-    playerSocket.off('Answer_time');
-  }
+    playerSocket.off("readTime");
+    playerSocket.off("Result");
+    playerSocket.off("Answer_time");
+  },
 };
 </script>
-
-
 
 <style></style>
