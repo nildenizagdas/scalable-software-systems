@@ -1,8 +1,9 @@
-![Quiz Qualle Home Screen](readme_assets/img3.png)
-
 # PP3S - Quiz Qualle
 
+<img src="readme_assets/img3.png" alt="Quiz Qualle Home Screen" width="300"/>
+<p></p>
 
+**In-Game Appeareance:**
 ![Quiz Qualle Play Screen](readme_assets/img1.png)
 
 ## Run the Project
