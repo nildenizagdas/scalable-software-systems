@@ -1,4 +1,7 @@
+![Quiz Qualle Home Screen](readme_assets/img3.png)
+
 # PP3S - Quiz Qualle
+
 
 ![Quiz Qualle Play Screen](readme_assets/img1.png)
 
