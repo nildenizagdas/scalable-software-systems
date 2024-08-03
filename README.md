@@ -1,5 +1,7 @@
 # PP3S - Quiz Qualle
 
+![Quiz Qualle Play Screen](readme_assets/img1.png)
+
 ## Run the Project
 After cloning this repository to your machine follow along:
 
@@ -45,6 +47,7 @@ npm run dev
 
 ### 4. Visit [http://localhost:8080](http://localhost:8080)
 
+![Quiz Qualle Quizlist Screen](readme_assets/img2.png)
 
 ## Known issues
 - Sometimes the **"Host Live" button doesnt work**. Reloading the page fixes this.
