@@ -7,6 +7,8 @@
 ![Quiz Qualle Play Screen](readme_assets/img1.png)
 
 ## Run the Project
+
+Running the Project only works on Linux based OS!
 After cloning this repository to your machine follow along:
 
 #### 1. Environment variables
@@ -38,6 +40,13 @@ Since the Open AI API is not for free for the `OPENAI_API_KEY` you'll need to ma
 > For TU Berlin Scalable Software systems team: Please send us an email and well give you our `.env` file for grading purposes.
 
 #### 2. Install requirements
+
+Version requirements:
+
+npm    > 10.0.0
+nodejs > 18.0.0
+```
+
 In the both the `server/` and the `client/` folder run
 ```
 npm install
